@@ -1,1 +1,1233 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile Editor | Week 13</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #292438;
+      --muted: #777187;
+      --purple: #7660ad;
+      --purple-dark: #514174;
+      --lavender: #eee8fa;
+      --lavender-light: #faf8ff;
+      --blue: #e5f0fc;
+      --blue-dark: #52749c;
+      --mint: #e3f3eb;
+      --mint-dark: #438066;
+      --peach: #ffede3;
+      --peach-dark: #a66c50;
+      --yellow: #fff4d3;
+      --yellow-dark: #92722d;
+      --rose: #f8e7ed;
+      --rose-dark: #a35e77;
+      --border: #e8e2f0;
+      --white: #ffffff;
+      --danger: #c65368;
+      --shadow: 0 16px 45px rgba(68, 48, 105, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 5% 10%, #e9e1fa 0, transparent 25%),
+        radial-gradient(ellipse at 95% 18%, #e1effb 0, transparent 24%),
+        radial-gradient(ellipse at 90% 90%, #e2f2e9 0, transparent 25%),
+        #faf9fd;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      padding: 35px 18px 60px;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    .decoration {
+      position: fixed;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.75;
+    }
+
+    .decoration-one {
+      width: 115px;
+      height: 115px;
+      border-radius: 32px;
+      background: var(--yellow);
+      top: 12%;
+      left: -45px;
+      transform: rotate(28deg);
+    }
+
+    .decoration-two {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background: var(--blue);
+      top: 43%;
+      right: -25px;
+    }
+
+    .decoration-three {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: var(--rose);
+      bottom: 13%;
+      left: 4%;
+      transform: rotate(20deg);
+    }
+
+    .decoration-four {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: var(--peach);
+      top: 25%;
+      right: 8%;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .top {
+      text-align: center;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 30px;
+      background: var(--lavender);
+      color: var(--purple-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(35px, 5vw, 49px);
+      margin: 17px 0 9px;
+      color: var(--purple-dark);
+      letter-spacing: -0.8px;
+    }
+
+    .title-accent {
+      color: #8b79bd;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 0 auto;
+      max-width: 570px;
+    }
+
+    .little-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 17px;
+    }
+
+    .little-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .little-dots span:nth-child(1) { background: #a38bce; }
+    .little-dots span:nth-child(2) { background: #8db4d8; }
+    .little-dots span:nth-child(3) { background: #8cc4a5; }
+    .little-dots span:nth-child(4) { background: #efb18f; }
+    .little-dots span:nth-child(5) { background: #e3c46e; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 27px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 23px;
+    }
+
+    .heading-icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--lavender);
+      color: var(--purple);
+      font-size: 22px;
+    }
+
+    .preview-panel .heading-icon {
+      background: var(--blue);
+      color: var(--blue-dark);
+    }
+
+    h2 {
+      font-size: 19px;
+      margin: 0;
+      color: var(--purple-dark);
+    }
+
+    .panel-heading p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 4px 0 0;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field label, .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fdfcff;
+      color: var(--ink);
+      padding: 12px 14px;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--purple);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(118, 96, 173, 0.12);
+    }
+
+    textarea {
+      min-height: 108px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .hint, .counter {
+      color: var(--muted);
+      font-size: 11px;
+      margin: 7px 0 0;
+    }
+
+    .counter {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 12px;
+      margin: 7px 0 0;
+      font-weight: 600;
+    }
+
+    .radio-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 13px;
+      background: var(--blue);
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .radio-option:nth-child(2) {
+      background: var(--mint);
+    }
+
+    .radio-option:nth-child(3) {
+      background: var(--peach);
+    }
+
+    .radio-option:nth-child(4) {
+      background: var(--yellow);
+    }
+
+    .radio-option:has(input:checked) {
+      border-color: var(--purple);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(118, 96, 173, 0.08);
+    }
+
+    input[type="radio"] {
+      accent-color: var(--purple);
+    }
+
+    .upload-area {
+      border: 1.5px dashed #b9cce0;
+      border-radius: 15px;
+      background: var(--blue);
+      padding: 17px;
+    }
+
+    .upload-area input {
+      width: 100%;
+      font-size: 12px;
+    }
+
+    .photo-preview {
+      width: 92px;
+      height: 92px;
+      border-radius: 20px;
+      object-fit: cover;
+      margin-top: 13px;
+      border: 4px solid white;
+      box-shadow: 0 4px 14px rgba(50, 35, 80, 0.13);
+    }
+
+    .skills-box {
+      border: 1px solid #d6eadf;
+      border-radius: 13px;
+      padding: 13px;
+      background: var(--mint);
+    }
+
+    .skill-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .skill-input-row input {
+      min-width: 0;
+      flex: 1;
+      background: white;
+    }
+
+    .add-button {
+      border: 0;
+      border-radius: 10px;
+      padding: 0 16px;
+      color: white;
+      background: var(--mint-dark);
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: #42618b;
+      border-radius: 30px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tag:nth-child(3n + 2) {
+      background: var(--peach);
+      color: var(--peach-dark);
+    }
+
+    .tag:nth-child(3n + 3) {
+      background: var(--yellow);
+      color: var(--yellow-dark);
+    }
+
+    .tag button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-weight: 800;
+      padding: 0;
+      font-size: 15px;
+    }
+
+    .submit-button, .secondary-button {
+      border: 0;
+      border-radius: 13px;
+      padding: 14px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .submit-button {
+      width: 100%;
+      color: white;
+      background: linear-gradient(115deg, #8068b8, #6488b5);
+      box-shadow: 0 7px 18px rgba(94, 75, 145, 0.2);
+      margin-top: 5px;
+    }
+
+    .submit-button:hover, .secondary-button:hover, .add-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(60, 50, 90, 0.12);
+    }
+
+    .preview-panel {
+      position: sticky;
+      top: 20px;
+    }
+
+    .preview-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .preview-banner {
+      height: 105px;
+      position: relative;
+      background: linear-gradient(115deg, #dcd1f2 0%, #d7e9f8 52%, #d8eee3 100%);
+      overflow: hidden;
+    }
+
+    .banner-shape {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.38);
+    }
+
+    .banner-shape.one {
+      width: 100px;
+      height: 100px;
+      top: -40px;
+      right: 25px;
+    }
+
+    .banner-shape.two {
+      width: 55px;
+      height: 55px;
+      bottom: -25px;
+      left: 35px;
+      background: rgba(255, 239, 220, 0.65);
+    }
+
+    .banner-shape.three {
+      width: 22px;
+      height: 22px;
+      top: 23px;
+      right: 150px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .preview-content {
+      padding: 0 20px 22px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 105px;
+      height: 105px;
+      object-fit: cover;
+      border-radius: 27px;
+      border: 5px solid white;
+      margin-top: -53px;
+      background: var(--lavender);
+      box-shadow: 0 5px 18px rgba(50, 35, 80, 0.12);
+    }
+
+    .preview-name {
+      font-family: "Playfair Display", serif;
+      color: var(--purple-dark);
+      font-size: 25px;
+      margin: 12px 0 5px;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-major {
+      color: var(--blue-dark);
+      font-size: 13px;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .preview-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin: 20px 0;
+    }
+
+    .detail {
+      background: var(--lavender-light);
+      border-radius: 12px;
+      padding: 11px 7px;
+    }
+
+    .detail:nth-child(2) {
+      background: var(--yellow);
+    }
+
+    .detail span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 5px;
+    }
+
+    .detail strong {
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-bio {
+      text-align: left;
+      background: var(--peach);
+      padding: 14px;
+      border-radius: 13px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: #65504a;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-bio strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--peach-dark);
+    }
+
+    .preview-skills {
+      margin-top: 16px;
+      text-align: left;
+    }
+
+    .preview-skills h3 {
+      font-size: 12px;
+      margin: 0 0 9px;
+      color: var(--mint-dark);
+    }
+
+    .preview-skills .tag {
+      background: var(--mint);
+      color: var(--mint-dark);
+    }
+
+    .empty-preview {
+      text-align: center;
+      padding: 27px 13px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      border-radius: 17px;
+      background: linear-gradient(145deg, var(--lavender-light), #f1f7fc);
+    }
+
+    .empty-preview .empty-icon {
+      display: grid;
+      place-items: center;
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 13px;
+      border-radius: 22px;
+      background: var(--yellow);
+      color: var(--yellow-dark);
+      font-size: 27px;
+      font-weight: 800;
+      transform: rotate(-5deg);
+    }
+
+    .empty-preview strong {
+      color: var(--purple-dark);
+    }
+
+    .success-message {
+      background: var(--mint);
+      color: #34735a;
+      border: 1px solid #cde6d8;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 15px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .secondary-button {
+      width: 100%;
+      margin-top: 13px;
+      background: var(--rose);
+      color: var(--rose-dark);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 27px;
+    }
+
+    .footer span {
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    @media (max-width: 780px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-panel {
+        position: static;
+      }
+
+      .decoration {
+        opacity: 0.4;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 24px 12px 40px;
+      }
+
+      .panel {
+        padding: 19px;
+        border-radius: 19px;
+      }
+
+      .radio-list {
+        gap: 7px;
+      }
+
+      .radio-option {
+        padding: 9px 10px;
+      }
+
+      .skill-input-row {
+        flex-direction: column;
+      }
+
+      .add-button {
+        padding: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="decoration decoration-one"></div>
+  <div class="decoration decoration-two"></div>
+  <div class="decoration decoration-three"></div>
+  <div class="decoration decoration-four"></div>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const MAJORS = [
+      "Computer Engineering",
+      "Computer Science",
+      "Business Administration",
+      "Software Engineering",
+      "Artificial Intelligence",
+      "Information Technology",
+      "Other"
+    ];
+
+    const YEARS = ["1st Year", "2nd Year", "3rd Year", "4th Year"];
+
+    function StudentProfileEditor() {
+      const emptyForm = {
+        name: "",
+        studentId: "",
+        major: "",
+        year: "",
+        bio: "",
+        photo: ""
+      };
+
+      const [form, setForm] = useState(emptyForm);
+      const [skills, setSkills] = useState([]);
+      const [skillInput, setSkillInput] = useState("");
+      const [errors, setErrors] = useState({});
+      const [profile, setProfile] = useState(null);
+
+      function handleChange(event) {
+        const { name, value } = event.target;
+
+        setForm(previous => ({
+          ...previous,
+          [name]: value
+        }));
+
+        setErrors(previous => ({
+          ...previous,
+          [name]: ""
+        }));
+      }
+
+      function handlePhoto(event) {
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+          setErrors(previous => ({
+            ...previous,
+            photo: "Please select a valid image file."
+          }));
+          return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+          setErrors(previous => ({
+            ...previous,
+            photo: "Please choose an image smaller than 5 MB."
+          }));
+          event.target.value = "";
+          return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+          setForm(previous => ({
+            ...previous,
+            photo: reader.result
+          }));
+
+          setErrors(previous => ({
+            ...previous,
+            photo: ""
+          }));
+        };
+
+        reader.readAsDataURL(file);
+      }
+
+      function addSkill(event) {
+        event.preventDefault();
+
+        const newSkill = skillInput.trim();
+
+        if (!newSkill) return;
+
+        if (skills.some(skill =>
+          skill.toLowerCase() === newSkill.toLowerCase()
+        )) {
+          setSkillInput("");
+          return;
+        }
+
+        setSkills(previous => [...previous, newSkill]);
+        setSkillInput("");
+      }
+
+      function removeSkill(skillToRemove) {
+        setSkills(previous =>
+          previous.filter(skill => skill !== skillToRemove)
+        );
+      }
+
+      function validate() {
+        const found = {};
+
+        if (!form.name.trim()) {
+          found.name = "Please enter your name.";
+        }
+
+        if (!/^\d{10}$/.test(form.studentId)) {
+          found.studentId = "Student ID must contain exactly 10 digits.";
+        }
+
+        if (!form.major) {
+          found.major = "Please select your major.";
+        }
+
+        if (!form.year) {
+          found.year = "Please select your academic year.";
+        }
+
+        if (!form.bio.trim()) {
+          found.bio = "Please write a short bio.";
+        }
+
+        if (!form.photo) {
+          found.photo = "Please upload a profile photo.";
+        }
+
+        return found;
+      }
+
+      function handleSubmit(event) {
+        event.preventDefault();
+
+        const found = validate();
+        setErrors(found);
+
+        if (Object.keys(found).length > 0) {
+          setProfile(null);
+          return;
+        }
+
+        setProfile({
+          ...form,
+          name: form.name.trim(),
+          bio: form.bio.trim(),
+          skills: [...skills]
+        });
+      }
+
+      function resetForm() {
+        setForm(emptyForm);
+        setSkills([]);
+        setSkillInput("");
+        setErrors({});
+        setProfile(null);
+
+        const photoInput = document.getElementById("photo");
+        if (photoInput) photoInput.value = "";
+      }
+
+      return (
+        <main className="page">
+          <header className="top">
+            <span className="eyebrow">
+              WEB PROGRAMMING · WEEK 13_1
+            </span>
+
+            <h1>
+              Student Profile <span className="title-accent">Editor.</span>
+            </h1>
+
+            <p className="subtitle">
+              A little space to introduce yourself. Fill in your details,
+              share your interests, and create your own student profile.
+            </p>
+
+            <div className="little-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </header>
+
+          <div className="layout">
+            <section className="panel">
+              <div className="panel-heading">
+                <div className="heading-icon">✦</div>
+                <div>
+                  <h2>Your Information</h2>
+                  <p>Let's get to know you a little better.</p>
+                </div>
+              </div>
+
+              {profile && (
+                <div className="success-message" role="status">
+                  ✓ Your profile has been created successfully!
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} noValidate>
+                <div className="field">
+                  <label htmlFor="name">
+                    Full Name <span className="required">*</span>
+                  </label>
+
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    placeholder="Enter your full name"
+                    value={form.name}
+                    onChange={handleChange}
+                    aria-describedby={errors.name ? "name-error" : undefined}
+                  />
+
+                  {errors.name && (
+                    <p className="error" id="name-error">
+                      {errors.name}
+                    </p>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="studentId">
+                    Student ID <span className="required">*</span>
+                  </label>
+
+                  <input
+                    id="studentId"
+                    name="studentId"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength="10"
+                    placeholder="Enter your 10-digit student ID"
+                    value={form.studentId}
+                    onChange={event => {
+                      const digits = event.target.value
+                        .replace(/\D/g, "")
+                        .slice(0, 10);
+
+                      setForm(previous => ({
+                        ...previous,
+                        studentId: digits
+                      }));
+
+                      setErrors(previous => ({
+                        ...previous,
+                        studentId: ""
+                      }));
+                    }}
+                    aria-describedby={errors.studentId ? "id-error" : "id-hint"}
+                  />
+
+                  <p className="hint" id="id-hint">
+                    Your student ID must contain exactly 10 digits.
+                  </p>
+
+                  {errors.studentId && (
+                    <p className="error" id="id-error">
+                      {errors.studentId}
+                    </p>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="major">
+                    Major <span className="required">*</span>
+                  </label>
+
+                  <select
+                    id="major"
+                    name="major"
+                    value={form.major}
+                    onChange={handleChange}
+                    aria-describedby={errors.major ? "major-error" : undefined}
+                  >
+                    <option value="">Choose your major</option>
+
+                    {MAJORS.map(major => (
+                      <option key={major} value={major}>
+                        {major}
+                      </option>
+                    ))}
+                  </select>
+
+                  {errors.major && (
+                    <p className="error" id="major-error">
+                      {errors.major}
+                    </p>
+                  )}
+                </div>
+
+                <div className="field">
+                  <span className="field-label">
+                    Academic Year <span className="required">*</span>
+                  </span>
+
+                  <div className="radio-list">
+                    {YEARS.map(year => (
+                      <label className="radio-option" key={year}>
+                        <input
+                          type="radio"
+                          name="year"
+                          value={year}
+                          checked={form.year === year}
+                          onChange={handleChange}
+                        />
+                        {year}
+                      </label>
+                    ))}
+                  </div>
+
+                  {errors.year && (
+                    <p className="error" role="alert">
+                      {errors.year}
+                    </p>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="bio">
+                    Short Bio <span className="required">*</span>
+                  </label>
+
+                  <textarea
+                    id="bio"
+                    name="bio"
+                    maxLength="200"
+                    placeholder="Tell us a little about yourself, your interests, and your goals..."
+                    value={form.bio}
+                    onChange={handleChange}
+                    aria-describedby="bio-counter"
+                  />
+
+                  <p className="counter" id="bio-counter">
+                    {form.bio.length} / 200 characters
+                  </p>
+
+                  {errors.bio && (
+                    <p className="error" role="alert">
+                      {errors.bio}
+                    </p>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="photo">
+                    Profile Photo <span className="required">*</span>
+                  </label>
+
+                  <div className="upload-area">
+                    <input
+                      id="photo"
+                      type="file"
+                      accept="image/*"
+                      onChange={handlePhoto}
+                      aria-describedby={errors.photo ? "photo-error" : undefined}
+                    />
+
+                    {form.photo && (
+                      <div>
+                        <img
+                          className="photo-preview"
+                          src={form.photo}
+                          alt="Selected profile preview"
+                        />
+                        <p className="hint">Your selected photo preview</p>
+                      </div>
+                    )}
+                  </div>
+
+                  <p className="hint">
+                    Choose an image from your device (maximum 5 MB).
+                  </p>
+
+                  {errors.photo && (
+                    <p className="error" id="photo-error">
+                      {errors.photo}
+                    </p>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label>
+                    Skills <span className="hint">(optional bonus feature)</span>
+                  </label>
+
+                  <div className="skills-box">
+                    <div className="skill-input-row">
+                      <input
+                        type="text"
+                        placeholder="Type a skill and press Enter"
+                        value={skillInput}
+                        onChange={event => setSkillInput(event.target.value)}
+                        onKeyDown={event => {
+                          if (event.key === "Enter") {
+                            addSkill(event);
+                          }
+                        }}
+                      />
+
+                      <button
+                        className="add-button"
+                        type="button"
+                        onClick={addSkill}
+                      >
+                        Add +
+                      </button>
+                    </div>
+
+                    <div className="tags">
+                      {skills.length === 0 && (
+                        <p className="hint">
+                          Your added skills will appear here.
+                        </p>
+                      )}
+
+                      {skills.map(skill => (
+                        <span className="tag" key={skill}>
+                          {skill}
+
+                          <button
+                            type="button"
+                            onClick={() => removeSkill(skill)}
+                            aria-label={`Remove ${skill}`}
+                          >
+                            ×
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <button className="submit-button" type="submit">
+                  Create My Profile ✨
+                </button>
+
+                <button
+                  className="secondary-button"
+                  type="button"
+                  onClick={resetForm}
+                >
+                  Reset Form
+                </button>
+              </form>
+            </section>
+
+            <aside className="panel preview-panel">
+              <div className="panel-heading">
+                <div className="heading-icon">▧</div>
+                <div>
+                  <h2>Profile Preview</h2>
+                  <p>Your completed student card</p>
+                </div>
+              </div>
+
+              {!profile ? (
+                <div className="empty-preview">
+                  <div className="empty-icon">✧</div>
+
+                  <strong>Your profile will appear here.</strong>
+
+                  <p>
+                    Complete the form and press the create button
+                    to see your finished profile card.
+                  </p>
+                </div>
+              ) : (
+                <div className="preview-card">
+                  <div className="preview-banner">
+                    <div className="banner-shape one"></div>
+                    <div className="banner-shape two"></div>
+                    <div className="banner-shape three"></div>
+                  </div>
+
+                  <div className="preview-content">
+                    <img
+                      className="avatar"
+                      src={profile.photo}
+                      alt={`${profile.name}'s profile`}
+                    />
+
+                    <h3 className="preview-name">
+                      {profile.name}
+                    </h3>
+
+                    <p className="preview-major">
+                      {profile.major}
+                    </p>
+
+                    <div className="preview-details">
+                      <div className="detail">
+                        <span>STUDENT ID</span>
+                        <strong>{profile.studentId}</strong>
+                      </div>
+
+                      <div className="detail">
+                        <span>ACADEMIC YEAR</span>
+                        <strong>{profile.year}</strong>
+                      </div>
+                    </div>
+
+                    <div className="preview-bio">
+                      <strong>About Me</strong>
+                      {profile.bio}
+                    </div>
+
+                    {profile.skills.length > 0 && (
+                      <div className="preview-skills">
+                        <h3>My Skills</h3>
+
+                        <div className="tags">
+                          {profile.skills.map(skill => (
+                            <span className="tag" key={skill}>
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </aside>
+          </div>
+
+          <footer className="footer">
+            Made with <span>React</span> · Web Programming Week 13
+          </footer>
+        </main>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(
+      <StudentProfileEditor />
+    );
+  </script>
+</body>
+</html>
+
