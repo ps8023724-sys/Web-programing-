@@ -5,1805 +5,847 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Week 13 | React Forms Studio</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{
- --ink:#2d3038;
- --muted:#747783;
- --paper:#fffefa;
- --line:#e8e5df;
- --lav:#e9e2f0;
- --lavdeep:#78658d;
- --blue:#e3ecee;
- --bluedeep:#587d83;
- --mint:#e5ede5;
- --mintdeep:#5e806b;
- --peach:#f2e5dc;
- --peachdeep:#a86f56;
- --yellow:#f0ead9;
- --yellowdeep:#8c7847;
- --rose:#efe3e5;
- --rosedeep:#986c77;
- --plum:#51475e;
- --accent:#78658d;
- --accent-soft:#f2edf5;
-}
-
-*{box-sizing:border-box}
-
-body{
- margin:0;
- background:#f5f3ef;
- color:var(--ink);
- font-family:"DM Sans",sans-serif;
- line-height:1.65;
-}
-
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-
-.hero{
- position:relative;
- overflow:hidden;
- padding:58px 22px 50px;
- background:linear-gradient(112deg,#e8e1ef 0%,#e8ece8 56%,#f0e8df 100%);
- border-bottom:1px solid #e2ddd7;
-}
-
-.hero:before{
- content:"";
- position:absolute;
- width:190px;
- height:190px;
- right:8%;
- top:-95px;
- border:1px solid #c9bdcf;
- border-radius:34px;
- transform:rotate(28deg);
- background:#dcd3e4;
- opacity:.75;
-}
-
-.hero:after{
- content:"";
- position:absolute;
- width:92px;
- height:92px;
- right:22%;
- bottom:-52px;
- border:1px solid #c6d3ca;
- border-radius:24px;
- transform:rotate(18deg);
- background:#dce7df;
-}
-
-.hero-inner,.wrap{
- max-width:1120px;
- margin:auto;
- position:relative;
- z-index:1;
-}
-
-.eyebrow{
- display:inline-flex;
- align-items:center;
- gap:8px;
- padding:6px 12px;
- border:1px solid #d5cbdc;
- background:#ffffffb8;
- border-radius:7px;
- color:#675b73;
- font-size:.75rem;
- font-weight:800;
- letter-spacing:.12em;
- text-transform:uppercase;
-}
-
-.hero h1{
- font:700 clamp(2.2rem,6vw,4.3rem)/1.08 "Playfair Display",serif;
- margin:17px 0 12px;
- letter-spacing:-.04em;
- color:#34313b;
-}
-
-.hero p{
- max-width:690px;
- color:#5e6068;
- font-size:1.04rem;
- margin:0;
-}
-
-.hero-meta{
- display:flex;
- gap:9px;
- flex-wrap:wrap;
- margin-top:24px;
-}
-
-.meta-pill{
- padding:7px 12px;
- border-radius:7px;
- background:#ffffffb8;
- border:1px solid #e2dedb;
- color:#555761;
- font-size:.82rem;
- font-weight:700;
-}
-
-.wrap{padding:32px 20px 70px}
-
-.intro-grid{
- display:grid;
- grid-template-columns:1.4fr .8fr;
- gap:18px;
- margin-bottom:25px;
-}
-
-.intro-card,.side-card{
- background:#fffefa;
- border:1px solid var(--line);
- border-radius:16px;
- padding:22px;
- box-shadow:0 8px 24px #35305b08;
-}
-
-.intro-card h2,.side-card h3{
- margin:0 0 7px;
- font:700 1.35rem "Playfair Display",serif;
-}
-
-.intro-card p,.side-card p{
- margin:0;
- color:var(--muted);
- font-size:.93rem;
-}
-
-.concept-row{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-top:15px;
-}
-
-.concept{
- font-size:.78rem;
- font-weight:800;
- border-radius:7px;
- padding:6px 10px;
- background:#f0eeea;
- color:#66645f;
- border:1px solid #e8e4dd;
-}
-
-.c-lav,.c-blue,.c-mint,.c-peach,.c-yellow,.c-rose{
- background:#f0eeea;
- color:#66645f;
- border-color:#e8e4dd;
-}
-
-.side-card{
- background:#e9efea;
- border-color:#dce5dd;
-}
-
-.side-card strong{color:#54715f}
-
-.tabs{
- display:grid;
- grid-template-columns:repeat(5,minmax(0,1fr));
- gap:9px;
- margin:26px 0 18px;
-}
-
-.tab{
- display:flex;
- flex-direction:column;
- align-items:flex-start;
- gap:5px;
- min-height:86px;
- border:1px solid #e5e1da;
- background:#fffefa;
- padding:12px 13px;
- border-radius:11px;
- color:#555761;
- text-align:left;
- font-weight:700;
- transition:.2s;
-}
-
-.tab:hover{
- border-color:#b9b2a8;
- transform:translateY(-1px);
-}
-
-.tab.active{
- background:#51475e;
- color:white;
- border-color:#51475e;
- box-shadow:0 6px 14px #3f354b20;
-}
-
-.tab .tab-no{
- font-size:.72rem;
- letter-spacing:.12em;
- font-weight:900;
- opacity:.8;
-}
-
-.tab .tab-name{
- font-size:.8rem;
- line-height:1.3;
-}
-
-.task{
- --accent:#78658d;
- --accent-soft:#f2edf5;
- background:var(--paper);
- border:1px solid #e7e2db;
- border-radius:18px;
- overflow:hidden;
- box-shadow:0 16px 42px #36304c0a;
-}
-
-.task.e1{
- --accent:#78658d;
- --accent-soft:#f1edf5;
-}
-
-.task.e2{
- --accent:#587d83;
- --accent-soft:#edf3f2;
-}
-
-.task.e3{
- --accent:#a86f56;
- --accent-soft:#f7efea;
-}
-
-.task.e4{
- --accent:#5e806b;
- --accent-soft:#edf3ed;
-}
-
-.task.e5{
- --accent:#8c7847;
- --accent-soft:#f4f0e5;
-}
-
-.task-head{
- padding:27px 29px 23px;
- border-bottom:1px solid var(--line);
- position:relative;
- background:linear-gradient(100deg,#fffefa 0%,var(--accent-soft) 100%);
-}
-
-.task-head:after{
- content:"";
- position:absolute;
- right:28px;
- top:25px;
- width:48px;
- height:48px;
- border:1px solid color-mix(in srgb,var(--accent) 28%,white);
- border-radius:12px;
- transform:rotate(8deg);
- background:var(--accent-soft);
-}
-
-.task-number{
- font-size:.76rem;
- font-weight:900;
- letter-spacing:.14em;
- text-transform:uppercase;
- color:var(--accent);
-}
-
-.task h2{
- font:700 clamp(1.65rem,4vw,2.25rem) "Playfair Display",serif;
- margin:5px 70px 4px 0;
- color:#35323b;
-}
-
-.filename{
- color:#85858a;
- font-size:.85rem;
- font-weight:700;
-}
-
-.goal{
- margin:15px 0 0;
- padding:13px 15px;
- border-left:3px solid var(--accent);
- border-radius:0 9px 9px 0;
- background:#f7f5f1;
- color:#555761;
- font-size:.93rem;
-}
-
-.goal b{color:#393943}
-
-.task-body{padding:25px 27px 30px}
-
-.demo-label,.code-label{
- display:flex;
- align-items:center;
- gap:9px;
- font-size:.76rem;
- text-transform:uppercase;
- letter-spacing:.1em;
- font-weight:900;
- color:#777983;
- margin:0 0 13px;
-}
-
-.demo-label:before{
- content:"";
- width:8px;
- height:8px;
- border-radius:2px;
- background:var(--accent);
-}
-
-.demo-panel{
- border:1px solid #e7e4de;
- border-radius:14px;
- padding:22px;
- background:linear-gradient(145deg,#fffefa 0%,var(--accent-soft) 150%);
- margin-bottom:24px;
-}
-
-.form-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:14px;
-}
-
-.field{
- display:flex;
- flex-direction:column;
- gap:6px;
- margin-bottom:13px;
-}
-
-.field label,.field-label{
- font-size:.86rem;
- font-weight:800;
- color:#50515b;
-}
-
-.field input,.field textarea,.field select,
-.demo-panel input[type=text],
-.demo-panel input[type=email],
-.demo-panel input[type=password],
-.demo-panel input[type=number],
-.demo-panel textarea,.demo-panel select{
- width:100%;
- padding:11px 13px;
- border:1.5px solid #deddd7;
- border-radius:9px;
- background:#fffefa;
- color:var(--ink);
- outline:none;
- transition:.2s;
-}
-
-.field input:focus,.field textarea:focus,.field select:focus,
-.demo-panel input:focus,.demo-panel textarea:focus,.demo-panel select:focus{
- border-color:var(--accent);
- box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent);
-}
-
-.field textarea,.demo-panel textarea{
- resize:vertical;
- min-height:90px;
-}
-
-.hint{font-size:.77rem;color:#898a91}
-.error{font-size:.78rem;color:#a94f57;font-weight:700}
-
-.btn{
- border:0;
- border-radius:8px;
- padding:10px 16px;
- font-weight:800;
- background:var(--accent);
- color:white;
- box-shadow:0 5px 12px #3d354018;
-}
-
-.btn:hover{
- filter:brightness(1.05);
- transform:translateY(-1px);
-}
-
-.btn:disabled{
- opacity:.42;
- cursor:not-allowed;
- transform:none;
-}
-
-.btn.secondary{
- background:#eae8e2;
- color:#55545b;
- box-shadow:none;
-}
-
-.btn.mint{
- background:#e5ede5;
- color:#496b56;
- box-shadow:none;
-}
-
-.btn.peach{
- background:#f2e5dc;
- color:#8e5d48;
- box-shadow:none;
-}
-
-.btn-row{
- display:flex;
- gap:9px;
- flex-wrap:wrap;
- margin-top:12px;
-}
-
-.status{
- padding:12px 14px;
- border-radius:10px;
- background:#e7efe8;
- color:#41674e;
- font-weight:700;
- margin-top:14px;
- font-size:.9rem;
-}
-
-.wizard-top{
- display:flex;
- gap:8px;
- margin-bottom:20px;
-}
-
-.step{
- flex:1;
- height:6px;
- border-radius:99px;
- background:#e6e4df;
-}
-
-.step.done{background:var(--accent)}
-
-.step-caption{
- font-size:.8rem;
- color:#777983;
- font-weight:800;
- margin-bottom:12px;
-}
-
-.choice-row{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
-}
-
-.choice{
- display:flex;
- align-items:center;
- gap:7px;
- border:1px solid #e2e0da;
- border-radius:9px;
- padding:9px 12px;
- background:#fffefa;
- font-size:.88rem;
-}
-
-.choice input{accent-color:var(--accent)}
-
-.review{
- background:var(--accent-soft);
- border-radius:11px;
- padding:14px;
- margin:12px 0;
- font-size:.9rem;
-}
-
-.review p{margin:4px 0}
-
-.counter-row{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-top:7px;
- font-size:.83rem;
- color:#777983;
-}
-
-.counter{
- font-weight:900;
- color:var(--accent);
-}
-
-.counter.low{color:#a94f57}
-
-.meter{
- height:7px;
- background:#e8e5df;
- border-radius:99px;
- overflow:hidden;
- margin-top:8px;
-}
-
-.meter span{
- display:block;
- height:100%;
- background:var(--accent);
- border-radius:99px;
- transition:width .2s;
-}
-
-.rating{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
-}
-
-.rating button{
- border:1px solid #e2d9c5;
- background:#f6f1e5;
- color:#8c7847;
- padding:8px 13px;
- border-radius:9px;
- font-weight:800;
-}
-
-.rating button.selected{
- background:#e7dcc0;
- color:#65552f;
- border-color:#cdbd94;
-}
-
-.skill-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
-}
-
-.skill-option{
- display:flex;
- align-items:center;
- gap:9px;
- padding:12px;
- border-radius:10px;
- background:#fffefa;
- border:1px solid #dce5dd;
- font-weight:700;
- font-size:.9rem;
-}
-
-.skill-option input{
- accent-color:#5e806b;
- width:16px;
- height:16px;
-}
-
-.skill-option:has(input:checked){
- background:#e8f0e8;
- border-color:#9eb8a2;
-}
-
-.skill-count{
- font-weight:900;
- color:#5e806b;
-}
-
-.code-wrap{
- border:1px solid #e3dfd8;
- border-radius:11px;
- overflow:hidden;
- background:#202631;
-}
-
-.code-toggle{
- width:100%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:14px 17px;
- border:0;
- background:#eeece7;
- color:#514f58;
- font-weight:900;
- text-align:left;
-}
-
-.code-toggle span:last-child{
- font-size:.78rem;
- color:#777780;
-}
-
-.code-content{display:none}
-.code-content.open{display:block}
-
-.code-toolbar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:10px 15px;
- background:#303744;
- color:#e0e2e7;
- font-size:.78rem;
-}
-
-.copy-btn{
- background:#515c6b;
- color:white;
- border:0;
- border-radius:6px;
- padding:6px 10px;
- font-size:.75rem;
- font-weight:800;
-}
-
-.code-content pre{
- margin:0;
- padding:18px;
- overflow:auto;
- max-height:560px;
- color:#e6e9f0;
- font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;
- tab-size:2;
- white-space:pre;
-}
-
-.note{
- font-size:.82rem;
- color:#85858b;
- margin-top:12px;
-}
-
-.footer{
- text-align:center;
- color:#898a91;
- font-size:.82rem;
- padding:24px 10px 0;
-}
-
-@media(max-width:850px){
- .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tabs .tab:last-child{grid-column:span 2}
-}
-
-@media(max-width:720px){
- .intro-grid{grid-template-columns:1fr}
- .form-grid{grid-template-columns:1fr}
- .skill-grid{grid-template-columns:1fr 1fr}
- .task-head,.task-body{padding:20px}
- .hero{padding:42px 20px}
- .task-head:after{
-  width:42px;
-  height:42px;
-  right:16px;
-  top:18px;
- }
-}
-
-@media(max-width:420px){
- .skill-grid{grid-template-columns:1fr}
- .tabs{grid-template-columns:1fr}
- .tabs .tab:last-child{grid-column:auto}
- .tab{min-height:58px}
+:root {
+  --ink: #302d38;
+  --muted: #777281;
+  --paper: #fbf9f6;
+  --white: #ffffff;
+  --line: #eae5e9;
+  --lavender: #8872aa;
+  --lavender-light: #f0eaf7;
+  --blue: #6797a8;
+  --blue-light: #eaf3f6;
+  --clay: #c77f68;
+  --clay-light: #fbefea;
+  --sage: #77977e;
+  --sage-light: #edf4ed;
+  --gold: #b18e4e;
+  --gold-light: #f7f1e4;
+  --shadow: 0 14px 40px rgba(61, 48, 67, .08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 8% 5%, #eee6f5 0, transparent 25rem),
+    radial-gradient(circle at 95% 30%, #e8f1f1 0, transparent 23rem),
+    var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.6;
+}
+
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+
+.page { max-width: 1120px; margin: auto; padding: 30px 24px 70px; }
+
+.topline {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin-bottom: 24px;
+  color: var(--muted); font-size: .78rem; font-weight: 800;
+  letter-spacing: .13em; text-transform: uppercase;
+}
+
+.topline span:last-child {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 30px; padding: 7px 13px; letter-spacing: .04em;
+}
+
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(120deg, #eee7f5 0%, #f7f1ec 55%, #e8f1f2 100%);
+  border: 1px solid #e8e0eb; border-radius: 28px;
+  padding: 48px 46px; box-shadow: var(--shadow);
+}
+
+.hero:after {
+  content: ""; position: absolute; width: 230px; height: 230px;
+  border: 35px solid rgba(255,255,255,.38); border-radius: 50%;
+  right: -50px; top: -75px;
+}
+
+.eyebrow {
+  color: var(--lavender); font-size: .76rem; font-weight: 800;
+  letter-spacing: .15em; text-transform: uppercase;
+}
+
+h1, h2, h3 { line-height: 1.2; }
+h1 {
+  max-width: 680px; margin: 12px 0;
+  font: 800 clamp(2.5rem, 6vw, 4.3rem)/1.08 "Playfair Display", serif;
+  letter-spacing: -.04em;
+}
+.hero p { max-width: 650px; color: #625d6c; font-size: 1.02rem; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+.stat {
+  background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.9);
+  padding: 9px 14px; border-radius: 30px; font-size: .8rem; font-weight: 700;
+}
+
+.intro { margin: 38px 0 20px; }
+.intro h2 { font: 700 1.8rem "Playfair Display", serif; margin: 0 0 7px; }
+.intro p { color: var(--muted); margin: 0; }
+
+.howto {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  margin: 20px 0 30px;
+}
+.how-card {
+  background: white; border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px; display: flex; gap: 12px; align-items: center;
+}
+.how-number {
+  display: grid; place-items: center; flex: 0 0 34px; height: 34px;
+  border-radius: 11px; background: var(--lavender-light);
+  color: var(--lavender); font-weight: 800;
+}
+.how-card span:last-child { font-size: .87rem; font-weight: 700; }
+
+.exercise-nav {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin: 28px 0 18px;
+}
+.tab {
+  border: 1px solid var(--line); background: white; color: var(--ink);
+  border-radius: 13px; padding: 12px 17px; font-weight: 800;
+  font-size: .88rem; transition: .2s ease;
+}
+.tab:hover { transform: translateY(-2px); box-shadow: 0 6px 18px #302d3814; }
+.tab.active { color: white; border-color: var(--lavender); background: var(--lavender); }
+.tab[data-color="blue"].active { background: var(--blue); border-color: var(--blue); }
+.tab[data-color="clay"].active { background: var(--clay); border-color: var(--clay); }
+.tab[data-color="sage"].active { background: var(--sage); border-color: var(--sage); }
+.tab[data-color="gold"].active { background: var(--gold); border-color: var(--gold); }
+
+.exercise {
+  background: white; border: 1px solid var(--line);
+  border-radius: 23px; padding: 30px; box-shadow: var(--shadow);
+  animation: appear .25s ease;
+}
+@keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+.exercise-head {
+  display: flex; justify-content: space-between; gap: 20px; align-items: flex-start;
+  padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 22px;
+}
+.exercise-head h2 { font: 700 1.8rem "Playfair Display", serif; margin: 6px 0; }
+.exercise-head p { margin: 0; color: var(--muted); max-width: 680px; }
+.tag {
+  display: inline-block; border-radius: 30px; padding: 5px 11px;
+  font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--lavender-light); color: var(--lavender);
+}
+.tag.blue { background: var(--blue-light); color: var(--blue); }
+.tag.clay { background: var(--clay-light); color: var(--clay); }
+.tag.sage { background: var(--sage-light); color: var(--sage); }
+.tag.gold { background: var(--gold-light); color: var(--gold); }
+
+.goal {
+  background: #faf8fc; border-left: 4px solid var(--lavender);
+  border-radius: 0 12px 12px 0; padding: 14px 17px; margin-bottom: 22px;
+}
+.goal.blue { background: var(--blue-light); border-color: var(--blue); }
+.goal.clay { background: var(--clay-light); border-color: var(--clay); }
+.goal.sage { background: var(--sage-light); border-color: var(--sage); }
+.goal.gold { background: var(--gold-light); border-color: var(--gold); }
+.goal strong { display: block; font-size: .8rem; margin-bottom: 3px; }
+.goal p { margin: 0; color: #625d6c; font-size: .9rem; }
+
+.demo {
+  border: 1px solid var(--line); border-radius: 18px;
+  padding: 23px; background: #fff; margin-bottom: 20px;
+}
+.demo-title { font-weight: 800; margin: 0 0 17px; font-size: 1rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.field { margin-bottom: 15px; }
+.field label, .field-label {
+  display: block; font-weight: 700; font-size: .84rem; margin-bottom: 7px;
+}
+input[type="text"], input[type="email"], input[type="password"],
+input[type="number"], textarea, select {
+  width: 100%; border: 1px solid #ded9e1; border-radius: 10px;
+  background: #fff; padding: 11px 12px; color: var(--ink); outline: none;
+}
+textarea { resize: vertical; min-height: 105px; }
+input:focus, textarea:focus, select:focus {
+  border-color: var(--lavender); box-shadow: 0 0 0 3px #8872aa20;
+}
+.help { color: var(--muted); font-size: .78rem; margin-top: 5px; }
+.error { color: #b34d4d; font-size: .78rem; margin-top: 5px; }
+.counter { text-align: right; color: var(--muted); font-size: .78rem; margin-top: 5px; }
+.counter.limit { color: #b34d4d; font-weight: 800; }
+
+.btn {
+  border: 0; border-radius: 10px; padding: 11px 17px;
+  background: var(--lavender); color: white; font-weight: 800;
+  transition: .2s ease;
+}
+.btn:hover:not(:disabled) { filter: brightness(.94); transform: translateY(-1px); }
+.btn:disabled { opacity: .42; cursor: not-allowed; }
+.btn.secondary { background: #eeeaf1; color: #514a5d; }
+.btn.blue { background: var(--blue); }
+.btn.clay { background: var(--clay); }
+.btn.sage { background: var(--sage); }
+.btn.gold { background: var(--gold); }
+.button-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  border: 1px solid #ded9e1; padding: 7px 11px; border-radius: 30px;
+  font-size: .82rem; background: white;
+}
+.pill.selected { background: var(--sage-light); border-color: var(--sage); color: #52745a; font-weight: 800; }
+.notice {
+  border-radius: 11px; padding: 12px 14px; margin-top: 15px;
+  background: var(--sage-light); color: #496c51; font-size: .88rem;
+}
+.notice.warning { background: #fbf1e5; color: #916c35; }
+.review {
+  background: #f8f6fa; border: 1px solid var(--line);
+  border-radius: 14px; padding: 17px; margin: 15px 0;
+}
+.review p { margin: 5px 0; font-size: .9rem; }
+.stepper { display: flex; gap: 8px; margin-bottom: 20px; }
+.step {
+  flex: 1; height: 6px; background: #eae6ed; border-radius: 20px;
+}
+.step.done { background: var(--lavender); }
+.radio-row, .check-row { display: flex; flex-wrap: wrap; gap: 13px; }
+.radio-row label, .check-row label { font-size: .88rem; display: flex; gap: 6px; align-items: center; }
+.source {
+  border: 1px solid var(--line); border-radius: 13px; overflow: hidden;
+}
+.source summary {
+  cursor: pointer; padding: 14px 17px; font-weight: 800;
+  background: #faf9fb; font-size: .88rem;
+}
+.source pre {
+  margin: 0; padding: 18px; overflow-x: auto;
+  background: #292735; color: #eee9f5; font: .78rem/1.65 Consolas, monospace;
+  white-space: pre;
+}
+.rating { display: flex; gap: 10px; }
+.rating label {
+  display: grid; place-items: center; width: 45px; height: 42px;
+  border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+  font-weight: 800;
+}
+.rating input { accent-color: var(--gold); }
+.success-card {
+  text-align: center; background: var(--sage-light);
+  border-radius: 15px; padding: 22px; color: #496c51;
+}
+.success-card h3 { margin: 5px 0; }
+footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 30px 0 0; }
+
+@media(max-width:700px) {
+  .page { padding: 18px 13px 45px; }
+  .hero { padding: 30px 23px; }
+  .exercise { padding: 20px 15px; }
+  .exercise-head { display: block; }
+  .howto { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; gap: 0; }
 }
 </style>
 </head>
 
 <body>
-
-<header class="hero">
- <div class="hero-inner">
-  <div class="eyebrow">WEB PROGRAMMING · WEEK 13</div>
-  <h1>React Forms Studio</h1>
-  <p>A hands-on collection of five React form exercises. Explore the goal, try the working example, and open the source code to understand how each component is built.</p>
-  <div class="hero-meta">
-   <span class="meta-pill">05 exercises</span>
-   <span class="meta-pill">Controlled components</span>
-   <span class="meta-pill">React useState</span>
-   <span class="meta-pill">Validation &amp; events</span>
+<div class="page">
+  <div class="topline">
+    <span>Web Programming · Week 13</span>
+    <span>React Forms Studio</span>
   </div>
- </div>
-</header>
 
-<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Controlled components · React practice</div>
+    <h1>Practise React Forms</h1>
+    <p>
+      A hands-on collection of five form exercises. Explore each goal,
+      try the interactive example, and open the React source code to study
+      how the component works.
+    </p>
+    <div class="stats">
+      <span class="stat">05 exercises</span>
+      <span class="stat">React useState</span>
+      <span class="stat">Form validation</span>
+      <span class="stat">Live demonstrations</span>
+    </div>
+  </header>
 
-<section class="intro-grid">
- <div class="intro-card">
-  <h2>Practise React Forms</h2>
-  <p>React forms connect the values users enter with component state. These exercises practise controlled inputs, validation, conditional rendering, and clear feedback.</p>
-  <div class="concept-row">
-   <span class="concept">useState</span>
-   <span class="concept">Controlled inputs</span>
-   <span class="concept">Checkboxes</span>
-   <span class="concept">Validation</span>
-   <span class="concept">Character limits</span>
-   <span class="concept">Form submission</span>
+  <section class="intro">
+    <h2>How to use this page</h2>
+    <p>Work through the exercises one at a time. You can switch between them whenever you like.</p>
+  </section>
+
+  <div class="howto">
+    <div class="how-card"><span class="how-number">01</span><span>Read the exercise goal</span></div>
+    <div class="how-card"><span class="how-number">02</span><span>Try the interactive demo</span></div>
+    <div class="how-card"><span class="how-number">03</span><span>Open and study the React source</span></div>
   </div>
- </div>
 
- <aside class="side-card">
-  <h3>How to use this page</h3>
-  <p><strong>01</strong> Read the goal. <strong>02</strong> Try the live demo. <strong>03</strong> Open “View React source code” to study or copy the complete component.</p>
- </aside>
-</section>
+  <div id="app">
+    <p>Loading the exercises…</p>
+  </div>
 
-<nav class="tabs" aria-label="Choose an exercise">
- <button class="tab active" data-task="e1">
-  <span class="tab-no">E1</span>
-  <span class="tab-name">Code challenge: multi-step registration</span>
- </button>
- <button class="tab" data-task="e2">
-  <span class="tab-no">E2</span>
-  <span class="tab-name">Live character counter</span>
- </button>
- <button class="tab" data-task="e3">
-  <span class="tab-no">E3</span>
-  <span class="tab-name">Contact form with validation</span>
- </button>
- <button class="tab" data-task="e4">
-  <span class="tab-no">E4</span>
-  <span class="tab-name">Skills checklist with counter</span>
- </button>
- <button class="tab" data-task="e5">
-  <span class="tab-no">E5</span>
-  <span class="tab-name">Video lecture challenge: course feedback form</span>
- </button>
-</nav>
+  <footer>Week 13 · React Forms · Interactive study page</footer>
+</div>
 
-<div id="task-root"></div>
+<!-- React is used without JSX or Babel, so no compilation step is needed. -->
+<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 
-<div class="footer">Week 13 · React Forms · Interactive study page</div>
-</main>
+<script>
+(function () {
+  "use strict";
 
-<template id="source-e1"><code>import { useState } from 'react';
+  const h = React.createElement;
+  const useState = React.useState;
 
-const initialData = {
-  name: '',
-  email: '',
-  username: '',
-  password: '',
-  confirmPassword: '',
-  role: 'Student',
-  newsletter: false
-};
+  function Field(props) {
+    return h("div", { className: "field" },
+      h("label", { htmlFor: props.id }, props.label),
+      props.children,
+      props.error ? h("div", { className: "error" }, props.error) : null,
+      props.help ? h("div", { className: "help" }, props.help) : null
+    );
+  }
 
-function RegistrationWizard() {
+  function TextInput(props) {
+    return h("input", {
+      id: props.id,
+      type: props.type || "text",
+      value: props.value,
+      placeholder: props.placeholder || "",
+      onChange: function (e) { props.onChange(e.target.value); }
+    });
+  }
+
+  function E1() {
+    const [step, setStep] = useState(1);
+    const [data, setData] = useState({
+      name: "", email: "", username: "", password: "", confirm: "",
+      role: "Student", newsletter: false
+    });
+    const [submitted, setSubmitted] = useState(false);
+
+    function update(key, value) {
+      setData(function (old) { return Object.assign({}, old, { [key]: value }); });
+    }
+
+    const emailOK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
+    const valid1 = data.name.trim().length >= 2 && emailOK;
+    const valid2 = data.username.trim().length >= 3 &&
+      !/\s/.test(data.username) && data.password.length >= 8 &&
+      data.confirm === data.password;
+
+    function next() { if (step === 1 && valid1) setStep(2); else if (step === 2 && valid2) setStep(3); }
+    function previous() { setStep(function (s) { return Math.max(1, s - 1); }); }
+
+    if (submitted) {
+      return h("div", { className: "success-card" },
+        h("div", null, "✓"),
+        h("h3", null, "Registration complete!"),
+        h("p", null, "Your form was submitted successfully. The full object was logged in the browser console."),
+        h("button", { className: "btn", onClick: function () { setSubmitted(false); setStep(1); } }, "Start again")
+      );
+    }
+
+    return h("div", null,
+      h("div", { className: "stepper" }, [1,2,3].map(function (n) {
+        return h("div", { key: n, className: "step " + (step >= n ? "done" : "") });
+      })),
+      h("p", { className: "help" }, "Step " + step + " of 3"),
+      step === 1 ? h("div", null,
+        h("div", { className: "form-grid" },
+          h(Field, { id: "e1name", label: "Full name" },
+            h(TextInput, { id: "e1name", value: data.name, onChange: function (v) { update("name", v); }, placeholder: "Your name" })
+          ),
+          h(Field, { id: "e1email", label: "Email address", error: data.email && !emailOK ? "Enter a valid email address." : "" },
+            h(TextInput, { id: "e1email", type: "email", value: data.email, onChange: function (v) { update("email", v); }, placeholder: "you@example.com" })
+          )
+        ),
+        h("div", { className: "help" }, "Name must contain at least 2 characters. Enter a valid email address.")
+      ) : null,
+      step === 2 ? h("div", null,
+        h(Field, { id: "e1user", label: "Username", error: data.username && (data.username.trim().length < 3 || /\s/.test(data.username)) ? "Use at least 3 characters and no spaces." : "" },
+          h(TextInput, { id: "e1user", value: data.username, onChange: function (v) { update("username", v); }, placeholder: "Choose a username" })
+        ),
+        h("div", { className: "form-grid" },
+          h(Field, { id: "e1pass", label: "Password", error: data.password && data.password.length < 8 ? "Password must be at least 8 characters." : "" },
+            h(TextInput, { id: "e1pass", type: "password", value: data.password, onChange: function (v) { update("password", v); }, placeholder: "At least 8 characters" })
+          ),
+          h(Field, { id: "e1confirm", label: "Confirm password", error: data.confirm && data.confirm !== data.password ? "Passwords do not match." : "" },
+            h(TextInput, { id: "e1confirm", type: "password", value: data.confirm, onChange: function (v) { update("confirm", v); }, placeholder: "Enter password again" })
+          )
+        )
+      ) : null,
+      step === 3 ? h("div", null,
+        h("div", { className: "field" },
+          h("span", { className: "field-label" }, "Choose your role"),
+          h("div", { className: "radio-row" }, ["Student","TA","Instructor"].map(function (role) {
+            return h("label", { key: role },
+              h("input", { type: "radio", name: "e1role", value: role, checked: data.role === role, onChange: function () { update("role", role); } }),
+              role
+            );
+          }))
+        ),
+        h("div", { className: "field" },
+          h("label", null,
+            h("input", { type: "checkbox", checked: data.newsletter, onChange: function (e) { update("newsletter", e.target.checked); } }),
+            " Subscribe to the newsletter"
+          )
+        ),
+        h("div", { className: "review" },
+          h("strong", null, "Review your information"),
+          h("p", null, "Name: " + data.name),
+          h("p", null, "Email: " + data.email),
+          h("p", null, "Username: " + data.username),
+          h("p", null, "Password: •••••••• (hidden)"),
+          h("p", null, "Role: " + data.role),
+          h("p", null, "Newsletter: " + (data.newsletter ? "Yes" : "No"))
+        )
+      ) : null,
+      h("div", { className: "button-row" },
+        step > 1 ? h("button", { className: "btn secondary", onClick: previous }, "Previous") : null,
+        step < 3 ? h("button", { className: "btn", disabled: step === 1 ? !valid1 : !valid2, onClick: next }, "Next") :
+          h("button", { className: "btn", onClick: function () { console.log("Registration data:", data); setSubmitted(true); } }, "Submit registration")
+      )
+    );
+  }
+
+  function E2() {
+    const [text, setText] = useState("");
+    const remaining = 200 - text.length;
+    return h("div", null,
+      h("div", { className: "field" },
+        h("label", { htmlFor: "e2text" }, "Write a short bio"),
+        h("textarea", {
+          id: "e2text", value: text, maxLength: 200,
+          placeholder: "Tell us a little about yourself…",
+          onChange: function (e) { setText(e.target.value); }
+        }),
+        h("div", { className: "counter " + (remaining === 0 ? "limit" : "") }, text.length + "/200 characters")
+      ),
+      h("div", { className: "button-row" },
+        h("button", { className: "btn blue", disabled: !text.length, onClick: function () { setText(function (t) { return t.slice(0, Math.max(0, t.length - 20)); }); } }, "Remove last 20 characters"),
+        h("button", { className: "btn secondary", disabled: !text.length, onClick: function () { setText(""); } }, "Clear")
+      ),
+      h("div", { className: "help" }, "The textarea stops accepting input when it reaches 200 characters.")
+    );
+  }
+
+  function E3() {
+    const [form, setForm] = useState({ name: "", email: "", message: "" });
+    const [errors, setErrors] = useState({});
+    const [sent, setSent] = useState(false);
+
+    function update(key, value) {
+      setForm(function (old) { return Object.assign({}, old, { [key]: value }); });
+    }
+
+    function submit(e) {
+      e.preventDefault();
+      const nextErrors = {};
+      if (!form.name.trim()) nextErrors.name = "Please enter your name.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) nextErrors.email = "Enter a valid email address.";
+      if (!form.message.trim()) nextErrors.message = "Please write a message.";
+      setErrors(nextErrors);
+      if (Object.keys(nextErrors).length === 0) setSent(true);
+    }
+
+    if (sent) {
+      return h("div", { className: "success-card" },
+        h("h3", null, "Thank you, " + form.name + "!"),
+        h("p", null, "Your message passed validation. This practice demo does not send an email or store your message."),
+        h("button", { className: "btn clay", onClick: function () { setForm({ name: "", email: "", message: "" }); setErrors({}); setSent(false); } }, "Send another message")
+      );
+    }
+
+    return h("form", { onSubmit: submit, noValidate: true },
+      h(Field, { id: "e3name", label: "Your name", error: errors.name },
+        h(TextInput, { id: "e3name", value: form.name, onChange: function (v) { update("name", v); }, placeholder: "Enter your name" })
+      ),
+      h(Field, { id: "e3email", label: "Email address", error: errors.email },
+        h(TextInput, { id: "e3email", type: "email", value: form.email, onChange: function (v) { update("email", v); }, placeholder: "you@example.com" })
+      ),
+      h(Field, { id: "e3message", label: "Message", error: errors.message },
+        h("textarea", { id: "e3message", value: form.message, placeholder: "Write your message…", onChange: function (e) { update("message", e.target.value); } })
+      ),
+      h("button", { className: "btn clay", type: "submit" }, "Submit message")
+    );
+  }
+
+  function E4() {
+    const skills = ["HTML", "CSS", "JavaScript", "React", "Node.js", "Python"];
+    const [selected, setSelected] = useState([]);
+    function toggle(skill) {
+      setSelected(function (old) {
+        return old.includes(skill) ? old.filter(function (s) { return s !== skill; }) : old.concat(skill);
+      });
+    }
+    return h("div", null,
+      h("p", { className: "help" }, "Choose the technologies you have experience with."),
+      h("div", { className: "check-row", style: { margin: "15px 0" } }, skills.map(function (skill) {
+        return h("label", { key: skill },
+          h("input", { type: "checkbox", checked: selected.includes(skill), onChange: function () { toggle(skill); } }),
+          skill
+        );
+      })),
+      h("div", { className: "review" },
+        h("strong", null, selected.length + " skill" + (selected.length === 1 ? "" : "s") + " selected"),
+        h("p", null, selected.length ? selected.join(" · ") : "No skills selected yet.")
+      ),
+      selected.length > 3 ? h("div", { className: "notice warning" }, "You selected more than 3 skills. Try choosing your strongest three!") :
+        h("div", { className: "notice" }, "Great! You have selected " + selected.length + " of 3 recommended skills."),
+      h("div", { className: "button-row" },
+        h("button", { className: "btn sage", disabled: !selected.length, onClick: function () { setSelected([]); } }, "Clear selection")
+      )
+    );
+  }
+
+  function E5() {
+    const [form, setForm] = useState({
+      name: "", id: "", rating: "", topics: [], comments: ""
+    });
+    const [errors, setErrors] = useState({});
+    const [sent, setSent] = useState(false);
+    const topics = ["HTML", "CSS", "JavaScript", "Git", "React"];
+
+    function update(key, value) {
+      setForm(function (old) { return Object.assign({}, old, { [key]: value }); });
+    }
+    function toggleTopic(topic) {
+      update("topics", form.topics.includes(topic) ?
+        form.topics.filter(function (x) { return x !== topic; }) : form.topics.concat(topic));
+    }
+    function submit(e) {
+      e.preventDefault();
+      const nextErrors = {};
+      if (!form.name.trim()) nextErrors.name = "Please enter your name.";
+      if (!/^\d{8}$/.test(form.id)) nextErrors.id = "Student ID must contain exactly 8 digits.";
+      if (!form.rating) nextErrors.rating = "Please select a rating.";
+      setErrors(nextErrors);
+      if (Object.keys(nextErrors).length === 0) {
+        console.log("Course feedback:", form);
+        setSent(true);
+      }
+    }
+
+    if (sent) {
+      return h("div", { className: "success-card" },
+        h("h3", null, "Feedback submitted!"),
+        h("p", null, "Thank you for sharing your feedback. Your responses were logged in the browser console."),
+        h("button", { className: "btn gold", onClick: function () { setForm({ name: "", id: "", rating: "", topics: [], comments: "" }); setErrors({}); setSent(false); } }, "Submit another response")
+      );
+    }
+
+    return h("form", { onSubmit: submit, noValidate: true },
+      h("div", { className: "form-grid" },
+        h(Field, { id: "e5name", label: "Name", error: errors.name },
+          h(TextInput, { id: "e5name", value: form.name, onChange: function (v) { update("name", v); }, placeholder: "Your name" })
+        ),
+        h(Field, { id: "e5id", label: "Student ID (8 digits)", error: errors.id },
+          h("input", { id: "e5id", type: "text", inputMode: "numeric", maxLength: 8, value: form.id, placeholder: "12345678", onChange: function (e) { update("id", e.target.value.replace(/\D/g, "").slice(0, 8)); } })
+        )
+      ),
+      h("div", { className: "field" },
+        h("span", { className: "field-label" }, "How would you rate this course?"),
+        h("div", { className: "rating" }, [5,4,3].map(function (n) {
+          return h("label", { key: n, style: { background: form.rating === String(n) ? "var(--gold-light)" : "white", borderColor: form.rating === String(n) ? "var(--gold)" : "var(--line)" } },
+            h("input", { type: "radio", name: "e5rating", value: n, checked: form.rating === String(n), onChange: function () { update("rating", String(n)); }, style: { position: "absolute", opacity: 0, width: 1, height: 1 } }),
+            n
+          );
+        })),
+        errors.rating ? h("div", { className: "error" }, errors.rating) : null
+      ),
+      h("div", { className: "field" },
+        h("span", { className: "field-label" }, "Which topics did you find useful? (Optional)"),
+        h("div", { className: "pills" }, topics.map(function (topic) {
+          return h("label", { key: topic, className: "pill " + (form.topics.includes(topic) ? "selected" : "") },
+            h("input", { type: "checkbox", checked: form.topics.includes(topic), onChange: function () { toggleTopic(topic); }, style: { marginRight: 5 } }),
+            topic
+          );
+        }))
+      ),
+      h("div", { className: "field" },
+        h("label", { htmlFor: "e5comments" }, "Additional comments (optional)"),
+        h("textarea", { id: "e5comments", maxLength: 300, value: form.comments, placeholder: "Share your thoughts…", onChange: function (e) { update("comments", e.target.value); } }),
+        h("div", { className: "counter " + (form.comments.length === 300 ? "limit" : "") }, form.comments.length + "/300 characters")
+      ),
+      h("button", { className: "btn gold", type: "submit" }, "Submit feedback")
+    );
+  }
+
+  const exercises = [
+    {
+      id: "E1", color: "", title: "Multi-step registration",
+      subtitle: "Code challenge · RegistrationWizard.jsx",
+      goal: "Build a three-step registration wizard. Validate each step before moving forward, preserve values when navigating back, and show a final review with the password hidden.",
+      component: E1,
+      source: `function RegistrationWizard() {
   const [step, setStep] = useState(1);
-  const [form, setForm] = useState(initialData);
-  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({
+    name: "", email: "", username: "",
+    password: "", confirm: "",
+    role: "Student", newsletter: false
+  });
 
-  const update = (event) => {
-    const { name, value, type, checked } = event.target;
-    setForm({ ...form, [name]: type === 'checkbox' ? checked : value });
-  };
-
-  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
+  const validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(form.email);
   const stepOneValid = form.name.trim().length >= 2 && validEmail;
   const stepTwoValid =
     form.username.trim().length >= 3 &&
-    !/\s/.test(form.username) &&
+    !/\\s/.test(form.username) &&
     form.password.length >= 8 &&
-    form.password === form.confirmPassword;
+    form.password === form.confirm;
 
-  const next = () => {
+  function update(key, value) {
+    setForm(old => ({ ...old, [key]: value }));
+  }
+
+  function next() {
     if (step === 1 && stepOneValid) setStep(2);
     if (step === 2 && stepTwoValid) setStep(3);
-  };
+  }
 
-  const previous = () => setStep(step - 1);
+  function previous() {
+    setStep(old => Math.max(1, old - 1));
+  }
 
-  const submit = (event) => {
-    event.preventDefault();
-    console.log('Registration data:', form);
-    setSubmitted(true);
-  };
+  function submit() {
+    console.log("Registration:", form);
+  }
 
-  return (
-    <div className="card">
-      <h2>Create your account</h2>
-      <p>Step {step} of 3</p>
-
-      <div className="progress">
-        {[1, 2, 3].map((number) => (
-          <span
-            key={number}
-            className={number <= step ? 'active' : ''}
-          />
-        ))}
-      </div>
-
-      {step === 1 && (
-        <section>
-          <h3>Personal information</h3>
-          <label>
-            Full name
-            <input
-              name="name"
-              value={form.name}
-              onChange={update}
-              placeholder="Your name"
-            />
-          </label>
-          <label>
-            Email
-            <input
-              name="email"
-              type="email"
-              value={form.email}
-              onChange={update}
-              placeholder="you@example.com"
-            />
-          </label>
-          <p>Name must contain at least 2 characters and email must be valid.</p>
-          <button type="button" disabled={!stepOneValid} onClick={next}>
-            Next
-          </button>
-        </section>
-      )}
-
-      {step === 2 && (
-        <section>
-          <h3>Account details</h3>
-          <label>
-            Username
-            <input name="username" value={form.username} onChange={update} />
-          </label>
-          <label>
-            Password
-            <input
-              name="password"
-              type="password"
-              value={form.password}
-              onChange={update}
-            />
-          </label>
-          <label>
-            Confirm password
-            <input
-              name="confirmPassword"
-              type="password"
-              value={form.confirmPassword}
-              onChange={update}
-            />
-          </label>
-          <p>Username: 3+ characters, no spaces. Password: 8+ characters and must match.</p>
-          <button type="button" onClick={previous}>Previous</button>
-          <button type="button" disabled={!stepTwoValid} onClick={next}>Next</button>
-        </section>
-      )}
-
-      {step === 3 && (
-        <form onSubmit={submit}>
-          <h3>Preferences &amp; review</h3>
-          <p>Select your role:</p>
-          {['Student', 'TA', 'Instructor'].map((role) => (
-            <label key={role}>
-              <input
-                type="radio"
-                name="role"
-                value={role}
-                checked={form.role === role}
-                onChange={update}
-              />
-              {role}
-            </label>
-          ))}
-          <label>
-            <input
-              type="checkbox"
-              name="newsletter"
-              checked={form.newsletter}
-              onChange={update}
-            />
-            Receive the newsletter
-          </label>
-
-          <div className="review">
-            <p>Name: {form.name}</p>
-            <p>Email: {form.email}</p>
-            <p>Username: {form.username}</p>
-            <p>Password: {'•'.repeat(form.password.length)}</p>
-            <p>Role: {form.role}</p>
-            <p>Newsletter: {form.newsletter ? 'Yes' : 'No'}</p>
-          </div>
-          <button type="button" onClick={previous}>Previous</button>
-          <button type="submit">Complete registration</button>
-        </form>
-      )}
-
-      {submitted && <p role="status">Registration complete! Check the console for the submitted object.</p>}
-    </div>
-  );
-}
-
-export default RegistrationWizard;</code></template>
-
-<template id="source-e2"><code>import { useState } from 'react';
-
-// A controlled textarea with a maximum of 200 characters.
-const MAX = 200;
-
-function BioCounter() {
-  const [bio, setBio] = useState('');
-  const full = bio.length >= MAX;
+  // Render the current step, progress indicator,
+  // Previous and Next buttons, and final review.
+}`
+    },
+    {
+      id: "E2", color: "blue", title: "Live character counter",
+      subtitle: "BioCounter.jsx",
+      goal: "Create a controlled textarea with a maximum of 200 characters. Display the live character count, disable input at the limit, and provide buttons to remove the last 20 characters or clear the text.",
+      component: E2,
+      source: `function BioCounter() {
+  const [bio, setBio] = useState("");
+  const remaining = 200 - bio.length;
 
   return (
-    <div className="card">
-      <label htmlFor="bio-text">Your bio</label>
+    <div>
       <textarea
-        id="bio-text"
-        rows="4"
         value={bio}
-        disabled={full}
-        onChange={(e) => setBio(e.target.value.slice(0, MAX))}
-        aria-describedby="bio-count"
-        placeholder="Tell us about yourself"
+        maxLength={200}
+        onChange={e => setBio(e.target.value)}
       />
-      <p
-        id="bio-count"
-        className={MAX - bio.length < 20 ? 'count low' : 'count'}
-      >
-        {bio.length} / {MAX}
-      </p>
+      <p>{bio.length}/200</p>
 
-      {/* A disabled textarea needs buttons to edit or clear the text. */}
-      {full && (
-        <div role="status">
-          <p>You reached the limit.</p>
-          <div className="buttons">
-            <button
-              type="button"
-              onClick={() => setBio(bio.slice(0, -20))}
-            >
-              Remove last 20 characters
-            </button>
-            <button
-              type="button"
-              onClick={() => setBio('')}
-            >
-              Clear
-            </button>
-          </div>
-        </div>
-      )}
+      <button onClick={() =>
+        setBio(old => old.slice(0, Math.max(0, old.length - 20)))
+      }>
+        Remove last 20
+      </button>
+
+      <button onClick={() => setBio("")}>
+        Clear
+      </button>
     </div>
   );
-}
-
-export default BioCounter;</code></template>
-
-<template id="source-e3"><code>import { useState } from 'react';
-
-function ContactForm() {
+}`
+    },
+    {
+      id: "E3", color: "clay", title: "Contact form with validation",
+      subtitle: "ContactForm.jsx",
+      goal: "Build a controlled contact form with name, email, and message fields. Validate the values when the form is submitted, show an error beside each invalid field, and display a thank-you message after a valid submission.",
+      component: E3,
+      source: `function ContactForm() {
   const [form, setForm] = useState({
-    name: '',
-    email: '',
-    message: ''
+    name: "", email: "", message: ""
   });
   const [errors, setErrors] = useState({});
-  const [sent, setSent] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-  const update = (event) => {
-    const { name, value } = event.target;
-    setForm({ ...form, [name]: value });
-  };
+  function handleSubmit(e) {
+    e.preventDefault();
+    const nextErrors = {};
 
-  const validate = () => {
-    const newErrors = {};
-    if (!form.name.trim()) newErrors.name = 'Please enter your name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      newErrors.email = 'Please enter a valid email address.';
+    if (!form.name.trim())
+      nextErrors.name = "Name is required";
+
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(form.email))
+      nextErrors.email = "Enter a valid email";
+
+    if (!form.message.trim())
+      nextErrors.message = "Message is required";
+
+    setErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length === 0) {
+      setSubmitted(true);
     }
-    if (form.message.trim().length < 10) {
-      newErrors.message = 'Message must be at least 10 characters.';
-    }
-    return newErrors;
-  };
+  }
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const validationErrors = validate();
-    setErrors(validationErrors);
+  // Use value and onChange for every input.
+  // Show errors beside their matching fields.
+  // Display a thank-you message when submitted.
+}`
+    },
+    {
+      id: "E4", color: "sage", title: "Skills checklist with counter",
+      subtitle: "SkillPicker.jsx",
+      goal: "Display six skills as checkboxes: HTML, CSS, JavaScript, React, Node.js, and Python. Track the selected skills and show a warning whenever the user selects more than three.",
+      component: E4,
+      source: `function SkillPicker() {
+  const skills = [
+    "HTML", "CSS", "JavaScript",
+    "React", "Node.js", "Python"
+  ];
 
-    if (Object.keys(validationErrors).length === 0) {
-      setSent(true);
-    }
-  };
+  const [selected, setSelected] = useState([]);
 
-  const resetForm = () => {
-    setForm({ name: '', email: '', message: '' });
-    setErrors({});
-    setSent(false);
-  };
-
-  if (sent) {
-    return (
-      <div className="card" role="status">
-        <h2>Thank you, {form.name}!</h2>
-        <p>Your message passed validation successfully.</p>
-        <button type="button" onClick={resetForm}>Send another message</button>
-      </div>
+  function toggleSkill(skill) {
+    setSelected(old =>
+      old.includes(skill)
+        ? old.filter(item => item !== skill)
+        : [...old, skill]
     );
   }
 
   return (
-    <form className="card" onSubmit={handleSubmit} noValidate>
-      <label>
-        Name
-        <input name="name" value={form.name} onChange={update} />
-        {errors.name && <span role="alert">{errors.name}</span>}
-      </label>
+    <div>
+      {skills.map(skill => (
+        <label key={skill}>
+          <input
+            type="checkbox"
+            checked={selected.includes(skill)}
+            onChange={() => toggleSkill(skill)}
+          />
+          {skill}
+        </label>
+      ))}
 
-      <label>
-        Email
-        <input
-          name="email"
-          type="email"
-          value={form.email}
-          onChange={update}
-        />
-        {errors.email && <span role="alert">{errors.email}</span>}
-      </label>
-
-      <label>
-        Message
-        <textarea
-          name="message"
-          rows="5"
-          value={form.message}
-          onChange={update}
-        />
-        {errors.message && <span role="alert">{errors.message}</span>}
-      </label>
-
-      <button type="submit">Submit message</button>
-    </form>
-  );
-}
-
-export default ContactForm;</code></template>
-
-<template id="source-e4"><code>import { useState } from 'react';
-
-const skills = [
-  'HTML',
-  'CSS',
-  'JavaScript',
-  'React',
-  'Node.js',
-  'Python'
-];
-
-function SkillPicker() {
-  const [selectedSkills, setSelectedSkills] = useState([]);
-
-  const toggleSkill = (skill) => {
-    setSelectedSkills((current) =>
-      current.includes(skill)
-        ? current.filter((item) => item !== skill)
-        : [...current, skill]
-    );
-  };
-
-  const tooMany = selectedSkills.length > 3;
-
-  return (
-    <div className="card">
-      <h2>Choose your skills</h2>
-      <p>Select the technologies you know.</p>
-
-      <div className="skill-list">
-        {skills.map((skill) => (
-          <label key={skill}>
-            <input
-              type="checkbox"
-              checked={selectedSkills.includes(skill)}
-              onChange={() => toggleSkill(skill)}
-            />
-            {skill}
-          </label>
-        ))}
-      </div>
-
-      <p>
-        Selected: {selectedSkills.length}
-      </p>
-
-      {tooMany && (
-        <p role="alert">
-          You selected more than 3 skills. Try choosing 3 or fewer.
-        </p>
-      )}
-
-      <p>
-        Your skills: {selectedSkills.length
-          ? selectedSkills.join(', ')
-          : 'No skills selected yet'}
-      </p>
-
-      <button
-        type="button"
-        onClick={() => setSelectedSkills([])}
-      >
-        Clear selection
-      </button>
+      <p>{selected.length} selected</p>
+      {selected.length > 3 &&
+        <p>Please choose your strongest three.</p>
+      }
     </div>
   );
-}
+}`
+    },
+    {
+      id: "E5", color: "gold", title: "Course feedback form",
+      subtitle: "Video lecture challenge · CourseFeedback.jsx",
+      goal: "Create a course feedback form with a name, an exactly 8-digit student ID, a rating (5, 4, or 3), optional topic checkboxes, and optional comments limited to 300 characters. Validate the required fields before showing a thank-you message.",
+      component: E5,
+      source: `function CourseFeedback() {
+  const [name, setName] = useState("");
+  const [studentId, setStudentId] = useState("");
+  const [rating, setRating] = useState("");
+  const [topics, setTopics] = useState([]);
+  const [comments, setComments] = useState("");
 
-export default SkillPicker;</code></template>
+  function handleSubmit(e) {
+    e.preventDefault();
 
-<template id="source-e5"><code>import { useState } from 'react';
+    const validName = name.trim().length > 0;
+    const validId = /^\\d{8}$/.test(studentId);
+    const validRating = rating !== "";
 
-const topics = ['HTML', 'CSS', 'JavaScript', 'Git', 'React'];
-
-function CourseFeedback() {
-  const [name, setName] = useState('');
-  const [studentId, setStudentId] = useState('');
-  const [rating, setRating] = useState('');
-  const [selectedTopics, setSelectedTopics] = useState([]);
-  const [comments, setComments] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState('');
-
-  const toggleTopic = (topic) => {
-    setSelectedTopics((current) =>
-      current.includes(topic)
-        ? current.filter((item) => item !== topic)
-        : [...current, topic]
-    );
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    if (!name.trim() || !/^\d{8}$/.test(studentId) || !rating) {
-      setError('Please complete your name, 8-digit student ID, and rating.');
+    if (!validName || !validId || !validRating) {
       return;
     }
 
-    setError('');
-    setSubmitted(true);
-
     console.log({
-      name,
-      studentId,
-      rating,
-      selectedTopics,
-      comments
+      name, studentId, rating, topics, comments
     });
-  };
-
-  const canSubmit =
-    name.trim().length > 0 &&
-    /^\d{8}$/.test(studentId) &&
-    rating !== '';
-
-  if (submitted) {
-    return (
-      <div className="card" role="status">
-        <h2>Thank you for your feedback, {name}!</h2>
-        <p>Rating: {rating} stars</p>
-        <p>Topics: {selectedTopics.join(', ') || 'None selected'}</p>
-        <p>Your feedback has been recorded in this demo.</p>
-        <button type="button" onClick={() => setSubmitted(false)}>
-          Edit response
-        </button>
-      </div>
-    );
   }
 
   return (
-    <form className="card" onSubmit={handleSubmit}>
-      <label>
-        Name
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-      </label>
-
-      <label>
-        Student ID (8 digits)
-        <input
-          type="text"
-          inputMode="numeric"
-          maxLength="8"
-          value={studentId}
-          onChange={(e) =>
-            setStudentId(e.target.value.replace(/\D/g, '').slice(0, 8))
-          }
-        />
-      </label>
-
-      <fieldset>
-        <legend>Rate this course</legend>
-        {[5, 4, 3].map((stars) => (
-          <label key={stars}>
-            <input
-              type="radio"
-              name="rating"
-              value={stars}
-              checked={rating === String(stars)}
-              onChange={(e) => setRating(e.target.value)}
-            />
-            {stars} stars
-          </label>
-        ))}
-      </fieldset>
-
-      <fieldset>
-        <legend>Topics covered (optional)</legend>
-        {topics.map((topic) => (
-          <label key={topic}>
-            <input
-              type="checkbox"
-              checked={selectedTopics.includes(topic)}
-              onChange={() => toggleTopic(topic)}
-            />
-            {topic}
-          </label>
-        ))}
-      </fieldset>
-
-      <label>
-        Comments (optional)
-        <textarea
-          rows="4"
-          maxLength="300"
-          value={comments}
-          onChange={(e) => setComments(e.target.value)}
-        />
-      </label>
-      <p>{comments.length} / 300</p>
-
-      {error && <p role="alert">{error}</p>}
-
-      <button type="submit" disabled={!canSubmit}>
-        Submit feedback
-      </button>
+    <form onSubmit={handleSubmit}>
+      {/* Controlled inputs and validation */}
+      <textarea
+        value={comments}
+        maxLength={300}
+        onChange={e => setComments(e.target.value)}
+      />
+      <p>{comments.length}/300</p>
+      <button type="submit">Submit feedback</button>
     </form>
   );
-}
+}`
+    }
+  ];
 
-export default CourseFeedback;</code></template>
+  function App() {
+    const [active, setActive] = useState(0);
+    const current = exercises[active];
+    const Demo = current.component;
 
-<script type="text/babel">
-const { useState } = React;
-
-const sourceNames = {
- e1: 'RegistrationWizard.jsx',
- e2: 'BioCounter.jsx',
- e3: 'ContactForm.jsx',
- e4: 'SkillPicker.jsx',
- e5: 'CourseFeedback.jsx'
-};
-
-function SourcePanel({ id }) {
- const [open, setOpen] = useState(false);
- const [copied, setCopied] = useState(false);
- const code = document.querySelector('#source-' + id).content.textContent.trim();
-
- const copy = async () => {
-  try {
-   await navigator.clipboard.writeText(code);
-   setCopied(true);
-   setTimeout(() => setCopied(false), 1600);
-  } catch {
-   setCopied(false);
-   alert('Please select and copy the code manually.');
-  }
- };
-
- return <section className="code-wrap">
-  <button className="code-toggle" onClick={() => setOpen(!open)} aria-expanded={open}>
-   <span>⌘ &nbsp; View React source code · {sourceNames[id]}</span>
-   <span>{open ? 'Hide code −' : 'Show code +'}</span>
-  </button>
-
-  <div className={'code-content ' + (open ? 'open' : '')}>
-   <div className="code-toolbar">
-    <span>{sourceNames[id]} · JSX</span>
-    <button className="copy-btn" onClick={copy}>{copied ? 'Copied!' : 'Copy code'}</button>
-   </div>
-   <pre><code>{code}</code></pre>
-  </div>
- </section>;
-}
-
-function E1() {
- const initial = {
-  name:'',
-  email:'',
-  username:'',
-  password:'',
-  confirmPassword:'',
-  role:'Student',
-  newsletter:false
- };
-
- const [step,setStep] = useState(1);
- const [form,setForm] = useState(initial);
- const [done,setDone] = useState(false);
-
- const update = e => {
-  const {name,value,type,checked} = e.target;
-  setForm({...form,[name]:type==='checkbox'?checked:value});
- };
-
- const emailOK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
- const valid1 = form.name.trim().length>=2 && emailOK;
- const valid2 =
-  form.username.trim().length>=3 &&
-  !/\s/.test(form.username) &&
-  form.password.length>=8 &&
-  form.password===form.confirmPassword;
-
- const finish = e => {
-  e.preventDefault();
-  console.log('Registration data:',form);
-  setDone(true);
- };
-
- return <div className="demo-panel">
-  <div className="demo-label">Interactive demo · Multi-step registration</div>
-
-  <div className="wizard-top">
-   {[1,2,3].map(n=><span key={n} className={'step '+(n<=step?'done':'')}></span>)}
-  </div>
-
-  <div className="step-caption">
-   STEP {step} OF 3 · {['PERSONAL INFORMATION','ACCOUNT DETAILS','PREFERENCES & REVIEW'][step-1]}
-  </div>
-
-  {step===1 && <div>
-   <div className="field">
-    <label>Full name</label>
-    <input name="name" value={form.name} onChange={update} placeholder="e.g. Puja Shrestha"/>
-    {form.name && form.name.trim().length<2 && <span className="error">Please enter at least 2 characters.</span>}
-   </div>
-
-   <div className="field">
-    <label>Email address</label>
-    <input name="email" type="email" value={form.email} onChange={update} placeholder="you@example.com"/>
-    {form.email && !emailOK && <span className="error">Please enter a valid email address.</span>}
-   </div>
-
-   <button className="btn" disabled={!valid1} onClick={()=>setStep(2)}>Next step →</button>
-  </div>}
-
-  {step===2 && <div>
-   <div className="field">
-    <label>Username</label>
-    <input name="username" value={form.username} onChange={update} placeholder="At least 3 characters, no spaces"/>
-    {form.username && (form.username.trim().length<3 || /\s/.test(form.username)) && <span className="error">Use at least 3 characters and no spaces.</span>}
-   </div>
-
-   <div className="form-grid">
-    <div className="field">
-     <label>Password</label>
-     <input name="password" type="password" value={form.password} onChange={update} placeholder="At least 8 characters"/>
-     {form.password && form.password.length<8 && <span className="error">At least 8 characters.</span>}
-    </div>
-
-    <div className="field">
-     <label>Confirm password</label>
-     <input name="confirmPassword" type="password" value={form.confirmPassword} onChange={update} placeholder="Repeat password"/>
-     {form.confirmPassword && form.password!==form.confirmPassword && <span className="error">Passwords do not match.</span>}
-    </div>
-   </div>
-
-   <div className="btn-row">
-    <button className="btn secondary" onClick={()=>setStep(1)}>← Previous</button>
-    <button className="btn" disabled={!valid2} onClick={()=>setStep(3)}>Next step →</button>
-   </div>
-  </div>}
-
-  {step===3 && <form onSubmit={finish}>
-   <div className="field">
-    <span className="field-label">Choose your role</span>
-    <div className="choice-row">
-     {['Student','TA','Instructor'].map(role=>
-      <label className="choice" key={role}>
-       <input type="radio" name="role" value={role} checked={form.role===role} onChange={update}/>
-       {role}
-      </label>
-     )}
-    </div>
-   </div>
-
-   <label className="choice">
-    <input type="checkbox" name="newsletter" checked={form.newsletter} onChange={update}/>
-    Subscribe to the newsletter
-   </label>
-
-   <div className="review">
-    <b>Review your information</b>
-    <p>Name: {form.name}</p>
-    <p>Email: {form.email}</p>
-    <p>Username: {form.username}</p>
-    <p>Password: {'•'.repeat(form.password.length)} (hidden)</p>
-    <p>Role: {form.role}</p>
-    <p>Newsletter: {form.newsletter?'Yes':'No'}</p>
-   </div>
-
-   <div className="btn-row">
-    <button type="button" className="btn secondary" onClick={()=>setStep(2)}>← Previous</button>
-    <button className="btn" type="submit">Complete registration ✓</button>
-   </div>
-  </form>}
-
-  {done && <div className="status">Registration completed! The submitted object has also been logged in the browser console. This is a practice demo, not a real account service.</div>}
- </div>;
-}
-
-function E2() {
- const [bio,setBio] = useState('');
- const full = bio.length>=200;
-
- return <div className="demo-panel">
-  <div className="demo-label">Interactive demo · Controlled textarea</div>
-
-  <div className="field">
-   <label>Your bio</label>
-   <textarea
-    rows="5"
-    value={bio}
-    disabled={full}
-    onChange={e=>setBio(e.target.value.slice(0,200))}
-    placeholder="Write a short introduction about yourself..."
-   />
-  </div>
-
-  <div className="counter-row">
-   <span>{full?'Maximum reached':'Keep it concise'}</span>
-   <strong className={'counter '+(bio.length>=180?'low':'')}>{bio.length} / 200</strong>
-  </div>
-
-  <div className="meter">
-   <span style={{width:(bio.length/200*100)+'%'}}></span>
-  </div>
-
-  {full && <div className="status" style={{background:'#fff0e9',color:'#a75b3e'}}>
-   You reached the 200-character limit. The textarea is now disabled.
-  </div>}
-
-  {full && <div className="btn-row">
-   <button className="btn peach" onClick={()=>setBio(bio.slice(0,-20))}>Remove last 20 characters</button>
-   <button className="btn secondary" onClick={()=>setBio('')}>Clear all</button>
-  </div>}
- </div>;
-}
-
-function E3() {
- const [form,setForm] = useState({name:'',email:'',message:''});
- const [errors,setErrors] = useState({});
- const [sent,setSent] = useState(false);
-
- const update = e => setForm({...form,[e.target.name]:e.target.value});
-
- const submit = e => {
-  e.preventDefault();
-  const next = {};
-
-  if(!form.name.trim()) next.name='Please enter your name.';
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email='Please enter a valid email.';
-  if(form.message.trim().length<10) next.message='Please write at least 10 characters.';
-
-  setErrors(next);
-  if(!Object.keys(next).length) setSent(true);
- };
-
- const reset = () => {
-  setForm({name:'',email:'',message:''});
-  setErrors({});
-  setSent(false);
- };
-
- return <div className="demo-panel">
-  <div className="demo-label">Interactive demo · Form validation</div>
-
-  {sent ?
-   <div className="status">
-    <h3>Message ready, {form.name}!</h3>
-    Your entries passed validation. This is a front-end practice demo; it does not send an email or store data on a server.
-    <div className="btn-row">
-     <button className="btn mint" onClick={reset}>Send another message</button>
-    </div>
-   </div>
-   :
-   <form onSubmit={submit} noValidate>
-    <div className="field">
-     <label>Your name</label>
-     <input name="name" value={form.name} onChange={update} placeholder="Your name"/>
-     {errors.name&&<span className="error">{errors.name}</span>}
-    </div>
-
-    <div className="field">
-     <label>Email address</label>
-     <input name="email" type="email" value={form.email} onChange={update} placeholder="you@example.com"/>
-     {errors.email&&<span className="error">{errors.email}</span>}
-    </div>
-
-    <div className="field">
-     <label>Your message</label>
-     <textarea name="message" rows="4" value={form.message} onChange={update} placeholder="Write your message..."/>
-     {errors.message&&<span className="error">{errors.message}</span>}
-    </div>
-
-    <button className="btn" type="submit">Validate &amp; submit message →</button>
-   </form>
-  }
- </div>;
-}
-
-function E4() {
- const skills=['HTML','CSS','JavaScript','React','Node.js','Python'];
- const [selected,setSelected] = useState([]);
-
- const toggle = s => setSelected(current=>
-  current.includes(s)
-   ? current.filter(x=>x!==s)
-   : [...current,s]
- );
-
- return <div className="demo-panel">
-  <div className="demo-label">Interactive demo · Checkbox state</div>
-
-  <p style={{marginTop:0,color:'#77768b'}}>Select the technologies you have practised.</p>
-
-  <div className="skill-grid">
-   {skills.map(skill=>
-    <label className="skill-option" key={skill}>
-     <input type="checkbox" checked={selected.includes(skill)} onChange={()=>toggle(skill)}/>
-     {skill}
-    </label>
-   )}
-  </div>
-
-  <div className="counter-row" style={{marginTop:16}}>
-   <span>Selected skills</span>
-   <strong className="skill-count">{selected.length} / 6</strong>
-  </div>
-
-  {selected.length>3 && <div className="status" style={{background:'#fff0e9',color:'#a75b3e'}}>
-   You selected more than 3 skills. The exercise asks you to display a warning when this happens.
-  </div>}
-
-  <div className="concept-row">
-   {selected.length
-    ? selected.map(s=><span className="concept" key={s}>{s}</span>)
-    : <span className="hint">Your selected skills will appear here.</span>
-   }
-  </div>
-
-  <div className="btn-row">
-   <button className="btn secondary" onClick={()=>setSelected([])}>Clear selection</button>
-  </div>
- </div>;
-}
-
-function E5() {
- const topics=['HTML','CSS','JavaScript','Git','React'];
-
- const [name,setName] = useState('');
- const [id,setId] = useState('');
- const [rating,setRating] = useState('');
- const [selected,setSelected] = useState([]);
- const [comments,setComments] = useState('');
- const [error,setError] = useState('');
- const [done,setDone] = useState(false);
-
- const toggle = t => setSelected(cur=>
-  cur.includes(t)?cur.filter(x=>x!==t):[...cur,t]
- );
-
- const valid =
-  name.trim().length>0 &&
-  /^\d{8}$/.test(id) &&
-  rating!=='';
-
- const submit = e => {
-  e.preventDefault();
-
-  if(!valid){
-   setError('Please complete your name, 8-digit student ID, and rating.');
-   return;
+    return h(React.Fragment, null,
+      h("nav", { className: "exercise-nav", "aria-label": "Exercise navigation" },
+        exercises.map(function (item, index) {
+          return h("button", {
+            key: item.id,
+            type: "button",
+            className: "tab " + (active === index ? "active" : ""),
+            "data-color": item.color,
+            "aria-pressed": active === index,
+            onClick: function () { setActive(index); }
+          }, item.id + "  " + item.title);
+        })
+      ),
+      h("section", { className: "exercise", key: current.id },
+        h("div", { className: "exercise-head" },
+          h("div", null,
+            h("span", { className: "tag " + current.color }, current.id + " · React Forms"),
+            h("h2", null, current.title),
+            h("p", null, current.subtitle)
+          )
+        ),
+        h("div", { className: "goal " + current.color },
+          h("strong", null, "EXERCISE GOAL"),
+          h("p", null, current.goal)
+        ),
+        h("div", { className: "demo" },
+          h("h3", { className: "demo-title" }, "Try it yourself"),
+          h(Demo)
+        ),
+        h("details", { className: "source" },
+          h("summary", null, "View React source code"),
+          h("pre", null, h("code", null, current.source))
+        ),
+        h("div", { className: "button-row", style: { justifyContent: "space-between" } },
+          h("button", {
+            className: "btn secondary",
+            disabled: active === 0,
+            onClick: function () { setActive(active - 1); }
+          }, "← Previous exercise"),
+          h("button", {
+            className: "btn",
+            disabled: active === exercises.length - 1,
+            onClick: function () { setActive(active + 1); }
+          }, "Next exercise →")
+        )
+      )
+    );
   }
 
-  setError('');
-  console.log({name,studentId:id,rating,topics:selected,comments});
-  setDone(true);
- };
+  const rootElement = document.getElementById("app");
 
- return <div className="demo-panel">
-  <div className="demo-label">Interactive demo · Course evaluation</div>
-
-  {done ?
-   <div className="status">
-    <h3>Thank you for your feedback, {name}!</h3>
-    <p>Rating: {rating} stars</p>
-    <p>Topics: {selected.join(', ')||'None selected'}</p>
-    <p>Your response is shown here as a local demo only.</p>
-    <button className="btn secondary" onClick={()=>setDone(false)}>Edit response</button>
-   </div>
-   :
-   <form onSubmit={submit}>
-    <div className="form-grid">
-     <div className="field">
-      <label>Name</label>
-      <input value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/>
-     </div>
-
-     <div className="field">
-      <label>Student ID · 8 digits</label>
-      <input
-       type="text"
-       inputMode="numeric"
-       maxLength="8"
-       value={id}
-       onChange={e=>setId(e.target.value.replace(/\D/g,'').slice(0,8))}
-       placeholder="00000000"
-      />
-      {id&&id.length!==8&&<span className="error">Enter exactly 8 digits.</span>}
-     </div>
-    </div>
-
-    <div className="field">
-     <span className="field-label">How would you rate this course?</span>
-     <div className="rating">
-      {[5,4,3].map(n=>
-       <button
-        type="button"
-        key={n}
-        className={rating===String(n)?'selected':''}
-        onClick={()=>setRating(String(n))}
-       >
-        {'★'.repeat(n)} <small>{n}</small>
-       </button>
-      )}
-     </div>
-    </div>
-
-    <div className="field">
-     <span className="field-label">Topics covered <span className="hint">(optional)</span></span>
-     <div className="choice-row">
-      {topics.map(t=>
-       <label className="choice" key={t}>
-        <input type="checkbox" checked={selected.includes(t)} onChange={()=>toggle(t)}/>
-        {t}
-       </label>
-      )}
-     </div>
-    </div>
-
-    <div className="field">
-     <label>Comments <span className="hint">(optional)</span></label>
-     <textarea
-      rows="4"
-      maxLength="300"
-      value={comments}
-      onChange={e=>setComments(e.target.value)}
-      placeholder="Share your thoughts about the course..."
-     />
-     <div className="counter-row">
-      <span>Maximum 300 characters</span>
-      <strong className={'counter '+(comments.length>=280?'low':'')}>{comments.length} / 300</strong>
-     </div>
-    </div>
-
-    {error&&<p className="error" role="alert">{error}</p>}
-
-    <button className="btn" type="submit" disabled={!valid}>Submit course feedback →</button>
-    <p className="hint">Complete your name, 8-digit ID, and rating to enable submission.</p>
-   </form>
+  if (window.React && window.ReactDOM && rootElement) {
+    ReactDOM.createRoot(rootElement).render(h(App));
+  } else {
+    rootElement.innerHTML =
+      '<div class="notice warning">The React library could not load. Please check your internet connection and refresh this page.</div>';
   }
- </div>;
-}
-
-const tasks = {
- e1:{
-  className:'e1',
-  num:'E1',
-  title:'Code challenge: multi-step registration',
-  file:'RegistrationWizard.jsx',
-  goal:'Build a three-step registration form that collects personal information, account details, and preferences. Practise step-by-step validation, disabled Next buttons, preserving values when moving backwards, and a final review before submission.',
-  demo:E1
- },
- e2:{
-  className:'e2',
-  num:'E2',
-  title:'Live character counter',
-  file:'BioCounter.jsx',
-  goal:'Create a controlled textarea with a 200-character maximum. Use React state to update a live character counter, disable the textarea when the limit is reached, and provide buttons to remove the last 20 characters or clear the text.',
-  demo:E2
- },
- e3:{
-  className:'e3',
-  num:'E3',
-  title:'Contact form with validation',
-  file:'ContactForm.jsx',
-  goal:'Create a controlled contact form with name, email, and message fields. Validate the entries when the form is submitted, show a helpful error beside each invalid field, and display a thank-you message after a valid submission.',
-  demo:E3
- },
- e4:{
-  className:'e4',
-  num:'E4',
-  title:'Skills checklist with counter',
-  file:'SkillPicker.jsx',
-  goal:'Use a list of checkboxes to let users select their skills. Practise storing an array in state, adding and removing items, showing a live selection count, and displaying a warning when more than three skills are selected.',
-  demo:E4
- },
- e5:{
-  className:'e5',
-  num:'E5',
-  title:'Video lecture challenge: course feedback form',
-  file:'CourseFeedback.jsx',
-  goal:'Build a course feedback form with a name, an exactly 8-digit student ID, a 3/4/5-star rating, optional topic checkboxes, and a 300-character comment field. Validate required fields, show a live comment counter, and display a thank-you message after submission.',
-  demo:E5
- }
-};
-
-function TaskPage({id}) {
- const task=tasks[id];
- const Demo=task.demo;
-
- return <article className={'task '+task.className}>
-  <header className="task-head">
-   <div className="task-number">{task.num}</div>
-   <h2>{task.title}</h2>
-   <div className="filename">{task.file}</div>
-   <p className="goal"><b>Goal:</b> {task.goal}</p>
-  </header>
-
-  <div className="task-body">
-   <Demo/>
-   <SourcePanel id={id}/>
-
-   {id==='e3'&&<p className="note">Note: This front-end exercise validates the form locally. It does not send an email because the page has no server or email service connected.</p>}
-
-   {id==='e1'&&<p className="note">Study note: The console log is included to demonstrate the submitted object. Real applications should never log passwords or expose them in client-side output.</p>}
-  </div>
- </article>;
-}
-
-function App(){
- const [active,setActive]=useState('e1');
-
- React.useEffect(()=>{
-  document.querySelectorAll('.tab').forEach(btn=>{
-   btn.classList.toggle('active',btn.dataset.task===active);
-  });
- },[active]);
-
- return <TaskPage id={active}/>;
-}
-
-const root=ReactDOM.createRoot(document.getElementById('task-root'));
-root.render(<App/>);
-
-document.querySelectorAll('.tab').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  document.querySelectorAll('.tab').forEach(b=>{
-   b.classList.toggle('active',b===btn);
-  });
-  root.render(<TaskPage id={btn.dataset.task}/>);
- });
-});
+})();
 </script>
-
 </body>
 </html>
-
