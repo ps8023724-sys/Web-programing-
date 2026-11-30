@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +12,6 @@
 
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-
         html { scroll-behavior: smooth; }
 
         body {
@@ -357,17 +355,26 @@
         .cover.c13 { background-color: #F3DCE7; }
         .cover.c14 { background-color: #E9E1F2; }
         .cover.c15 { background-color: #F8DCE6; }
+
         .cover.c16 {
             background-color: #F6D4E0;
             background-image:
                 radial-gradient(rgba(255,255,255,.8) 1.5px, transparent 1.5px),
                 linear-gradient(135deg, #F8DCE6, #E8DDF2);
         }
+
         .cover.c17 {
             background-color: #E4E6F7;
             background-image:
                 radial-gradient(rgba(255,255,255,.85) 1.5px, transparent 1.5px),
                 linear-gradient(135deg, #E5E3F8, #DDF1ED);
+        }
+
+        .cover.c18 {
+            background-color: #E8E2F2;
+            background-image:
+                radial-gradient(rgba(255,255,255,.85) 1.5px, transparent 1.5px),
+                linear-gradient(135deg, #E8E2F2, #DCEBE8);
         }
 
         .latest {
@@ -543,23 +550,25 @@
                     </p>
                     <div class="hero-actions">
                         <a class="btn" href="#weeks">Browse assignments</a>
-                        <a class="btn alt" href="week.html?week=week12_2">See the latest week</a>
+                        <a class="btn alt" href="week.html?week=week13_1">See the latest week</a>
                     </div>
                 </div>
 
                 <aside class="latest-card" aria-label="Latest work">
                     <span class="tagline">Latest assignment</span>
-                    <h2>Week 12_2: React useEffect &amp; Weather</h2>
+                    <h2>Week 13_1: React Forms</h2>
                     <p>
-                        A Weather Dashboard and five React useEffect exercises covering API requests, cleanup functions, browser updates, timers, and live character counting.
+                        Two React form assignments: five interactive form exercises
+                        and a Student Profile Editor with validation and a live
+                        profile preview.
                     </p>
-                    <a href="week.html?week=week12_2">Open Week 12_2 →</a>
+                    <a href="week.html?week=week13_1">Open Week 13_1 →</a>
                 </aside>
             </section>
 
             <section class="stats" aria-label="At a glance">
                 <div class="stat">
-                    <strong>17</strong>
+                    <strong>18</strong>
                     <span>assignment sections</span>
                 </div>
                 <div class="stat">
@@ -683,11 +692,23 @@
                 <div class="cover c17">
                     <span>12</span>
                     <small>React useEffect</small>
-                    <span class="latest">Latest</span>
                 </div>
                 <div class="week-info">
                     <h3>Week 12_2 — React useEffect</h3>
                     <p>Weather Dashboard, API requests, cleanup, timers and live updates</p>
+                    <span class="open">Explore week ↗</span>
+                </div>
+            </a>
+
+            <a class="week-card" href="week.html?week=week13_1">
+                <div class="cover c18">
+                    <span>13</span>
+                    <small>React forms</small>
+                    <span class="latest">Latest</span>
+                </div>
+                <div class="week-info">
+                    <h3>Week 13_1 — React Forms</h3>
+                    <p>Controlled forms, validation, character counters and a student profile editor</p>
                     <span class="open">Explore week ↗</span>
                 </div>
             </a>
