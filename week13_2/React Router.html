@@ -1,1 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 13_2 · React Router</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink:#ffc9dd;--pink2:#ff8fb8;--lav:#e6dcff;--cream:#fff7fb;--brown:#5a3a3a;--blue:#cfe0ff;--line:2px solid var(--brown)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Quicksand,sans-serif;color:var(--brown);line-height:1.65;
+      background:conic-gradient(var(--lav) 25%,#f3ecff 0 50%,var(--lav) 0 75%,#f3ecff 0) 0 0/40px 40px}
+    h1,h2,h3,.btn,.chip,.bar{font-family:'Pixelify Sans',monospace}
+    a{color:inherit}
+    header{background:var(--pink);border-bottom:var(--line);position:sticky;top:0;z-index:5}
+    .wrap{max-width:920px;margin:auto;padding:0 1rem}
+    header .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1rem;justify-content:space-between;align-items:center;padding:.6rem 1rem}
+    main{padding-bottom:3rem}
+    h1{font-size:2.6rem;margin:.1em 0}
+    h2{font-size:1.6rem;margin:1.6em 0 .6em}
+    h3{font-size:1.3rem;margin:.2em 0 .4em}
+    .kicker{margin:1.5rem 0 0;font-weight:700}
+    .btn{display:inline-block;padding:.4rem 1.1rem;margin:.25rem .35rem .25rem 0;border:var(--line);border-radius:8px;background:var(--pink2);color:#fff;text-decoration:none;cursor:pointer;font-size:1rem;box-shadow:3px 3px 0 var(--brown)}
+    .btn:active{transform:translate(3px,3px);box-shadow:none}
+    .btn.ghost{background:var(--cream);color:var(--brown)}
+    .btn.sm{padding:.15rem .8rem;font-size:.9rem}
+    .box{position:relative;background:var(--cream);border:var(--line);border-radius:10px;box-shadow:6px 6px 0 var(--brown);padding:1.3rem;margin:1.8rem 0}
+    .box::before{content:'';position:absolute;top:-14px;left:22px;width:84px;height:24px;transform:rotate(-5deg);
+      background:repeating-linear-gradient(45deg,#ffd0e2 0 8px,#fff7fb 8px 16px);border:1px dashed #d98fae}
+    .pct{display:inline-block;background:var(--pink2);color:#fff;border:var(--line);border-radius:999px;padding:0 .8rem;font-size:.9rem;vertical-align:middle;font-family:'Pixelify Sans',monospace}
+    .tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.5rem 0}
+    .tags li{background:var(--lav);border:1.5px solid var(--brown);border-radius:999px;padding:0 .8rem;font-size:.9rem}
+    ul.list{padding-left:1.2rem}
+    code{background:var(--lav);padding:.05rem .35rem;border-radius:5px;font-size:.92em}
+    pre{background:#3b2a2a;color:#ffe6f0;padding:1rem;border-radius:8px;overflow-x:auto;border:var(--line);font-size:.88rem;line-height:1.5}
+    pre code{background:none;padding:0;color:inherit}
+    details{background:#fff;border:2px dashed var(--pink2);border-radius:8px;padding:.5rem 1rem;margin-top:1rem}
+    summary{cursor:pointer;font-weight:700;font-family:'Pixelify Sans',monospace;font-size:1.1rem}
+    .example{background:var(--lav);border:1.5px solid var(--brown);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0}
+    .demo{background:var(--blue);border:var(--line);border-radius:8px;padding:.9rem;margin:1rem 0}
+    .demo .bar{background:#fff;border:var(--line);border-radius:6px;padding:.2rem .7rem;margin:.5rem 0;word-break:break-all}
+    .demo b.out{color:#c2336f}
+    input{font:inherit;padding:.35rem .6rem;border:var(--line);border-radius:8px;background:#fff;color:var(--brown);max-width:100%}
+    label{font-weight:700;margin-right:.5rem}
+    .chip{border:var(--line);background:var(--cream);border-radius:999px;padding:.1rem 1rem;cursor:pointer;color:var(--brown);font-size:1rem}
+    .chip.on{background:var(--pink2);color:#fff}
+    .note{border-left:5px solid var(--pink2);padding:.2rem .9rem;background:#fff;border-radius:0 8px 8px 0}
+    footer{text-align:center;padding:1.2rem;border-top:var(--line);background:var(--pink)}
+    :focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+    @media(max-width:600px){h1{font-size:2rem}}
+  </style>
+</head>
+<body>
 
+<header>
+  <div class="wrap">
+    <a class="btn ghost sm" href="https://ps8023724-sys.github.io/Web-programing-/">← All weeks</a>
+    <a class="btn sm" href="https://ps8023724-sys.github.io/portfolio-react/">Open my portfolio ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="kicker">Week 13_2</p>
+  <h1>React Router</h1>
+  <p>Client-side routing for React single-page apps: routes, links, URL parameters and nested layouts. Here are this week's three tasks, all deployed on GitHub Pages with their source code on GitHub.</p>
+  <ul class="tags">
+    <li>BrowserRouter</li><li>Routes &amp; Route</li><li>Link &amp; NavLink</li><li>useParams</li><li>useNavigate</li><li>useSearchParams</li><li>Outlet</li>
+  </ul>
+
+  <h2>Tasks</h2>
+
+  <section class="box">
+    <h3>Homework <span class="pct">50%</span></h3>
+    <p>Connect my portfolio to React Router.</p>
+    <ul class="list">
+      <li>React SPA with React Router v6</li>
+      <li>Home, About, Projects and Contact pages inside a shared <code>Layout</code> with <code>NavLink</code> navigation</li>
+      <li>Projects data in <code>data.js</code>, not hardcoded in JSX</li>
+      <li>Detail pages at <code>/projects/:id</code> using <code>useParams</code>, with a <code>useNavigate(-1)</code> Back button</li>
+      <li>React-controlled contact form that logs to the console</li>
+      <li>404 page with <code>path="*"</code></li>
+    </ul>
+    <a class="btn" href="https://ps8023724-sys.github.io/portfolio-react/">Open portfolio ↗</a>
+    <a class="btn ghost" href="https://github.com/ps8023724-sys/portfolio-react">See code ↗</a>
+  </section>
+
+  <section class="box">
+    <h3>Practice challenge <span class="pct">30%</span></h3>
+    <p>Course Catalog App with five routes: <code>/</code>, <code>/courses</code>, <code>/courses/:id</code>, <code>/about</code> and a <code>*</code> 404 page.</p>
+    <ul class="list">
+      <li>Bonus done: the navbar highlights the active link with <code>NavLink</code></li>
+      <li>Extras: search, level filter and sorting stored in the URL with <code>useSearchParams</code>, prerequisite links and previous/next course navigation</li>
+    </ul>
+    <a class="btn" href="https://ps8023724-sys.github.io/course-catalog/">Open app ↗</a>
+    <a class="btn ghost" href="https://github.com/ps8023724-sys/course-catalog">See code ↗</a>
+  </section>
+
+  <section class="box">
+    <h3>Practice exercises 1–4 <span class="pct">20%</span></h3>
+    <p>Four short questions on <code>Link</code>, <code>useParams</code>, <code>useNavigate</code> and <code>Outlet</code>. My answers, code and small demos are below.</p>
+    <a class="btn ghost" href="#exercises">Jump to exercises ↓</a>
+    <a class="btn ghost" href="https://github.com/ps8023724-sys/Web-programing-/tree/main/week13_2">Source of this page ↗</a>
+  </section>
+
+  <h2 id="exercises">Practice exercises</h2>
+
+  <!-- EXERCISE 1 -->
+  <section class="box">
+    <h3>Exercise 1</h3>
+    <p>What does <code>&lt;Link to="/profile"&gt;</code> do differently from <code>&lt;a href="/profile"&gt;</code> in a React SPA?</p>
+    <div class="example"><b>Example:</b> From a project card, <code>&lt;Link to="/projects/3"&gt;View project&lt;/Link&gt;</code> should open project 3 without refreshing the SPA.</div>
+
+    <div class="demo">
+      <b>Interactive demo</b>
+      <p style="margin:.3rem 0">Type something in the box, then click each button.</p>
+      <input id="d1-input" placeholder="Unsaved text…" aria-label="Unsaved text">
+      <div>
+        <button class="btn sm" id="d1-link">Link to project 3</button>
+        <button class="btn ghost sm" id="d1-anchor">a href to project 3</button>
+        <button class="btn ghost sm" id="d1-reset">Reset demo</button>
+      </div>
+      <div class="bar">Current demo route: <b id="d1-route">/</b></div>
+      <div id="d1-msg"></div>
+    </div>
+
+    <details>
+      <summary>Show answer</summary>
+      <p><code>&lt;Link&gt;</code> navigates on the <b>client side</b>. React Router intercepts the click, updates the URL using the History API and renders the matching route without asking the server for a new page. The JavaScript that is already loaded keeps running, so React state (form text, counters, scroll data) is preserved.</p>
+      <p>A normal <code>&lt;a href&gt;</code> makes the browser request a whole new document. The app reloads from scratch and all state is lost. It is the right tool for external sites, but the wrong one for navigation inside the app.</p>
+      <pre><code>import { Link } from 'react-router-dom';
+
+function ProjectCard({ project }) {
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{project.title}&lt;/h2&gt;
+
+      {/* Good: client-side navigation, no reload */}
+      &lt;Link to={`/projects/${project.id}`}&gt;View project&lt;/Link&gt;
+
+      {/* Avoid for internal pages: full page reload */}
+      &lt;a href={`/projects/${project.id}`}&gt;View project&lt;/a&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+      <p class="note"><code>&lt;Link&gt;</code> still renders a real <code>&lt;a href&gt;</code> in the HTML, so right-click, "open in new tab" and search engines keep working. <code>NavLink</code> is a <code>Link</code> that also knows whether its route is active.</p>
+    </details>
+  </section>
+
+  <!-- EXERCISE 2 -->
+  <section class="box">
+    <h3>Exercise 2</h3>
+    <p>You have a route <code>/products/:productId/reviews/:reviewId</code>. Write the <code>useParams</code> call to read both parameters.</p>
+    <div class="example"><b>Example:</b> At <code>/products/laptop/reviews/7</code>, <code>productId</code> is <code>"laptop"</code> and <code>reviewId</code> is <code>"7"</code>.</div>
+
+    <div class="demo">
+      <b>Interactive demo</b><br>
+      <p style="margin:.3rem 0"><label for="d2-p">Product ID</label><input id="d2-p" value="laptop"></p>
+      <p style="margin:.3rem 0"><label for="d2-r">Review ID</label><input id="d2-r" value="7"></p>
+      <div class="bar" id="d2-url"></div>
+      <div class="bar" id="d2-out"></div>
+    </div>
+
+    <details>
+      <summary>Show answer</summary>
+      <pre><code>const { productId, reviewId } = useParams();</code></pre>
+      <p>The keys of the returned object are the names written after the colons in the route path. Both values are always <b>strings</b>, so convert with <code>Number(reviewId)</code> when you need a number.</p>
+      <pre><code>// App.jsx: declare the route
+&lt;Route
+  path="/products/:productId/reviews/:reviewId"
+  element={&lt;ReviewDetail /&gt;}
+/&gt;
+
+// ReviewDetail.jsx
+import { useParams } from 'react-router-dom';
+
+function ReviewDetail() {
+  const { productId, reviewId } = useParams();
+  // /products/laptop/reviews/7  →  "laptop", "7"
+
+  return (
+    &lt;h1&gt;
+      Review #{reviewId} for {productId}
+    &lt;/h1&gt;
+  );
+}</code></pre>
+    </details>
+  </section>
+
+  <!-- EXERCISE 3 -->
+  <section class="box">
+    <h3>Exercise 3</h3>
+    <p>After a form submission succeeds, you want to redirect the user to <code>/success</code> and prevent them from going back to the form with the browser back button. What navigation call do you make?</p>
+    <div class="example"><b>Example:</b> A submitted contact form is replaced by the success page, so history does not keep the completed form step.</div>
+
+    <div class="demo">
+      <b>Interactive demo</b>
+      <p style="margin:.3rem 0"><label for="d3-email">Email</label><input id="d3-email" value="puja@example.com"></p>
+      <div>
+        <button class="btn sm" id="d3-push">Submit and push</button>
+        <button class="btn sm" id="d3-replace">Submit and replace history</button>
+        <button class="btn ghost sm" id="d3-back">← Browser Back</button>
+        <button class="btn ghost sm" id="d3-reset">Reset demo</button>
+      </div>
+      <div class="bar">History: <b id="d3-hist"></b></div>
+      <div class="bar">Current demo route: <b id="d3-route"></b></div>
+    </div>
+
+    <details>
+      <summary>Show answer</summary>
+      <pre><code>const navigate = useNavigate();
+navigate('/success', { replace: true });</code></pre>
+      <p><code>replace: true</code> swaps the <b>current</b> history entry (<code>/contact</code>) for <code>/success</code> instead of adding a new one. When the user presses Back, there is no form entry left to return to, so they skip it. Without that option (<code>navigate('/success')</code>) the entry is pushed and Back brings the form back.</p>
+      <pre><code>import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+function ContactForm() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+
+  const handleSubmit = (e) =&gt; {
+    e.preventDefault();
+    console.log('Submitted:', email);
+
+    navigate('/success', { replace: true }); // Back skips the form
+    // navigate('/success');                 // push: Back returns to the form
+    // navigate(-1);                         // same as the Back button
+  };
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;input
+        type="email"
+        value={email}
+        onChange={(e) =&gt; setEmail(e.target.value)}
+        required
+      /&gt;
+      &lt;button type="submit"&gt;Send&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+    </details>
+  </section>
+
+  <!-- EXERCISE 4 -->
+  <section class="box">
+    <h3>Exercise 4</h3>
+    <p>What is the purpose of the <code>&lt;Outlet /&gt;</code> component, and where does it go?</p>
+    <div class="example"><b>Example:</b> A layout can contain a shared navbar and footer while <code>&lt;Outlet /&gt;</code> swaps in <code>Home</code>, <code>About</code> or <code>Projects</code> for the matching child route.</div>
+
+    <div class="demo">
+      <b>Interactive demo</b>
+      <div class="bar">⬆ Navbar (always shown)</div>
+      <div id="d4-tabs" style="margin:.4rem 0">
+        <button class="chip on" data-page="Home">Home</button>
+        <button class="chip" data-page="About">About</button>
+        <button class="chip" data-page="Projects">Projects</button>
+      </div>
+      <div class="bar" style="background:var(--pink)"><b>&lt;Outlet /&gt;</b> is rendering the <b class="out" id="d4-out">Home</b> page.</div>
+      <div class="bar">⬇ Footer (always shown)</div>
+    </div>
+
+    <details>
+      <summary>Show answer</summary>
+      <p><code>&lt;Outlet /&gt;</code> is a <b>placeholder</b> inside a parent (layout) route. It renders whichever <b>child route</b> currently matches the URL. It goes in the layout component, at the spot where the page content should appear, usually below the shared navbar and above the footer. The parent renders first, and the child fills the slot.</p>
+      <pre><code>// Layout.jsx
+import { Outlet } from 'react-router-dom';
+
+function Layout() {
+  return (
+    &lt;&gt;
+      &lt;Navigation /&gt;   {/* on every page */}
+      &lt;main&gt;
+        &lt;Outlet /&gt;     {/* child route renders here */}
+      &lt;/main&gt;
+      &lt;Footer /&gt;       {/* on every page */}
+    &lt;/&gt;
+  );
+}
+
+// App.jsx
+function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route path="/" element={&lt;Layout /&gt;}&gt;
+        &lt;Route index element={&lt;Home /&gt;} /&gt;
+        &lt;Route path="about" element={&lt;About /&gt;} /&gt;
+        &lt;Route path="projects" element={&lt;Projects /&gt;} /&gt;
+        &lt;Route path="projects/:id" element={&lt;ProjectDetail /&gt;} /&gt;
+      &lt;/Route&gt;
+      &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+    &lt;/Routes&gt;
+  );
+}</code></pre>
+      <p class="note">Without <code>&lt;Outlet /&gt;</code> in the layout, the child routes match but nothing is displayed. This is also how the portfolio and the course catalog share their navbar and footer.</p>
+    </details>
+  </section>
+</main>
+
+<footer>✦ Web Programming K0126_002 · Week 13_2 · Shrestha Puja · Gachon University ✦</footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  /* Exercise 1: Link vs anchor */
+  const d1 = () => ($('d1-msg').textContent = '');
+  $('d1-link').onclick = () => {
+    $('d1-route').textContent = '/projects/3';
+    $('d1-msg').innerHTML = '✅ <b>Link</b>: route changed, no reload. Your typed text is still in the box.';
+  };
+  $('d1-anchor').onclick = () => {
+    $('d1-route').textContent = '/projects/3';
+    $('d1-input').value = '';
+    $('d1-msg').innerHTML = '❌ <b>&lt;a href&gt;</b>: full page reload simulated. The typed text is gone.';
+  };
+  $('d1-reset').onclick = () => { $('d1-route').textContent = '/'; $('d1-input').value = ''; d1(); };
+
+  /* Exercise 2: useParams */
+  function d2() {
+    const p = $('d2-p').value, r = $('d2-r').value;
+    $('d2-url').textContent = `/products/${p}/reviews/${r}`;
+    $('d2-out').innerHTML = `const { productId, reviewId } = useParams();<br>→ productId: <b class="out">"${p}"</b>, reviewId: <b class="out">"${r}"</b>`;
+  }
+  $('d2-p').oninput = d2; $('d2-r').oninput = d2; d2();
+
+  /* Exercise 3: push vs replace */
+  let hist, pos;
+  function d3reset() { hist = ['/', '/contact']; pos = 1; d3draw(); }
+  function d3draw() {
+    $('d3-hist').textContent = hist.map((h, i) => (i === pos ? `[${h}]` : h)).join('  →  ');
+    $('d3-route').textContent = hist[pos];
+  }
+  $('d3-push').onclick = () => { if (hist[pos] !== '/contact') return; hist = hist.slice(0, pos + 1); hist.push('/success'); pos++; d3draw(); };
+  $('d3-replace').onclick = () => { if (hist[pos] !== '/contact') return; hist[pos] = '/success'; d3draw(); };
+  $('d3-back').onclick = () => { if (pos > 0) pos--; d3draw(); };
+  $('d3-reset').onclick = d3reset;
+  d3reset();
+
+  /* Exercise 4: Outlet */
+  document.querySelectorAll('#d4-tabs .chip').forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll('#d4-tabs .chip').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      $('d4-out').textContent = b.dataset.page;
+    };
+  });
+</script>
+</body>
+</html>
