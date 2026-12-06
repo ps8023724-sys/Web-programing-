@@ -336,7 +336,7 @@
             font-size: 54px;
         }
 
-        .cover span, .cover small, .cover .latest {
+        .cover span, .cover small {
             position: relative;
             z-index: 1;
         }
@@ -377,14 +377,25 @@
                 linear-gradient(135deg, #E8E2F2, #DCEBE8);
         }
 
-        .latest {
+        .cover.c19 {
+            background-color: #F6D4E0;
+            background-image:
+                radial-gradient(rgba(255,255,255,.85) 1.5px, transparent 1.5px),
+                linear-gradient(135deg, #FBD3E3, #E4DAF7);
+        }
+
+        /* Badge: higher specificity so the cover rules above cannot override it */
+        .cover .latest {
             position: absolute;
             top: 14px;
             right: 14px;
+            z-index: 2;
             background: #B51F58;
             color: white;
+            font-family: "DM Sans", sans-serif;
             font-size: 10px;
             font-weight: 700;
+            line-height: 1.4;
             letter-spacing: 1px;
             text-transform: uppercase;
             padding: 4px 10px;
@@ -550,30 +561,30 @@
                     </p>
                     <div class="hero-actions">
                         <a class="btn" href="#weeks">Browse assignments</a>
-                        <a class="btn alt" href="week.html?week=week13_1">See the latest week</a>
+                        <a class="btn alt" href="week.html?week=week13_2">See the latest week</a>
                     </div>
                 </div>
 
                 <aside class="latest-card" aria-label="Latest work">
                     <span class="tagline">Latest assignment</span>
-                    <h2>Week 13_1: React Forms</h2>
+                    <h2>Week 13_2: React Router</h2>
                     <p>
-                        Two React form assignments: five interactive form exercises
-                        and a Student Profile Editor with validation and a live
-                        profile preview.
+                        A multi-page React portfolio, a Course Catalog app with
+                        five routes and URL search filters, and four exercises on
+                        Link, useParams, useNavigate and Outlet.
                     </p>
-                    <a href="week.html?week=week13_1">Open Week 13_1 →</a>
+                    <a href="week.html?week=week13_2">Open Week 13_2 →</a>
                 </aside>
             </section>
 
             <section class="stats" aria-label="At a glance">
                 <div class="stat">
-                    <strong>18</strong>
+                    <strong>19</strong>
                     <span>assignment sections</span>
                 </div>
                 <div class="stat">
                     <strong>HTML to React</strong>
-                    <span>CSS, JavaScript, APIs and components</span>
+                    <span>CSS, JavaScript, APIs, components and routing</span>
                 </div>
                 <div class="stat">
                     <strong>Git &amp; GitHub</strong>
@@ -594,7 +605,7 @@
 
             <label class="search">
                 Find an assignment
-                <input type="search" id="weekSearch" placeholder="Try: React, forms, APIs">
+                <input type="search" id="weekSearch" placeholder="Try: React, router, forms, APIs">
             </label>
         </div>
 
@@ -704,11 +715,23 @@
                 <div class="cover c18">
                     <span>13</span>
                     <small>React forms</small>
-                    <span class="latest">Latest</span>
                 </div>
                 <div class="week-info">
                     <h3>Week 13_1 — React Forms</h3>
                     <p>Controlled forms, validation, character counters and a student profile editor</p>
+                    <span class="open">Explore week ↗</span>
+                </div>
+            </a>
+
+            <a class="week-card" href="week.html?week=week13_2">
+                <div class="cover c19">
+                    <span>13</span>
+                    <small>React Router</small>
+                    <b class="latest">Latest</b>
+                </div>
+                <div class="week-info">
+                    <h3>Week 13_2 — React Router</h3>
+                    <p>Multi-page React apps, a Course Catalog, URL parameters, nested layouts and exercises</p>
                     <span class="open">Explore week ↗</span>
                 </div>
             </a>
@@ -725,6 +748,16 @@
             <a class="link-card" href="https://ps8023724-sys.github.io/portfolio/" target="_blank" rel="noopener noreferrer">
                 <strong>Personal portfolio</strong>
                 <span>My portfolio site, built commit by commit</span>
+            </a>
+
+            <a class="link-card" href="https://ps8023724-sys.github.io/portfolio-react/" target="_blank" rel="noopener noreferrer">
+                <strong>React Portfolio (Router)</strong>
+                <span>Multi-page React SPA with project detail pages</span>
+            </a>
+
+            <a class="link-card" href="https://ps8023724-sys.github.io/course-catalog/" target="_blank" rel="noopener noreferrer">
+                <strong>Course Catalog (React Router)</strong>
+                <span>Search, filter and sort courses stored in the URL</span>
             </a>
 
             <a class="link-card" href="https://ps8023724-sys.github.io/portfolio-gallery/" target="_blank" rel="noopener noreferrer">
