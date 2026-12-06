@@ -167,6 +167,15 @@
             flex: none;
         }
 
+        .group-label {
+            color: #A51F50;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 14px 0 -2px;
+        }
+
         .empty {
             background: white;
             border: 1px solid #F0DCE4;
@@ -402,7 +411,8 @@
             tasks: [
                 "React state & effects.html",
                 "Shopping Cart.html"
-            ]
+            ],
+            titles: ["React State & Effects", "Shopping Cart Project"]
         },
 
         week12_2: {
@@ -412,7 +422,8 @@
             tasks: [
                 "Weather Dashboard.html",
                 "useEffect Practice.html"
-            ]
+            ],
+            titles: ["Weather Dashboard", "React useEffect Practice"]
         },
 
         week13_1: {
@@ -422,6 +433,28 @@
             tasks: [
                 "Exercises.html",
                 "Student Profile Editor.html"
+            ],
+            titles: ["React Forms Exercises", "Student Profile Editor"]
+        },
+
+        week13_2: {
+            title: "Week 13_2 — React Router",
+            description: "Client-side routing with React Router v6: a multi-page React portfolio, a Course Catalog app with five routes and URL search filters, and four practice exercises on Link, useParams, useNavigate and Outlet.",
+            folder: "week13_2/",
+            tasks: ["React Router.html"],
+            titles: ["React Router: Tasks & Exercises"],
+            extrasLabel: "Live apps",
+            extras: [
+                {
+                    title: "React Portfolio (Homework)",
+                    detail: "Multi-page React SPA with project detail pages and a contact form",
+                    url: "https://ps8023724-sys.github.io/portfolio-react/"
+                },
+                {
+                    title: "Course Catalog (Practice Challenge)",
+                    detail: "Five routes, search, filters, sorting and course detail pages",
+                    url: "https://ps8023724-sys.github.io/course-catalog/"
+                }
             ]
         }
     };
@@ -451,6 +484,49 @@
         pager.appendChild(link);
     }
 
+    // Builds one assignment card. External cards open in a new tab.
+    function addCard(href, number, headingText, detailText, external) {
+        const link = document.createElement("a");
+        link.className = "assignment";
+        link.href = href;
+
+        if (external) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+        }
+
+        const left = document.createElement("div");
+        left.className = "left";
+
+        const num = document.createElement("span");
+        num.className = "num";
+        num.textContent = String(number).padStart(2, "0");
+
+        const info = document.createElement("div");
+
+        const heading = document.createElement("h2");
+        heading.textContent = headingText;
+
+        const detail = document.createElement("p");
+        detail.textContent = detailText;
+
+        info.appendChild(heading);
+        info.appendChild(detail);
+
+        left.appendChild(num);
+        left.appendChild(info);
+
+        const arrow = document.createElement("span");
+        arrow.className = "arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = external ? "↗" : "→";
+
+        link.appendChild(left);
+        link.appendChild(arrow);
+
+        list.appendChild(link);
+    }
+
     if (week) {
         document.title = week.title + " | Web Programming";
 
@@ -464,59 +540,41 @@
         addChip("Assignment section " + (position + 1) + " of " + keys.length);
         addChip(week.tasks.length + (week.tasks.length === 1 ? " page" : " pages"));
 
+        if (week.extras) {
+            addChip("+ " + week.extras.length + " live apps");
+        }
+
         week.tasks.forEach((task, index) => {
-            const link = document.createElement("a");
-            link.className = "assignment";
+            const heading = week.titles
+                ? week.titles[index]
+                : "Exercise " + String(index + 1).padStart(2, "0");
 
             // Encode filenames so spaces work correctly in the URL.
-            link.href = week.folder + encodeURIComponent(task);
-
-            const left = document.createElement("div");
-            left.className = "left";
-
-            const num = document.createElement("span");
-            num.className = "num";
-            num.textContent = String(index + 1).padStart(2, "0");
-
-            const info = document.createElement("div");
-
-            const heading = document.createElement("h2");
-
-            if (weekKey === "week12_1") {
-                heading.textContent = index === 0
-                    ? "React State & Effects"
-                    : "Shopping Cart Project";
-            } else if (weekKey === "week12_2") {
-                heading.textContent = index === 0
-                    ? "Weather Dashboard"
-                    : "React useEffect Practice";
-            } else if (weekKey === "week13_1") {
-                heading.textContent = index === 0
-                    ? "React Forms Exercises"
-                    : "Student Profile Editor";
-            } else {
-                heading.textContent = "Exercise " + String(index + 1).padStart(2, "0");
-            }
-
-            const detail = document.createElement("p");
-            detail.textContent = task;
-
-            info.appendChild(heading);
-            info.appendChild(detail);
-
-            left.appendChild(num);
-            left.appendChild(info);
-
-            const arrow = document.createElement("span");
-            arrow.className = "arrow";
-            arrow.setAttribute("aria-hidden", "true");
-            arrow.textContent = "→";
-
-            link.appendChild(left);
-            link.appendChild(arrow);
-
-            list.appendChild(link);
+            addCard(
+                week.folder + encodeURIComponent(task),
+                index + 1,
+                heading,
+                task,
+                false
+            );
         });
+
+        if (week.extras) {
+            const groupLabel = document.createElement("p");
+            groupLabel.className = "group-label";
+            groupLabel.textContent = week.extrasLabel || "More";
+            list.appendChild(groupLabel);
+
+            week.extras.forEach((item, index) => {
+                addCard(
+                    item.url,
+                    week.tasks.length + index + 1,
+                    item.title,
+                    item.detail,
+                    true
+                );
+            });
+        }
 
         if (position > 0) {
             addPagerLink(
