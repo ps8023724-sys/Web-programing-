@@ -1,1 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 14_1 · API Integration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink:#ffc9dd;--pink2:#ff8fb8;--lav:#e6dcff;--cream:#fff7fb;--brown:#5a3a3a;--blue:#cfe0ff;--line:2px solid var(--brown)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+    body{margin:0;font-family:Quicksand,sans-serif;color:var(--brown);line-height:1.65;
+      background:radial-gradient(circle at 12% 8%,rgba(255,201,221,.75),transparent 38%),radial-gradient(circle at 92% 40%,rgba(207,224,255,.8),transparent 38%),
+      conic-gradient(var(--lav) 25%,#f3ecff 0 50%,var(--lav) 0 75%,#f3ecff 0) 0 0/40px 40px}
+    h1,h2,h3,.btn,.chip,.pill{font-family:'Pixelify Sans',monospace}
+    a{color:inherit}
+    .wrap{max-width:940px;margin:auto;padding:0 1rem}
+    header{background:var(--pink);border-bottom:var(--line);position:sticky;top:0;z-index:10}
+    header .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between;align-items:center;padding:.55rem 1rem}
+    header nav{display:flex;flex-wrap:wrap;gap:.4rem}
+    .btn{display:inline-block;padding:.4rem 1.1rem;border:var(--line);border-radius:8px;background:var(--pink2);color:#fff;text-decoration:none;cursor:pointer;font-size:1rem;box-shadow:3px 3px 0 var(--brown);transition:transform .1s,box-shadow .1s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn:active{transform:translate(3px,3px);box-shadow:none}
+    .btn.ghost{background:var(--cream);color:var(--brown)}
+    .btn.sm{padding:.15rem .8rem;font-size:.9rem;margin:.15rem .25rem .15rem 0}
+    .hero{padding:3rem 0 1rem;text-align:center}
+    .kicker{display:inline-block;background:var(--brown);color:var(--cream);padding:.1rem 1.1rem;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--pink2);font-family:'Pixelify Sans',monospace;margin:0}
+    h1{font-size:clamp(2.4rem,7vw,4rem);margin:.3em 0 .1em;line-height:1.1}
+    h1 em{font-style:normal;color:var(--pink2);text-shadow:3px 3px 0 var(--brown)}
+    .lead{max-width:640px;margin:.4rem auto 1rem}
+    .chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;list-style:none;padding:0;margin:1rem 0}
+    .chips li{background:var(--cream);border:1.5px solid var(--brown);border-radius:999px;padding:0 .9rem;font-size:.9rem;font-weight:700}
+    h2{font-size:1.8rem;margin:2.4rem 0 .6rem}
+    .tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;margin-top:1.6rem}
+    .box{position:relative;background:var(--cream);border:var(--line);border-radius:10px;box-shadow:6px 6px 0 var(--brown);padding:1.3rem}
+    .box::before{content:'';position:absolute;top:-14px;left:22px;width:84px;height:24px;transform:rotate(-5deg);background:repeating-linear-gradient(45deg,#ffd0e2 0 8px,#fff7fb 8px 16px);border:1px dashed #d98fae}
+    .task{display:flex;flex-direction:column}
+    .task ul{padding-left:1.1rem;flex:1;margin:.4rem 0 1rem;font-size:.95rem}
+    .pill{display:inline-block;background:var(--pink2);color:#fff;border:var(--line);border-radius:999px;padding:0 .8rem;font-size:.9rem}
+    h3{font-size:1.35rem;margin:.2em 0 .3em}
+    code{background:var(--lav);padding:.05rem .35rem;border-radius:5px;font-size:.92em}
+    .exnav{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}
+    .chip{border:var(--line);background:var(--cream);border-radius:999px;padding:.1rem 1rem;color:var(--brown);text-decoration:none}
+    .chip:hover{background:var(--pink2);color:#fff}
+    .exbox{margin:2rem 0}
+    .exnum{display:inline-block;background:var(--brown);color:var(--cream);padding:0 .9rem;font-family:'Pixelify Sans',monospace;transform:rotate(-1.5deg);box-shadow:3px 3px 0 var(--pink2);letter-spacing:1px}
+    .example{background:var(--lav);border:1.5px solid var(--brown);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0}
+    .demo{background:var(--blue);border:var(--line);border-radius:8px;padding:.9rem;margin:1rem 0}
+    .demo b.label{font-family:'Pixelify Sans',monospace}
+    .term{background:#2e2024;color:#ffe6f0;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;border:var(--line);border-radius:8px;padding:.7rem 1rem;margin-top:.6rem;min-height:3.2rem;white-space:pre-wrap;word-break:break-word}
+    .term .ok{color:#9be7b4}.term .bad{color:#ff9db8}.term .dim{opacity:.65}.term .key{color:#ffd78a}
+    details{background:#fff;border:2px dashed var(--pink2);border-radius:8px;padding:.5rem 1rem;margin-top:1rem}
+    summary{cursor:pointer;font-weight:700;font-family:'Pixelify Sans',monospace;font-size:1.1rem}
+    .codewrap{position:relative}
+    pre{background:#2e2024;color:#ffe6f0;padding:1rem;border-radius:8px;overflow-x:auto;border:var(--line);font-size:.85rem;line-height:1.5}
+    pre code{background:none;padding:0;color:inherit}
+    .copy{position:absolute;top:.5rem;right:.5rem;font-size:.75rem;padding:.05rem .6rem;border:1.5px solid var(--cream);border-radius:6px;background:transparent;color:var(--cream);cursor:pointer}
+    .copy:hover{background:var(--pink2)}
+    footer{text-align:center;padding:1.2rem;margin-top:3rem;border-top:var(--line);background:var(--pink)}
+    :focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+    @media(max-width:600px){h2{font-size:1.5rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="btn ghost sm" href="https://ps8023724-sys.github.io/Web-programing-/">← All weeks</a>
+    <nav aria-label="Links">
+      <a class="btn sm" href="https://ps8023724-sys.github.io/github-powered-portfolio/">GitHub Portfolio ↗</a>
+      <a class="btn sm" href="https://ps8023724-sys.github.io/git-explorer/">Git Explorer ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Week 14_1</p>
+    <h1>API <em>Integration</em></h1>
+    <p class="lead">Fetching real data from a web API in React: the Fetch API, loading and error states, a reusable <code>useFetch</code> hook and the GitHub REST API. Here are this week's three tasks.</p>
+    <ul class="chips"><li>fetch</li><li>useEffect</li><li>AbortController</li><li>res.ok</li><li>useFetch</li><li>GitHub API</li></ul>
+  </section>
+
+  <h2>Tasks</h2>
+  <div class="tasks">
+    <section class="box task">
+      <span class="pill">Homework · 40%</span>
+      <h3>GitHub-Powered Portfolio</h3>
+      <ul>
+        <li><code>useFetch</code> hook in <code>src/hooks/useFetch.js</code></li>
+        <li>Projects page lists repos from the GitHub API</li>
+        <li>Language filter with <code>useState</code> + <code>.filter()</code></li>
+        <li>Detail page at <code>/projects/:name</code> with repo info and the last 3 commits</li>
+        <li>About page with avatar, bio and followers</li>
+      </ul>
+      <div>
+        <a class="btn sm" href="https://ps8023724-sys.github.io/github-powered-portfolio/">Open portfolio ↗</a>
+        <a class="btn ghost sm" href="https://github.com/ps8023724-sys/github-powered-portfolio">See code ↗</a>
+      </div>
+    </section>
+
+    <section class="box task">
+      <span class="pill">Practice challenge · 30%</span>
+      <h3>GitHub Repository Explorer</h3>
+      <ul>
+        <li>Text input for a GitHub username</li>
+        <li>Loading spinner while fetching</li>
+        <li>Repo cards: name, description, stars, language, last updated</li>
+        <li>Error message for invalid usernames (404)</li>
+        <li>Click a card to open the repo. Bonus: language filter dropdown</li>
+      </ul>
+      <div>
+        <a class="btn sm" href="https://ps8023724-sys.github.io/git-explorer/">Open app ↗</a>
+        <a class="btn ghost sm" href="https://github.com/ps8023724-sys/git-explorer">See code ↗</a>
+      </div>
+    </section>
+
+    <section class="box task">
+      <span class="pill">Exercises 1–4 · 30%</span>
+      <h3>Practice exercises</h3>
+      <ul>
+        <li>Why <code>useEffect</code> can't be <code>async</code></li>
+        <li>Fetching a post with loading and error states</li>
+        <li><code>JSON.parse</code> vs <code>response.json()</code></li>
+        <li>Checking status and content-type</li>
+      </ul>
+      <a class="btn sm" href="#exercises">Jump to exercises ↓</a>
+    </section>
+  </div>
+
+  <h2 id="exercises">Practice exercises</h2>
+  <nav class="exnav" aria-label="Exercises">
+    <a class="chip" href="#e1">Exercise 1</a><a class="chip" href="#e2">Exercise 2</a>
+    <a class="chip" href="#e3">Exercise 3</a><a class="chip" href="#e4">Exercise 4</a>
+  </nav>
+
+  <!-- E1 -->
+  <section class="box exbox" id="e1">
+    <span class="exnum">EXERCISE 1</span>
+    <h3>Why can't you mark the <code>useEffect</code> callback itself as <code>async</code>?</h3>
+    <div class="example"><b>Example:</b> <code>useEffect(async () =&gt; {...})</code> makes the callback return a Promise, but React expects nothing or a cleanup function.</div>
+    <div class="demo">
+      <b class="label">Interactive demo</b><br>
+      <button class="btn sm" id="e1-bad">Run async callback</button>
+      <button class="btn ghost sm" id="e1-good">Run the correct version</button>
+      <div class="term" id="e1-out" aria-live="polite"><span class="dim">Press a button to run it.</span></div>
+    </div>
+    <details><summary>Show answer</summary>
+      <p>An <code>async</code> function always returns a Promise. React expects the effect callback to return either nothing or a <b>cleanup function</b>, so it can't use the Promise as a cleanup. Cleanup would silently stop working, and React warns about it.</p>
+      <p>The fix is to define an async function <b>inside</b> the effect and call it, and to return the cleanup from the effect itself:</p>
+      <div class="codewrap"><pre><code id="code1"></code></pre></div>
+    </details>
+  </section>
+
+  <!-- E2 -->
+  <section class="box exbox" id="e2">
+    <span class="exnum">EXERCISE 2</span>
+    <h3>Fetch post #1 from JSONPlaceholder on mount and show its title or an error message.</h3>
+    <div class="example"><b>Example:</b> The component shows "Loading...", then the post title. If the request fails it shows "Error: HTTP 404".</div>
+    <div class="demo">
+      <b class="label">Interactive demo</b><br>
+      <button class="btn sm" data-url="https://jsonplaceholder.typicode.com/posts/1">Fetch post #1</button>
+      <button class="btn ghost sm" data-url="https://jsonplaceholder.typicode.com/posts/9999">Break the URL</button>
+      <div class="term" id="e2-out" aria-live="polite"><span class="dim">Press a button to run it.</span></div>
+    </div>
+    <details><summary>Show answer</summary>
+      <p>Loading, error and data are three separate states. <code>fetch</code> does not throw on a 404, so the code checks <code>res.ok</code> itself. The empty dependency array runs the effect once, on mount.</p>
+      <div class="codewrap"><pre><code id="code2"></code></pre></div>
+    </details>
+  </section>
+
+  <!-- E3 -->
+  <section class="box exbox" id="e3">
+    <span class="exnum">EXERCISE 3</span>
+    <h3>What is the difference between <code>JSON.parse(text)</code> and <code>response.json()</code>?</h3>
+    <div class="example"><b>Example:</b> <code>JSON.parse('{"id":1}')</code> gives an object immediately, while <code>await response.json()</code> waits for the body to arrive first.</div>
+    <div class="demo">
+      <b class="label">Interactive demo</b><br>
+      <button class="btn sm" id="e3-run">Run both</button>
+      <div class="term" id="e3-out" aria-live="polite"><span class="dim">Press the button to run it.</span></div>
+    </div>
+    <details><summary>Show answer</summary>
+      <p><code>JSON.parse(text)</code> is <b>synchronous</b>. It turns a JSON string that is already in memory into a JavaScript value, at once.</p>
+      <p><code>response.json()</code> is <b>asynchronous</b>. It reads the response body to the end and then parses it, returning a Promise, so you need <code>await</code> or <code>.then()</code>. Both throw if the JSON is invalid.</p>
+      <div class="codewrap"><pre><code id="code3"></code></pre></div>
+    </details>
+  </section>
+
+  <!-- E4 -->
+  <section class="box exbox" id="e4">
+    <span class="exnum">EXERCISE 4</span>
+    <h3>Your fetch succeeds (HTTP 200) but the data looks wrong. How do you check the status code and content-type in code?</h3>
+    <div class="example"><b>Example:</b> A 200 response with <code>text/html</code> usually means you hit the wrong URL, such as an error or login page, instead of the API.</div>
+    <div class="demo">
+      <b class="label">Interactive demo</b><br>
+      <button class="btn sm" data-url="https://jsonplaceholder.typicode.com/posts/1">Check good URL</button>
+      <button class="btn ghost sm" data-url="https://jsonplaceholder.typicode.com/posts/9999">Check missing URL</button>
+      <button class="btn ghost sm" data-url="https://jsonplaceholder.typicode.com/">Check a web page</button>
+      <div class="term" id="e4-out" aria-live="polite"><span class="dim">Press a button to run it.</span></div>
+    </div>
+    <details><summary>Show answer</summary>
+      <p>Read them from the <code>Response</code> object <b>before</b> parsing the body, and check <code>res.ok</code> (true for 200–299).</p>
+      <div class="codewrap"><pre><code id="code4"></code></pre></div>
+    </details>
+  </section>
+</main>
+
+<footer>✦ Web Programming K0126_002 · Week 14_1 · Shrestha Puja · Gachon University ✦</footer>
+
+<script type="text/plain" id="src1">
+useEffect(() => {
+  const controller = new AbortController();
+
+  async function load() {            // async function INSIDE the effect
+    const res = await fetch(url, { signal: controller.signal });
+    setData(await res.json());
+  }
+  load();
+
+  return () => controller.abort();   // the effect returns the cleanup
+
+  // Wrong: useEffect(async () => { ... }, [url])
+  // The callback would return a Promise instead of a cleanup function.
+}, [url]);
+</script>
+
+<script type="text/plain" id="src2">
+import { useState, useEffect } from "react";
+
+function Post() {
+  const [post, setPost] = useState(null);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function load() {
+      try {
+        const res = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setPost(await res.json());
+      } catch (err) {
+        setError(err.message);
+      }
+    }
+    load();
+  }, []); // empty array: run once on mount
+
+  if (error) return <p>Error: {error}</p>;
+  if (!post) return <p>Loading...</p>;
+  return <h2>{post.title}</h2>;
+}
+
+export default Post;
+</script>
+
+<script type="text/plain" id="src3">
+const url = "https://jsonplaceholder.typicode.com/users/1";
+
+// response.json(): async, reads the body, returns a Promise
+const res = await fetch(url);
+const a = await res.json();
+
+// JSON.parse(): sync, works on a string you already have
+const res2 = await fetch(url);
+const text = await res2.text();
+const b = JSON.parse(text);
+
+console.log(a.name === b.name); // true
+</script>
+
+<script type="text/plain" id="src4">
+const res = await fetch(url);
+
+console.log(res.status);                       // 200
+console.log(res.ok);                           // true for 200-299
+console.log(res.headers.get("content-type"));  // e.g. "application/json; charset=utf-8"
+
+const type = res.headers.get("content-type") || "";
+if (!res.ok) throw new Error("HTTP " + res.status);
+if (!type.includes("application/json")) {
+  throw new Error("Expected JSON but got: " + type);
+}
+const data = await res.json();
+</script>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  // Terminal output: lines = [[text, cssClass], ...]. textContent only, so API data is never parsed as HTML.
+  function term(id, lines) {
+    const box = $(id);
+    box.replaceChildren();
+    lines.forEach(([text, cls], i) => {
+      const s = document.createElement('span');
+      if (cls) s.className = cls;
+      s.textContent = text + (i < lines.length - 1 ? '\n' : '');
+      box.appendChild(s);
+    });
+  }
+
+  // Show code + copy buttons
+  [1, 2, 3, 4].forEach((n) => {
+    const code = $('src' + n).textContent.trim();
+    $('code' + n).textContent = code;
+    const btn = document.createElement('button');
+    btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.onclick = () => navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = 'Copied ✓'; setTimeout(() => (btn.textContent = 'Copy'), 1500);
+    });
+    $('code' + n).closest('.codewrap').appendChild(btn);
+  });
+
+  /* Exercise 1 */
+  $('e1-bad').onclick = () => {
+    const badEffect = async () => { await Promise.resolve(); return 'cleanup'; };
+    const returned = badEffect();
+    term('e1-out', [
+      ['useEffect(async () => {...})', 'key'],
+      ['typeof returned value: ' + typeof returned, ''],
+      ['is it a Promise? ' + (returned instanceof Promise), ''],
+      ['is it a function React can call as cleanup? ' + (typeof returned === 'function'), 'bad'],
+      ['→ the cleanup is lost, and React warns about it', 'bad'],
+    ]);
+  };
+  $('e1-good').onclick = () => {
+    const goodEffect = () => {
+      const controller = new AbortController();
+      (async () => { await Promise.resolve(); })();
+      return () => controller.abort();
+    };
+    const returned = goodEffect();
+    term('e1-out', [
+      ['useEffect(() => { async function load(){...} load(); return cleanup })', 'key'],
+      ['typeof returned value: ' + typeof returned, ''],
+      ['is it a function React can call as cleanup? ' + (typeof returned === 'function'), 'ok'],
+      ['→ React can run the cleanup when the component unmounts', 'ok'],
+    ]);
+  };
+
+  /* Exercise 2 */
+  document.querySelectorAll('#e2 [data-url]').forEach((b) => {
+    b.onclick = async () => {
+      term('e2-out', [['Loading...', 'dim']]);
+      try {
+        const res = await fetch(b.dataset.url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const post = await res.json();
+        term('e2-out', [['status: ' + res.status, 'ok'], ['title: ' + post.title, '']]);
+      } catch (err) {
+        term('e2-out', [['Error: ' + err.message, 'bad']]);
+      }
+    };
+  });
+
+  /* Exercise 3 */
+  $('e3-run').onclick = async () => {
+    term('e3-out', [['Loading...', 'dim']]);
+    try {
+      const sample = '{"id":1,"name":"Ada"}';
+      const parsed = JSON.parse(sample);
+      const lines = [
+        ['JSON.parse(\'' + sample + '\')', 'key'],
+        ['→ returned at once: ' + parsed.name + ' (no await)', 'ok'],
+        ['', ''],
+      ];
+      const res = await fetch('https://jsonplaceholder.typicode.com/users/1');
+      const pending = res.json();
+      lines.push(['res.json()', 'key'], ['→ returns a Promise: ' + (pending instanceof Promise), '']);
+      const user = await pending;
+      lines.push(['→ after await: ' + user.name, 'ok']);
+      term('e3-out', lines);
+    } catch (err) {
+      term('e3-out', [['Error: ' + err.message, 'bad']]);
+    }
+  };
+
+  /* Exercise 4 */
+  document.querySelectorAll('#e4 [data-url]').forEach((b) => {
+    b.onclick = async () => {
+      term('e4-out', [['Loading...', 'dim']]);
+      try {
+        const res = await fetch(b.dataset.url);
+        const type = res.headers.get('content-type') || 'unknown';
+        const lines = [
+          ['status: ' + res.status, res.ok ? 'ok' : 'bad'],
+          ['ok: ' + res.ok, res.ok ? 'ok' : 'bad'],
+          ['content-type: ' + type, ''],
+        ];
+        if (!res.ok) lines.push(['→ an error status: do not use the body as data', 'bad']);
+        else if (!type.includes('application/json')) lines.push(['→ HTTP 200 but not JSON: wrong URL? res.json() would fail', 'bad']);
+        else lines.push(['→ safe to parse: "' + (await res.json()).title + '"', 'ok']);
+        term('e4-out', lines);
+      } catch (err) {
+        term('e4-out', [['Request failed: ' + err.message, 'bad']]);
+      }
+    };
+  });
+</script>
+</body>
+</html>
 
