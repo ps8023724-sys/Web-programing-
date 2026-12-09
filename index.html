@@ -384,7 +384,14 @@
                 linear-gradient(135deg, #FBD3E3, #E4DAF7);
         }
 
-        /* Badge: higher specificity so the cover rules above cannot override it */
+        /* Week 14_1 cover */
+        .cover.c20 {
+            background-color: #F4DCE6;
+            background-image:
+                radial-gradient(rgba(255,255,255,.85) 1.5px, transparent 1.5px),
+                linear-gradient(135deg, #F8DCE6, #E4DAF7);
+        }
+
         .cover .latest {
             position: absolute;
             top: 14px;
@@ -561,25 +568,25 @@
                     </p>
                     <div class="hero-actions">
                         <a class="btn" href="#weeks">Browse assignments</a>
-                        <a class="btn alt" href="week.html?week=week13_2">See the latest week</a>
+                        <a class="btn alt" href="week.html?week=week14_1">See the latest week</a>
                     </div>
                 </div>
 
                 <aside class="latest-card" aria-label="Latest work">
                     <span class="tagline">Latest assignment</span>
-                    <h2>Week 13_2: React Router</h2>
+                    <h2>Week 14_1: API Integration</h2>
                     <p>
-                        A multi-page React portfolio, a Course Catalog app with
-                        five routes and URL search filters, and four exercises on
-                        Link, useParams, useNavigate and Outlet.
+                        Working with external APIs in React, using fetch,
+                        useEffect, loading and error states, reusable hooks,
+                        and the GitHub REST API.
                     </p>
-                    <a href="week.html?week=week13_2">Open Week 13_2 →</a>
+                    <a href="week14_1%20-%20API%20Integration.html">Open Week 14_1 →</a>
                 </aside>
             </section>
 
             <section class="stats" aria-label="At a glance">
                 <div class="stat">
-                    <strong>19</strong>
+                    <strong>20</strong>
                     <span>assignment sections</span>
                 </div>
                 <div class="stat">
@@ -612,6 +619,7 @@
         <p class="result-count" id="resultCount" aria-live="polite"></p>
 
         <div class="week-grid" id="weekGrid">
+
             <a class="week-card" href="week.html?week=week1">
                 <div class="cover"><span>01</span><small>Getting started</small></div>
                 <div class="week-info"><h3>Week 1</h3><p>HTML fundamentals</p><span class="open">Explore week ↗</span></div>
@@ -735,6 +743,21 @@
                     <span class="open">Explore week ↗</span>
                 </div>
             </a>
+
+            <!-- Week 14_1 -->
+            <a class="week-card" href="week14_1%20-%20API%20Integration.html">
+                <div class="cover c20">
+                    <span>14</span>
+                    <small>API Integration</small>
+                    <b class="latest">Latest</b>
+                </div>
+                <div class="week-info">
+                    <h3>Week 14_1 — API Integration</h3>
+                    <p>Fetch API, useEffect, asynchronous requests, loading and error handling, reusable hooks and GitHub API integration</p>
+                    <span class="open">Explore week ↗</span>
+                </div>
+            </a>
+
         </div>
 
         <p class="no-results" id="noResults">
