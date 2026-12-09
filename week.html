@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -456,6 +457,27 @@
                     url: "https://ps8023724-sys.github.io/course-catalog/"
                 }
             ]
+        },
+
+        week14_1: {
+            title: "Week 14_1 — API Integration",
+            description: "Working with APIs and GitHub integration through a GitHub-powered portfolio, repository explorer, and practical exercises.",
+            folder: "week14_1/",
+            tasks: ["API Integration.html"],
+            titles: ["API Integration: Tasks & Exercises"],
+            extrasLabel: "Live projects",
+            extras: [
+                {
+                    title: "GitHub-Powered Portfolio",
+                    detail: "A React portfolio that fetches GitHub profile information, repositories, and recent commits.",
+                    url: "https://ps8023724-sys.github.io/github-powered-portfolio/"
+                },
+                {
+                    title: "GitHub Repository Explorer",
+                    detail: "Explore GitHub repositories and display repository information using API data.",
+                    url: "https://ps8023724-sys.github.io/git-explorer/"
+                }
+            ]
         }
     };
 
@@ -484,7 +506,6 @@
         pager.appendChild(link);
     }
 
-    // Builds one assignment card. External cards open in a new tab.
     function addCard(href, number, headingText, detailText, external) {
         const link = document.createElement("a");
         link.className = "assignment";
@@ -541,7 +562,7 @@
         addChip(week.tasks.length + (week.tasks.length === 1 ? " page" : " pages"));
 
         if (week.extras) {
-            addChip("+ " + week.extras.length + " live apps");
+            addChip("+ " + week.extras.length + " live projects");
         }
 
         week.tasks.forEach((task, index) => {
@@ -549,7 +570,6 @@
                 ? week.titles[index]
                 : "Exercise " + String(index + 1).padStart(2, "0");
 
-            // Encode filenames so spaces work correctly in the URL.
             addCard(
                 week.folder + encodeURIComponent(task),
                 index + 1,
