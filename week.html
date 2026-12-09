@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shrestha Puja's Web Programming weekly assignments and projects.">
     <title>My Assignments | Web Programming</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -501,9 +502,20 @@
 
     function addPagerLink(text, key) {
         const link = document.createElement("a");
-        link.href = "week.html?week=" + key;
+        link.href = "week.html?week=" + encodeURIComponent(key);
         link.textContent = text;
         pager.appendChild(link);
+    }
+
+    // Build a URL from the folder and exact filename.
+    // Spaces in filenames are encoded as %20.
+    function buildTaskUrl(folder, filename) {
+        const encodedFilename = filename
+            .split("/")
+            .map(part => encodeURIComponent(part))
+            .join("/");
+
+        return folder + encodedFilename;
     }
 
     // Builds one assignment card. External cards open in a new tab.
@@ -571,9 +583,10 @@
                 ? week.titles[index]
                 : "Exercise " + String(index + 1).padStart(2, "0");
 
-            // Encode filenames so spaces work correctly in the URL.
+            const taskUrl = buildTaskUrl(week.folder, task);
+
             addCard(
-                week.folder + encodeURIComponent(task),
+                taskUrl,
                 index + 1,
                 heading,
                 task,
@@ -613,6 +626,8 @@
         }
 
     } else {
+        document.title = "Week Not Found | Web Programming";
+
         title.textContent = "Week not found";
         label.textContent = "OOPS!";
 
