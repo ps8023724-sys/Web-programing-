@@ -391,6 +391,13 @@
                 linear-gradient(135deg, #F8DCE6, #E4DAF7);
         }
 
+        .cover.c21 {
+            background-color: #E6EFE4;
+            background-image:
+                radial-gradient(rgba(255,255,255,.85) 1.5px, transparent 1.5px),
+                linear-gradient(135deg, #F8DCE6, #DCEBDD);
+        }
+
         .cover .latest {
             position: absolute;
             top: 14px;
@@ -563,34 +570,34 @@
                     <p class="lead">
                         A collection of my work throughout the course, from my first
                         HTML exercises to interactive projects built with CSS,
-                        JavaScript, APIs and React.
+                        JavaScript, APIs, React and Node.js.
                     </p>
                     <div class="hero-actions">
                         <a class="btn" href="#weeks">Browse assignments</a>
-                        <a class="btn alt" href="week.html?week=week14_1">See the latest week</a>
+                        <a class="btn alt" href="week.html?week=week14_2">See the latest week</a>
                     </div>
                 </div>
 
                 <aside class="latest-card" aria-label="Latest work">
                     <span class="tagline">Latest assignment</span>
-                    <h2>Week 14_1: API Integration</h2>
+                    <h2>Week 14_2: Node.js Runtime</h2>
                     <p>
-                        Working with external APIs in React, using fetch,
-                        useEffect, loading and error states, reusable hooks,
-                        and the GitHub REST API.
+                        JavaScript outside the browser: a simple HTTP server,
+                        a grade calculator CLI, fs and CommonJS exercises,
+                        and a Node.js update to my React portfolio.
                     </p>
-                    <a href="week.html?week=week14_1">Open Week 14_1 →</a>
+                    <a href="week.html?week=week14_2">Open Week 14_2 →</a>
                 </aside>
             </section>
 
             <section class="stats" aria-label="At a glance">
                 <div class="stat">
-                    <strong>20</strong>
+                    <strong>21</strong>
                     <span>assignment sections</span>
                 </div>
                 <div class="stat">
-                    <strong>HTML to React</strong>
-                    <span>CSS, JavaScript, APIs, components and routing</span>
+                    <strong>HTML to Node.js</strong>
+                    <span>CSS, JavaScript, APIs, React, routing and servers</span>
                 </div>
                 <div class="stat">
                     <strong>Git &amp; GitHub</strong>
@@ -611,7 +618,7 @@
 
             <label class="search">
                 Find an assignment
-                <input type="search" id="weekSearch" placeholder="Try: React, router, forms, APIs">
+                <input type="search" id="weekSearch" placeholder="Try: React, router, forms, APIs, Node">
             </label>
         </div>
 
@@ -734,7 +741,6 @@
                 <div class="cover c19">
                     <span>13</span>
                     <small>React Router</small>
-                    <b class="latest">Latest</b>
                 </div>
                 <div class="week-info">
                     <h3>Week 13_2 — React Router</h3>
@@ -747,11 +753,23 @@
                 <div class="cover c20">
                     <span>14</span>
                     <small>API Integration</small>
-                    <b class="latest">Latest</b>
                 </div>
                 <div class="week-info">
                     <h3>Week 14_1 — API Integration</h3>
                     <p>Fetch API, useEffect, asynchronous requests, loading and error handling, reusable hooks and GitHub API integration</p>
+                    <span class="open">Explore week ↗</span>
+                </div>
+            </a>
+
+            <a class="week-card" href="week.html?week=week14_2">
+                <div class="cover c21">
+                    <span>14</span>
+                    <small>Node.js Runtime</small>
+                    <b class="latest">Latest</b>
+                </div>
+                <div class="week-info">
+                    <h3>Week 14_2 — Node.js Runtime</h3>
+                    <p>HTTP server, grade calculator CLI, fs and CommonJS exercises, and Node.js projects in my React portfolio</p>
                     <span class="open">Explore week ↗</span>
                 </div>
             </a>
