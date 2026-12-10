@@ -1,1 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 14_2 · Node.js Runtime</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink:#ffc9dd;--pink2:#ff8fb8;--lav:#e6dcff;--cream:#fff7fb;--brown:#5a3a3a;--blue:#cfe0ff;--line:2px solid var(--brown)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+    body{margin:0;font-family:Quicksand,sans-serif;color:var(--brown);line-height:1.65;
+      background:radial-gradient(circle at 12% 8%,rgba(255,201,221,.75),transparent 38%),radial-gradient(circle at 92% 40%,rgba(207,224,255,.8),transparent 38%),
+      conic-gradient(var(--lav) 25%,#f3ecff 0 50%,var(--lav) 0 75%,#f3ecff 0) 0 0/40px 40px}
+    h1,h2,h3,.btn,.chip,.pill,.tab{font-family:'Pixelify Sans',monospace}
+    a{color:inherit}
+    .wrap{max-width:940px;margin:auto;padding:0 1rem}
+    header{background:var(--pink);border-bottom:var(--line);position:sticky;top:0;z-index:10}
+    header .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between;align-items:center;padding:.55rem 1rem}
+    header nav{display:flex;flex-wrap:wrap;gap:.4rem}
+    .btn{display:inline-block;padding:.4rem 1.1rem;border:var(--line);border-radius:8px;background:var(--pink2);color:#fff;text-decoration:none;cursor:pointer;font-size:1rem;box-shadow:3px 3px 0 var(--brown);transition:transform .1s,box-shadow .1s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn:active{transform:translate(3px,3px);box-shadow:none}
+    .btn.ghost{background:var(--cream);color:var(--brown)}
+    .btn.sm{padding:.15rem .8rem;font-size:.9rem;margin:.15rem .25rem .15rem 0}
+    .hero{padding:3rem 0 1rem;text-align:center}
+    .kicker{display:inline-block;background:var(--brown);color:var(--cream);padding:.1rem 1.1rem;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--pink2);font-family:'Pixelify Sans',monospace;margin:0}
+    h1{font-size:clamp(2.4rem,7vw,4rem);margin:.3em 0 .1em;line-height:1.1}
+    h1 em{font-style:normal;color:var(--pink2);text-shadow:3px 3px 0 var(--brown)}
+    .lead{max-width:660px;margin:.4rem auto 1rem}
+    .chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;list-style:none;padding:0;margin:1rem 0}
+    .chips li{background:var(--cream);border:1.5px solid var(--brown);border-radius:999px;padding:0 .9rem;font-size:.9rem;font-weight:700}
+    h2{font-size:1.8rem;margin:2.6rem 0 .6rem}
+    h3{font-size:1.35rem;margin:.2em 0 .3em}
+    .tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;margin-top:1.6rem}
+    .box{position:relative;background:var(--cream);border:var(--line);border-radius:10px;box-shadow:6px 6px 0 var(--brown);padding:1.3rem}
+    .box::before{content:'';position:absolute;top:-14px;left:22px;width:84px;height:24px;transform:rotate(-5deg);background:repeating-linear-gradient(45deg,#ffd0e2 0 8px,#fff7fb 8px 16px);border:1px dashed #d98fae}
+    .task{display:flex;flex-direction:column}
+    .task ul{padding-left:1.1rem;flex:1;margin:.4rem 0 1rem;font-size:.95rem}
+    .pill{display:inline-block;background:var(--pink2);color:#fff;border:var(--line);border-radius:999px;padding:0 .8rem;font-size:.9rem}
+    code{background:var(--lav);padding:.05rem .35rem;border-radius:5px;font-size:.92em}
+    .note{background:var(--cream);border:2px dashed var(--brown);border-radius:8px;padding:.6rem 1rem;margin:1.2rem 0;font-size:.95rem}
+    .exnav{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}
+    .chip{border:var(--line);background:var(--cream);border-radius:999px;padding:.1rem 1rem;color:var(--brown);text-decoration:none}
+    .chip:hover{background:var(--pink2);color:#fff}
+    .sec{margin:2.2rem 0}
+    .exnum{display:inline-block;background:var(--brown);color:var(--cream);padding:0 .9rem;font-family:'Pixelify Sans',monospace;transform:rotate(-1.5deg);box-shadow:3px 3px 0 var(--pink2);letter-spacing:1px}
+    .example{background:var(--lav);border:1.5px solid var(--brown);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0}
+    .demo{background:var(--blue);border:var(--line);border-radius:8px;padding:.9rem;margin:1rem 0}
+    .demo b.label{font-family:'Pixelify Sans',monospace}
+    .demo label{font-weight:700;margin-right:.4rem}
+    .demo input[type=number]{width:5rem;font:inherit;padding:.2rem .5rem;border:var(--line);border-radius:6px;margin-right:.8rem}
+    textarea{width:100%;min-height:9rem;font:.85rem ui-monospace,Consolas,monospace;padding:.6rem;border:var(--line);border-radius:8px;background:#fff;color:var(--brown);margin:.5rem 0}
+    .term{background:#2e2024;color:#ffe6f0;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;border:var(--line);border-radius:8px;padding:.7rem 1rem;margin-top:.6rem;min-height:3.2rem;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+    .term .ok{color:#9be7b4}.term .bad{color:#ff9db8}.term .dim{opacity:.65}.term .key{color:#ffd78a}
+    .cap{display:block;font-family:'Pixelify Sans',monospace;font-size:.9rem;margin:1rem 0 -.3rem}
+    .tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+    .tab{border:var(--line);background:var(--cream);color:var(--brown);border-radius:8px 8px 0 0;padding:.05rem .8rem;cursor:pointer;font-size:.9rem}
+    .tab[aria-selected=true]{background:var(--pink2);color:#fff}
+    details{background:#fff;border:2px dashed var(--pink2);border-radius:8px;padding:.5rem 1rem;margin-top:1rem}
+    summary{cursor:pointer;font-weight:700;font-family:'Pixelify Sans',monospace;font-size:1.1rem}
+    .codewrap{position:relative;margin:.6rem 0}
+    pre{background:#2e2024;color:#ffe6f0;padding:1rem;border-radius:8px;overflow-x:auto;border:var(--line);font-size:.85rem;line-height:1.5;margin:.3rem 0}
+    pre code{background:none;padding:0;color:inherit}
+    .copy{position:absolute;top:.5rem;right:.5rem;font-size:.75rem;padding:.05rem .6rem;border:1.5px solid var(--cream);border-radius:6px;background:#2e2024;color:var(--cream);cursor:pointer}
+    .copy:hover{background:var(--pink2)}
+    table.quiz{width:100%;border-collapse:collapse;background:#fff;border:var(--line);border-radius:8px;overflow:hidden}
+    table.quiz td,table.quiz th{padding:.35rem .7rem;border-bottom:1.5px solid var(--lav);text-align:left}
+    table.quiz td.res{font-weight:700}
+    footer{text-align:center;padding:1.2rem;margin-top:3rem;border-top:var(--line);background:var(--pink)}
+    :focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+    .term{line-height:1.3}
+    @media(max-width:600px){h2{font-size:1.5rem}table.quiz td,table.quiz th{padding:.3rem .35rem;font-size:.82rem}.demo{padding:.7rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+  </style>
+</head>
+<body>
 
+<header>
+  <div class="wrap">
+    <a class="btn ghost sm" href="https://ps8023724-sys.github.io/Web-programing-/">← All weeks</a>
+    <nav aria-label="Links">
+      <a class="btn sm" href="https://ps8023724-sys.github.io/portfolio-react/projects">Portfolio ↗</a>
+      <a class="btn sm" href="https://github.com/ps8023724-sys/node-lab">node-lab ↗</a>
+      <a class="btn sm" href="https://github.com/ps8023724-sys/grade-calculator">grade-calculator ↗</a>
+      <a class="btn sm" href="https://github.com/ps8023724-sys/contact-server">contact-server ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Week 14_2</p>
+    <h1>Node.js <em>Runtime</em></h1>
+    <p class="lead">JavaScript outside the browser: the <code>http</code> module, routes, <code>fs</code>, CommonJS modules, npm scripts, <code>.env</code> files and <code>.gitignore</code>. This week has four graded parts: the lab, the practice challenge, the exercises and a Node.js update to my portfolio.</p>
+    <ul class="chips"><li>http.createServer</li><li>fs</li><li>require</li><li>npm start</li><li>dotenv</li><li>.gitignore</li></ul>
+  </section>
+
+  <div class="note"><b>How to read this page.</b> GitHub Pages only hosts static files, so it cannot run Node. The terminal output below was recorded by really running the code with Node. The demos in the blue boxes run live in your browser and use the same logic.</div>
+
+  <h2>What I built</h2>
+  <div class="tasks">
+    <section class="box task">
+      <span class="pill">Lab · 25%</span>
+      <h3>Simple Node.js Server</h3>
+      <ul>
+        <li><code>GET /</code> welcome, <code>GET /time</code>, anything else 404</li>
+        <li><code>npm start</code> script</li>
+        <li><code>PORT</code> read from <code>.env</code> with dotenv</li>
+        <li>Bonus: <code>GET /data</code> reads <code>data.json</code> with <code>fs</code></li>
+      </ul>
+      <div><a class="btn sm" href="#lab">See lab ↓</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/node-lab">Code ↗</a></div>
+    </section>
+    <section class="box task">
+      <span class="pill">Practice challenge · 25%</span>
+      <h3>Grade Calculator CLI</h3>
+      <ul>
+        <li>Read 5 students from <code>students.json</code></li>
+        <li>Average and letter grade for each</li>
+        <li>Write the result to <code>grades.json</code></li>
+        <li>Clear errors for bad input</li>
+      </ul>
+      <div><a class="btn sm" href="#practice">See challenge ↓</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/grade-calculator">Code ↗</a></div>
+    </section>
+    <section class="box task">
+      <span class="pill">Exercises 1–4 · 25%</span>
+      <h3>Practice exercises</h3>
+      <ul>
+        <li><code>readFileSync</code> vs <code>readFile</code></li>
+        <li>CommonJS: <code>module.exports</code> and <code>require</code></li>
+        <li>A folder report with <code>fs/promises</code></li>
+        <li>What belongs in <code>.gitignore</code></li>
+      </ul>
+      <div><a class="btn sm" href="#exercises">See exercises ↓</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/node-exercises">Code ↗</a></div>
+    </section>
+    <section class="box task">
+      <span class="pill">Personal page · 25%</span>
+      <h3>Portfolio + Node.js</h3>
+      <ul>
+        <li>4 Node.js projects added to my React portfolio</li>
+        <li>New <code>Node.js</code> filter chip and skill bar</li>
+        <li>Contact form now talks to a Node.js server</li>
+      </ul>
+      <div><a class="btn sm" href="#personal">See update ↓</a><a class="btn ghost sm" href="https://ps8023724-sys.github.io/portfolio-react/projects">Open portfolio ↗</a></div>
+    </section>
+  </div>
+
+  <!-- ===================== LAB ===================== -->
+  <section class="sec" id="lab">
+    <h2>Lab: Simple Node.js server</h2>
+    <p>The server uses only built-in modules, plus <code>dotenv</code> to read the port. It parses the URL with <code>new URL()</code> so <code>/time?x=1</code> still matches <code>/time</code>, and it reads <code>data.json</code> with the non-blocking <code>fs.readFile</code>.</p>
+
+    <div class="demo">
+      <b class="label">Try the routes (runs the same routing logic in your browser)</b><br>
+      <button class="btn sm" data-route="GET /">GET /</button>
+      <button class="btn sm" data-route="GET /time">GET /time</button>
+      <button class="btn sm" data-route="GET /data">GET /data</button>
+      <button class="btn ghost sm" data-route="GET /hello">GET /hello</button>
+      <button class="btn ghost sm" data-route="POST /">POST /</button>
+      <div class="term" id="lab-out" aria-live="polite"><span class="dim">Press a button to send a request.</span></div>
+    </div>
+
+    <span class="cap">Terminal · real output</span>
+    <div class="term" data-out="server"></div>
+
+    <details><summary>server.js</summary><div class="codewrap"><pre><code data-code="server.js"></code></pre></div></details>
+    <details><summary>package.json, .env.example, data.json, .gitignore</summary>
+      <div class="codewrap"><pre><code data-code="lab-package.json"></code></pre></div>
+      <div class="codewrap"><pre><code data-code="lab-env.example"></code></pre></div>
+      <div class="codewrap"><pre><code data-code="data.json"></code></pre></div>
+      <div class="codewrap"><pre><code data-code="lab-gitignore"></code></pre></div>
+    </details>
+  </section>
+
+  <!-- ===================== PRACTICE ===================== -->
+  <section class="sec" id="practice">
+    <h2>Practice challenge: Grade calculator</h2>
+    <p>A CLI that reads <code>students.json</code>, works out each average, gives a letter grade (A 90+, B 80+, C 70+, D 60+, F below 60) and writes <code>grades.json</code>. Every student is validated <b>before</b> anything is written, and the grade comes from the exact average, so 89.99 stays a B.</p>
+
+    <div class="demo">
+      <b class="label">Try it: edit the JSON and run (uses the real <code>grading.js</code>)</b>
+      <textarea id="gc-in" spellcheck="false" aria-label="Students JSON"></textarea>
+      <button class="btn sm" id="gc-run">Run grades.js</button>
+      <button class="btn ghost sm" id="gc-reset">Reset</button>
+      <div class="term" id="gc-out" aria-live="polite"><span class="dim">Press Run to calculate.</span></div>
+    </div>
+
+    <span class="cap">Terminal · real output</span>
+    <div class="tabs" role="tablist" aria-label="Recorded runs">
+      <button class="tab" role="tab" aria-selected="true" data-case="grades-ok">Normal run</button>
+      <button class="tab" role="tab" aria-selected="false" data-case="case-nofile.json">Missing file</button>
+      <button class="tab" role="tab" aria-selected="false" data-case="case-string.json">Score is a string</button>
+      <button class="tab" role="tab" aria-selected="false" data-case="case-broken.json">Broken JSON</button>
+      <button class="tab" role="tab" aria-selected="false" data-case="case-edge.json">Edge: 89.99</button>
+    </div>
+    <div class="term" id="gc-rec"></div>
+
+    <details><summary>grades.js</summary><div class="codewrap"><pre><code data-code="grades.js"></code></pre></div></details>
+    <details><summary>grading.js (the pure logic)</summary><div class="codewrap"><pre><code data-code="grading.js"></code></pre></div></details>
+    <details><summary>students.json</summary><div class="codewrap"><pre><code data-code="students.json"></code></pre></div></details>
+  </section>
+
+  <!-- ===================== PERSONAL PAGE ===================== -->
+  <section class="sec" id="personal">
+    <h2>Personal page: Node.js in my portfolio</h2>
+    <p>My React portfolio got three Node.js updates. <b>1.</b> Four projects (<code>node-lab</code>, <code>grade-calculator</code>, <code>contact-server</code>, the exercises) were added to <code>data.js</code>, so they appear on the Projects page with a new <code>Node.js</code> filter chip. <b>2.</b> A <code>Node.js</code> skill bar was added to About. <b>3.</b> The Contact form now sends its message to a Node.js server that validates it, limits spam, handles CORS and saves it to a JSON file.</p>
+    <p><a class="btn sm" href="https://ps8023724-sys.github.io/portfolio-react/projects">Projects page ↗</a><a class="btn ghost sm" href="https://ps8023724-sys.github.io/portfolio-react/contact">Contact page ↗</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/contact-server">contact-server code ↗</a></p>
+    <div class="note">The server needs Node, so it runs on my computer while I develop. On the live GitHub Pages site the form falls back to its earlier behaviour and logs the message in the console.</div>
+
+    <div class="demo">
+      <b class="label">Try the server's validation (runs the real <code>validate()</code> from the server in your browser)</b>
+      <div style="display:grid;gap:.5rem;margin-top:.5rem">
+        <input id="cs-name" placeholder="Name" value="Ada Lovelace" aria-label="Name" style="font:inherit;padding:.35rem .6rem;border:var(--line);border-radius:6px">
+        <input id="cs-email" placeholder="Email" value="ada@example.com" aria-label="Email" style="font:inherit;padding:.35rem .6rem;border:var(--line);border-radius:6px">
+        <textarea id="cs-msg" aria-label="Message" style="min-height:4rem">Hello from the portfolio!</textarea>
+      </div>
+      <button class="btn sm" id="cs-send">POST /api/contact</button>
+      <div class="term" id="cs-out" aria-live="polite"><span class="dim">Edit the fields and press the button.</span></div>
+    </div>
+
+    <span class="cap">Terminal · real output (contact-server)</span>
+    <div class="term" data-out="contact"></div>
+
+    <details><summary>contact-server/server.js</summary><div class="codewrap"><pre><code data-code="contact-server.js"></code></pre></div></details>
+    <details><summary>portfolio: src/pages/Contact.jsx</summary><div class="codewrap"><pre><code data-code="Contact.jsx"></code></pre></div></details>
+    <details><summary>portfolio: new entries in src/data.js</summary><div class="codewrap"><pre><code data-code="data-additions"></code></pre></div></details>
+  </section>
+
+  <!-- ===================== EXERCISES ===================== -->
+  <h2 id="exercises">Practice exercises</h2>
+  <nav class="exnav" aria-label="Exercises">
+    <a class="chip" href="#e1">Exercise 1</a><a class="chip" href="#e2">Exercise 2</a>
+    <a class="chip" href="#e3">Exercise 3</a><a class="chip" href="#e4">Exercise 4</a>
+  </nav>
+
+  <section class="box sec" id="e1">
+    <span class="exnum">EXERCISE 1</span>
+    <h3>What is the difference between <code>fs.readFileSync</code> and <code>fs.readFile</code>?</h3>
+    <div class="example"><b>Example:</b> <code>readFileSync</code> stops the whole program until the file is read. <code>readFile</code> starts reading, lets the program carry on, and calls your callback later.</div>
+    <div class="demo">
+      <b class="label">Interactive demo (simulated: browsers have no <code>fs</code>)</b><br>
+      <button class="btn sm" id="e1-run">Run demo</button>
+      <button class="btn ghost sm" id="e1-reset">Reset</button>
+      <div class="term" id="e1-out" aria-live="polite"><span class="dim">Press Run demo.</span></div>
+    </div>
+    <span class="cap">Terminal · real output</span>
+    <div class="term" data-out="ex1"></div>
+    <details><summary>Show answer</summary>
+      <p><code>readFileSync</code> is <b>synchronous</b>: it blocks, returns the contents directly and throws on error. <code>readFile</code> is <b>asynchronous</b>: it returns nothing, passes <code>(err, data)</code> to a callback and does not block. In a server, blocking would freeze every other request, which is why the lab's <code>/data</code> route uses <code>readFile</code>. <code>readFileSync</code> is fine for one-off startup work such as loading config.</p>
+      <div class="codewrap"><pre><code data-code="compare.js"></code></pre></div>
+    </details>
+  </section>
+
+  <section class="box sec" id="e2">
+    <span class="exnum">EXERCISE 2</span>
+    <h3>Create a CommonJS module and import it. What is the difference between <code>module.exports</code> and <code>exports</code>?</h3>
+    <div class="example"><b>Example:</b> <code>math-utils.js</code> exports <code>add</code>, <code>multiply</code> and the new <code>subtract</code>. <code>module-demo.js</code> imports them with <code>require()</code>.</div>
+    <div class="demo">
+      <b class="label">Interactive demo</b><br>
+      <label for="e2-a">a</label><input type="number" id="e2-a" value="6">
+      <label for="e2-b">b</label><input type="number" id="e2-b" value="3"><br>
+      <button class="btn sm" data-op="add">add(a, b)</button>
+      <button class="btn sm" data-op="multiply">multiply(a, b)</button>
+      <button class="btn sm" data-op="subtract">subtract(a, b)</button>
+      <div class="term" id="e2-out" aria-live="polite"><span class="dim">Choose an operation.</span></div>
+    </div>
+    <span class="cap">Terminal · real output</span>
+    <div class="term" data-out="ex2"></div>
+    <details><summary>Show answer</summary>
+      <p><code>require()</code> always returns <code>module.exports</code>. <code>exports</code> is just a shortcut variable that points at the same object. Adding properties (<code>exports.add = add</code>) works, but <b>reassigning</b> <code>exports = {...}</code> only re-points the local variable, so <code>require()</code> still gets the old empty object. To export a whole object or function, assign to <code>module.exports</code>.</p>
+      <div class="codewrap"><pre><code data-code="math-utils.js"></code></pre></div>
+      <div class="codewrap"><pre><code data-code="module-demo.js"></code></pre></div>
+    </details>
+  </section>
+
+  <section class="box sec" id="e3">
+    <span class="exnum">EXERCISE 3</span>
+    <h3>Write a script that reads all files in the current directory and prints their names and sizes.</h3>
+    <div class="example"><b>Example:</b> It uses <code>fs/promises</code>, <code>path.join()</code> and <code>fs.stat()</code>, and <code>isFile()</code> skips folders.</div>
+    <div class="demo">
+      <b class="label">Interactive demo (prints the recorded report line by line)</b><br>
+      <button class="btn sm" id="e3-run">Show sample report</button>
+      <div class="term" id="e3-out" aria-live="polite"><span class="dim">Sample output only: the real script reads the folder where it is run.</span></div>
+    </div>
+    <span class="cap">Terminal · real output (run inside the node-lab folder)</span>
+    <div class="term" data-out="ex3"></div>
+    <details><summary>Show answer</summary>
+      <p><code>fs.readdir</code> returns names only, so each one goes through <code>fs.stat</code> for its <code>size</code>. <code>path.join(dir, name)</code> builds a correct path on any operating system.</p>
+      <div class="codewrap"><pre><code data-code="list-files.js"></code></pre></div>
+    </details>
+  </section>
+
+  <section class="box sec" id="e4">
+    <span class="exnum">EXERCISE 4</span>
+    <h3>Why should <code>node_modules</code> be added to <code>.gitignore</code>? Should Git ignore each of these files?</h3>
+    <div class="example"><b>Example:</b> <code>node_modules/</code> can hold thousands of files, but <code>package.json</code> and <code>package-lock.json</code> already describe every package, so <code>npm install</code> can rebuild it anywhere.</div>
+    <div class="demo">
+      <b class="label">Quiz: ignore it or track it?</b>
+      <table class="quiz" id="e4-table"></table>
+      <button class="btn sm" id="e4-check">Check answers</button>
+      <button class="btn ghost sm" id="e4-reset">Reset</button>
+      <div class="term" id="e4-out" aria-live="polite"><span class="dim">Pick an answer for each file.</span></div>
+    </div>
+    <details><summary>Show answer</summary>
+      <p><code>node_modules/</code> is large, generated and rebuilt by <code>npm install</code>, and some packages contain files built for one operating system. Keeping it out of Git keeps the repository small and avoids merge noise. Secrets in <code>.env</code> must never be committed. Commit <code>.env.example</code> instead, so others know which variables to set.</p>
+      <div class="codewrap"><pre><code data-code="exercises-gitignore"></code></pre></div>
+    </details>
+  </section>
+
+  <section class="sec">
+    <h2>Run it yourself</h2>
+    <div class="codewrap"><pre><code data-code="runit"></code></pre></div>
+  </section>
+</main>
+
+<footer>✦ Web Programming K0126_002 · Week 14_2 · Shrestha Puja · Gachon University ✦</footer>
+
+<script>
+const CODE = {"server.js": "// Week 14_2 Lab: a simple Node.js server (no Express, only built-in modules + dotenv)\nrequire('dotenv').config();\n\nconst http = require('http');\nconst fs = require('fs');\nconst path = require('path');\n\nconst PORT = process.env.PORT || 3000;\n\nfunction sendText(res, status, text) {\n  res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8' });\n  res.end(text);\n}\n\nfunction sendJSON(res, status, data) {\n  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });\n  res.end(JSON.stringify(data, null, 2));\n}\n\nconst server = http.createServer((req, res) => {\n  // Use URL so \"/time?x=1\" still matches the \"/time\" route\n  const { pathname } = new URL(req.url, `http://${req.headers.host || 'localhost'}`);\n\n  if (req.method !== 'GET') {\n    return sendText(res, 405, 'Method Not Allowed');\n  }\n\n  if (pathname === '/') {\n    return sendText(res, 200, 'Welcome');\n  }\n\n  if (pathname === '/time') {\n    return sendJSON(res, 200, { time: new Date().toISOString() });\n  }\n\n  // Bonus: read data.json from disk without blocking the server\n  if (pathname === '/data') {\n    return fs.readFile(path.join(__dirname, 'data.json'), 'utf8', (err, raw) => {\n      if (err) return sendJSON(res, 500, { error: 'Could not read data.json' });\n      try {\n        sendJSON(res, 200, JSON.parse(raw));\n      } catch {\n        sendJSON(res, 500, { error: 'data.json is not valid JSON' });\n      }\n    });\n  }\n\n  sendText(res, 404, 'Not Found');\n});\n\nserver.listen(PORT, () => {\n  console.log(`Server running at http://localhost:${PORT}`);\n});\n", "lab-package.json": "{\n  \"name\": \"node-lab\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Week 14_2 lab: a simple Node.js HTTP server\",\n  \"main\": \"server.js\",\n  \"scripts\": {\n    \"start\": \"node server.js\"\n  },\n  \"license\": \"ISC\",\n  \"dependencies\": {\n    \"dotenv\": \"^16.4.5\"\n  }\n}\n", "lab-env.example": "# .env.example\nPORT=3000\n", "data.json": "{\n  \"course\": \"Web Programming\",\n  \"week\": \"14_2\",\n  \"topic\": \"Node.js runtime\",\n  \"student\": \"ps8023724-sys\",\n  \"skills\": [\"http module\", \"fs module\", \"npm scripts\", \"dotenv\", \"CommonJS\"]\n}\n", "lab-gitignore": "# .gitignore\nnode_modules/\n.env\n.env.*\n!.env.example\n.DS_Store\n", "grades.js": "// Student Grade Calculator CLI\n// Usage: node grades.js [input.json] [output.json]\nconst fs = require('fs');\nconst path = require('path');\nconst { calculate, classAverage } = require('./grading');\n\nconst inputFile = path.resolve(process.argv[2] || path.join(__dirname, 'students.json'));\nconst outputFile = path.resolve(process.argv[3] || path.join(__dirname, 'grades.json'));\n\nfunction printTable(results) {\n  const nameW = Math.max(7, ...results.map((r) => r.name.length));\n  const line = (l, m, r) => l + '─'.repeat(nameW + 2) + m + '─'.repeat(9) + m + '─'.repeat(7) + r;\n  const row = (a, b, c) => `│ ${a.padEnd(nameW)} │ ${b.padStart(7)} │ ${c.padStart(5)} │`;\n\n  console.log(line('┌', '┬', '┐'));\n  console.log(row('Student', 'Average', 'Grade'));\n  console.log(line('├', '┼', '┤'));\n  results.forEach((r) => console.log(row(r.name, r.average.toFixed(2), r.grade)));\n  console.log(line('└', '┴', '┘'));\n  console.log(`Class average: ${classAverage(results).toFixed(2)}`);\n}\n\ntry {\n  const raw = fs.readFileSync(inputFile, 'utf8');\n  let students;\n  try {\n    students = JSON.parse(raw);\n  } catch {\n    throw new Error(`${path.basename(inputFile)} is not valid JSON.`);\n  }\n\n  const results = calculate(students);\n  printTable(results);\n\n  fs.writeFileSync(outputFile, JSON.stringify(results, null, 2) + '\\n');\n  console.log(`Saved results to ${path.basename(outputFile)}`);\n} catch (err) {\n  const message = err.code === 'ENOENT' ? `Could not find ${path.basename(inputFile)}.` : err.message;\n  console.error(`Error: ${message}`);\n  process.exit(1); // non-zero exit code = failure\n}\n", "grading.js": "// Pure grading logic (no file access), so it is easy to test and reuse.\n\nfunction letterGrade(avg) {\n  if (avg >= 90) return 'A';\n  if (avg >= 80) return 'B';\n  if (avg >= 70) return 'C';\n  if (avg >= 60) return 'D';\n  return 'F';\n}\n\nfunction validateStudent(s, index) {\n  const label = s && typeof s.name === 'string' ? s.name : `student #${index + 1}`;\n  if (!s || typeof s.name !== 'string' || s.name.trim() === '') {\n    throw new Error(`Student #${index + 1} has no valid \"name\".`);\n  }\n  if (!Array.isArray(s.scores) || s.scores.length === 0) {\n    throw new Error(`${label} needs a non-empty \"scores\" array.`);\n  }\n  s.scores.forEach((n) => {\n    if (typeof n !== 'number' || !Number.isFinite(n) || n < 0 || n > 100) {\n      throw new Error(`${label} has an invalid score: ${JSON.stringify(n)} (must be a number from 0 to 100).`);\n    }\n  });\n}\n\nfunction calculate(students) {\n  if (!Array.isArray(students) || students.length === 0) {\n    throw new Error('students.json must contain a non-empty array.');\n  }\n  // Validate everyone first, so a bad record never produces a half-written result\n  students.forEach(validateStudent);\n\n  return students.map((s) => {\n    const sum = s.scores.reduce((a, b) => a + b, 0);\n    const average = Math.round((sum / s.scores.length) * 100) / 100;\n    // Grade from the exact average, so 89.99 is a B and never rounds up to an A\n    return { name: s.name, scores: s.scores, average, grade: letterGrade(sum / s.scores.length) };\n  });\n}\n\nfunction classAverage(results) {\n  const total = results.reduce((a, r) => a + r.average, 0);\n  return Math.round((total / results.length) * 100) / 100;\n}\n\nmodule.exports = { letterGrade, calculate, classAverage };\n", "students.json": "[\n  { \"name\": \"Aisha\",  \"scores\": [95, 88, 92] },\n  { \"name\": \"Bilal\",  \"scores\": [72, 65, 80] },\n  { \"name\": \"Chen\",   \"scores\": [58, 62, 49] },\n  { \"name\": \"Dara\",   \"scores\": [85, 91, 78] },\n  { \"name\": \"Eun-ji\", \"scores\": [100, 97, 94] }\n]\n", "compare.js": "// Exercise 1: readFileSync (blocking) vs readFile (non-blocking)\nconst fs = require('fs');\nconst path = require('path');\n\nconst file = path.join(__dirname, 'sample.txt');\n\nconsole.log('1. Start');\n\n// BLOCKING: the program waits here until the whole file is read\nconst syncData = fs.readFileSync(file, 'utf8');\nconsole.log('2. readFileSync finished:', JSON.stringify(syncData.trim()));\n\n// NON-BLOCKING: Node starts reading and moves on; the callback runs later\nfs.readFile(file, 'utf8', (err, data) => {\n  if (err) return console.error('readFile failed:', err.message);\n  console.log('4. readFile callback ran:', JSON.stringify(data.trim()));\n});\n\nconsole.log('3. End of script (printed BEFORE the readFile callback)');\n", "math-utils.js": "// Exercise 2: a CommonJS module\nfunction add(a, b) {\n  return a + b;\n}\n\nfunction multiply(a, b) {\n  return a * b;\n}\n\nfunction subtract(a, b) {\n  return a - b;\n}\n\n// require() returns module.exports, so this object is what other files receive\nmodule.exports = { add, multiply, subtract };\n", "module-demo.js": "// Exercise 2: import the module with require()\nconst { add, multiply, subtract } = require('./math-utils');\n\nconsole.log('add(6, 3)      =', add(6, 3));\nconsole.log('multiply(6, 3) =', multiply(6, 3));\nconsole.log('subtract(6, 3) =', subtract(6, 3));\n\n// exports vs module.exports\n// \"exports\" is only a shortcut that points at module.exports.\n//   exports.add = add;          // OK: adds a property to the shared object\n//   module.exports = { add };   // OK: replaces the object require() returns\n//   exports = { add };          // BROKEN: only re-points the local variable,\n//                               // so require() still returns the old empty object\n", "list-files.js": "// Exercise 3: print each regular file in the current folder with its size\nconst fs = require('fs/promises');\nconst path = require('path');\n\nasync function main() {\n  const dir = process.cwd();\n  const names = await fs.readdir(dir);\n  let count = 0;\n\n  for (const name of names) {\n    const info = await fs.stat(path.join(dir, name));\n    if (info.isFile()) {            // skip folders\n      console.log(`${name.padEnd(24)} ${String(info.size).padStart(8)} bytes`);\n      count++;\n    }\n  }\n  console.log(`\\n${count} file(s) in ${path.basename(dir)}`);\n}\n\nmain().catch((err) => {\n  console.error('Error:', err.message);\n  process.exit(1);\n});\n", "exercises-gitignore": "# Exercise 4: what Git should NOT track\nnode_modules/\n.env\n.env.*\n!.env.example\n.DS_Store\n", "contact-server.js": "// Contact-form backend for my React portfolio (Node.js http module, no Express)\nrequire('dotenv').config();\n\nconst http = require('http');\nconst fs = require('fs/promises');\nconst path = require('path');\n\nconst PORT = process.env.PORT || 4100;\nconst ALLOWED = (process.env.ALLOWED_ORIGINS || 'http://localhost:5173,https://ps8023724-sys.github.io')\n  .split(',')\n  .map((s) => s.trim());\nconst FILE = path.join(__dirname, 'data', 'messages.json');\nconst MAX_BODY = 10 * 1024; // 10 KB\nconst LIMIT = 5;            // messages per IP ...\nconst WINDOW = 10 * 60 * 1000; // ... per 10 minutes\nconst hits = new Map();\n\nfunction setCors(req, res) {\n  const origin = req.headers.origin;\n  if (origin && ALLOWED.includes(origin)) {\n    res.setHeader('Access-Control-Allow-Origin', origin);\n    res.setHeader('Vary', 'Origin');\n  }\n  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');\n  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');\n}\n\nfunction send(req, res, status, data) {\n  setCors(req, res);\n  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });\n  res.end(JSON.stringify(data));\n}\n\nfunction readBody(req) {\n  return new Promise((resolve, reject) => {\n    const chunks = [];\n    let size = 0;\n    let tooLarge = false;\n    req.on('data', (chunk) => {\n      size += chunk.length;\n      if (size > MAX_BODY) tooLarge = true; // keep draining, but stop storing\n      else chunks.push(chunk);\n    });\n    req.on('end', () => {\n      if (tooLarge) reject(Object.assign(new Error('Message is too large (10 KB max).'), { status: 413 }));\n      else resolve(Buffer.concat(chunks).toString('utf8'));\n    });\n    req.on('error', reject);\n  });\n}\n\n// Same rules as the React form, checked again here because anyone can call the API directly\nfunction validate(body) {\n  const errors = {};\n  const name = typeof body.name === 'string' ? body.name.trim() : '';\n  const email = typeof body.email === 'string' ? body.email.trim() : '';\n  const message = typeof body.message === 'string' ? body.message.trim() : '';\n  if (name.length < 2 || name.length > 80) errors.name = 'Name must be 2 to 80 characters.';\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 120) errors.email = 'Enter a valid email address.';\n  if (message.length < 5 || message.length > 1000) errors.message = 'Message must be 5 to 1000 characters.';\n  return { errors, clean: { name, email, message } };\n}\n\nfunction rateLimited(ip) {\n  const now = Date.now();\n  const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW);\n  recent.push(now);\n  hits.set(ip, recent);\n  return recent.length > LIMIT;\n}\n\nasync function load() {\n  try {\n    return JSON.parse(await fs.readFile(FILE, 'utf8'));\n  } catch (err) {\n    if (err.code === 'ENOENT') return [];\n    throw err;\n  }\n}\n\n// Saves run one at a time, so two messages can never overwrite each other\nlet queue = Promise.resolve();\nfunction save(entry) {\n  queue = queue.then(async () => {\n    const all = await load();\n    all.push(entry);\n    await fs.mkdir(path.dirname(FILE), { recursive: true });\n    await fs.writeFile(FILE, JSON.stringify(all, null, 2));\n    return all.length;\n  });\n  return queue;\n}\n\nconst server = http.createServer(async (req, res) => {\n  const { pathname } = new URL(req.url, `http://${req.headers.host || 'localhost'}`);\n\n  try {\n    if (req.method === 'OPTIONS') {\n      setCors(req, res);\n      res.writeHead(204);\n      return res.end();\n    }\n\n    if (req.method === 'GET' && pathname === '/api/health') {\n      return send(req, res, 200, { status: 'ok' });\n    }\n\n    if (req.method === 'GET' && pathname === '/api/stats') {\n      return send(req, res, 200, { messages: (await load()).length });\n    }\n\n    if (req.method === 'POST' && pathname === '/api/contact') {\n      if (rateLimited(req.socket.remoteAddress)) {\n        return send(req, res, 429, { error: 'Too many messages. Please try again in a few minutes.' });\n      }\n      let body;\n      try {\n        body = JSON.parse(await readBody(req));\n      } catch (err) {\n        if (err.status) throw err;\n        return send(req, res, 400, { error: 'Request body must be valid JSON.' });\n      }\n      const { errors, clean } = validate(body || {});\n      if (Object.keys(errors).length) return send(req, res, 400, { errors });\n\n      const entry = { id: Date.now(), ...clean, receivedAt: new Date().toISOString() };\n      const total = await save(entry);\n      console.log(`Saved message #${total} from ${clean.name}`);\n      return send(req, res, 201, { ok: true, id: entry.id });\n    }\n\n    send(req, res, 404, { error: 'Not found' });\n  } catch (err) {\n    if (err.status) return send(req, res, err.status, { error: err.message });\n    console.error(err);\n    send(req, res, 500, { error: 'Something went wrong on the server.' });\n  }\n});\n\nserver.listen(PORT, () => {\n  console.log(`Contact server running at http://localhost:${PORT}`);\n});\n", "Contact.jsx": "import { useState } from 'react';\nimport Window from '../Window.jsx';\nimport { profile } from '../data.js';\n\n// The Node.js contact-server (my contact-server repo). It is used while developing locally,\n// or when VITE_CONTACT_API is set at build time. Otherwise the message is only logged.\nconst API = import.meta.env.VITE_CONTACT_API || (import.meta.env.DEV ? 'http://localhost:4100/api/contact' : '');\nconst EMPTY = { name: '', email: '', message: '' };\n\nexport default function Contact() {\n  const [form, setForm] = useState(EMPTY);\n  const [status, setStatus] = useState({ type: 'idle' });\n\n  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });\n\n  const handleSubmit = async (e) => {\n    e.preventDefault();\n\n    if (!API) {\n      console.log('Contact form submitted:', form);\n      setStatus({ type: 'logged' });\n      setForm(EMPTY);\n      return;\n    }\n\n    setStatus({ type: 'sending' });\n    try {\n      const res = await fetch(API, {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify(form),\n      });\n      const data = await res.json().catch(() => ({}));\n      if (!res.ok) {\n        throw new Error(data.errors ? Object.values(data.errors).join(' ') : data.error || `Server error (${res.status}).`);\n      }\n      setStatus({ type: 'saved' });\n      setForm(EMPTY);\n    } catch (err) {\n      setStatus({\n        type: 'error',\n        message: err instanceof TypeError ? 'The Node.js server is offline, so nothing was sent.' : err.message,\n      });\n    }\n  };\n\n  return (\n    <Window title=\"contact: puja • online\">\n      <div className=\"chat\">\n        <div className=\"bubble pink\">say hi! i'll reply to {profile.email}<\/div>\n      <\/div>\n      <form onSubmit={handleSubmit} className=\"form\">\n        <label>Name<input name=\"name\" value={form.name} onChange={handleChange} required /><\/label>\n        <label>Email<input name=\"email\" type=\"email\" value={form.email} onChange={handleChange} required /><\/label>\n        <label>Message<textarea name=\"message\" rows=\"4\" value={form.message} onChange={handleChange} required /><\/label>\n        <button className=\"btn\" type=\"submit\" disabled={status.type === 'sending'}>\n          {status.type === 'sending' ? 'Sending…' : 'Send'}\n        <\/button>\n        {status.type === 'saved' && <p role=\"status\" className=\"ok\">Message saved by my Node.js server! ♡<\/p>}\n        {status.type === 'logged' && <p role=\"status\" className=\"ok\">Message sent! (logged to the console) ♡<\/p>}\n        {status.type === 'error' && <p role=\"alert\" className=\"ok err\">⚠ {status.message}<\/p>}\n      <\/form>\n    <\/Window>\n  );\n}\n", "data-additions": "// src/data.js: new project entries (added after the Performance Audit entry)\n  { id: '7', title: 'Simple Node.js Server', week: 'Week 14_2', tech: ['Node.js', 'HTTP'],\n    summary: 'A web server built with only Node’s http module.',\n    details: 'GET / says welcome, GET /time returns the current time as JSON, GET /data reads data.json with fs.readFile, and every other path returns 404. The port comes from a .env file through dotenv, and npm start runs it.',\n    link: 'https://github.com/ps8023724-sys/node-lab' },\n  { id: '8', title: 'Grade Calculator CLI', week: 'Week 14_2', tech: ['Node.js', 'CLI'],\n    summary: 'A command-line tool that averages scores and assigns letter grades.',\n    details: 'Reads students.json, validates every record, calculates each average, gives a letter grade (A to F) and writes the results to grades.json. Bad input prints one clear error and exits with code 1.',\n    link: 'https://github.com/ps8023724-sys/grade-calculator' },\n  { id: '9', title: 'Contact Form Server', week: 'Week 14_2', tech: ['Node.js', 'API'],\n    summary: 'A Node.js backend that receives and stores my Contact form messages.',\n    details: 'POST /api/contact validates the message on the server, limits each visitor to 5 messages per 10 minutes, allows only my own sites through CORS and saves messages to a JSON file with fs/promises.',\n    link: 'https://github.com/ps8023724-sys/contact-server' },\n  { id: '10', title: 'Node.js Exercises', week: 'Week 14_2', tech: ['Node.js', 'fs'],\n    summary: 'Sync vs async file reading, CommonJS modules and a folder report.',\n    details: 'Small scripts that compare readFileSync with readFile, export and import a module with require(), print file names and sizes with fs/promises, and explain what belongs in .gitignore.',\n    link: W + 'week14_2/' },\n", "contact-validate": "function validate(body) {\n  const errors = {};\n  const name = typeof body.name === 'string' ? body.name.trim() : '';\n  const email = typeof body.email === 'string' ? body.email.trim() : '';\n  const message = typeof body.message === 'string' ? body.message.trim() : '';\n  if (name.length < 2 || name.length > 80) errors.name = 'Name must be 2 to 80 characters.';\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 120) errors.email = 'Enter a valid email address.';\n  if (message.length < 5 || message.length > 1000) errors.message = 'Message must be 5 to 1000 characters.';\n  return { errors, clean: { name, email, message } };\n}\n", "runit": "# Lab server\ncd node-lab\nnpm install\ncopy .env.example .env      # Windows (Mac/Linux: cp .env.example .env)\nnpm start                   # http://localhost:3000\n\n# Contact server (needs its own .env too)\ncd contact-server\nnpm install\ncopy .env.example .env\nnpm start                   # http://localhost:4100\n\n# Grade calculator\ncd grade-calculator\nnode grades.js\n\n# Exercises\ncd node-exercises\nnode 1-file-reading/compare.js\nnode 2-commonjs-module/module-demo.js\ncd ../node-lab && node ../node-exercises/3-list-files/list-files.js"};
+const OUT = {"server": "$ npm start\nServer running at http://localhost:4321\n\n$ curl -i http://localhost:4321/\nHTTP/1.1 200 OK\nContent-Type: text/plain; charset=utf-8\n\nWelcome\n\n$ curl -i http://localhost:4321/time\nHTTP/1.1 200 OK\nContent-Type: application/json; charset=utf-8\n\n{\n  \"time\": \"2026-12-10T04:27:39.509Z\"\n}\n\n$ curl -i http://localhost:4321/data\nHTTP/1.1 200 OK\nContent-Type: application/json; charset=utf-8\n\n{\n  \"course\": \"Web Programming\",\n  \"week\": \"14_2\",\n  \"topic\": \"Node.js runtime\",\n  \"student\": \"ps8023724-sys\",\n  \"skills\": [\n    \"http module\",\n    \"fs module\",\n    \"npm scripts\",\n    \"dotenv\",\n    \"CommonJS\"\n  ]\n}\n\n$ curl -i http://localhost:4321/nope\nHTTP/1.1 404 Not Found\nContent-Type: text/plain; charset=utf-8\n\nNot Found\n\n$ curl -i -X POST http://localhost:4321/\nHTTP/1.1 405 Method Not Allowed", "grades-ok": "$ node grades.js\n┌─────────┬─────────┬───────┐\n│ Student │ Average │ Grade │\n├─────────┼─────────┼───────┤\n│ Aisha   │   91.67 │     A │\n│ Bilal   │   72.33 │     C │\n│ Chen    │   56.33 │     F │\n│ Dara    │   84.67 │     B │\n│ Eun-ji  │   97.00 │     A │\n└─────────┴─────────┴───────┘\nClass average: 80.40\nSaved results to grades.json\nexit code: 0\n", "case-nofile.json": "$ node grades.js nofile.json\nError: Could not find nofile.json.\nexit code: 1\n", "case-string.json": "$ node grades.js string.json\nError: Aisha has an invalid score: \"88\" (must be a number from 0 to 100).\nexit code: 1\n", "case-broken.json": "$ node grades.js broken.json\nError: broken.json is not valid JSON.\nexit code: 1\n", "case-edge.json": "$ node grades.js edge.json\n┌─────────┬─────────┬───────┐\n│ Student │ Average │ Grade │\n├─────────┼─────────┼───────┤\n│ Edge    │   89.99 │     B │\n└─────────┴─────────┴───────┘\nClass average: 89.99\nSaved results to out.json\nexit code: 0\n", "contact": "$ npm start\nContact server running at http://localhost:4333\n\n$ curl -i http://localhost:4333/api/health\nHTTP/1.1 200 OK\nContent-Type: application/json; charset=utf-8\n\n{\"status\":\"ok\"}\n\n$ curl -i -X POST http://localhost:4333/api/contact   # valid message\nHTTP/1.1 201 Created\nAccess-Control-Allow-Origin: http://localhost:5173\nContent-Type: application/json; charset=utf-8\n\n{\"ok\":true,\"id\":1796876875679}\n\n$ curl -i -X POST http://localhost:4333/api/contact   # invalid fields\nHTTP/1.1 400 Bad Request\nContent-Type: application/json; charset=utf-8\n\n{\"errors\":{\"name\":\"Name must be 2 to 80 characters.\",\"email\":\"Enter a valid email address.\",\"message\":\"Message must be 5 to 1000 characters.\"}}\n\n$ curl -i -X POST http://localhost:4333/api/contact   # broken JSON\nHTTP/1.1 400 Bad Request\nContent-Type: application/json; charset=utf-8\n\n{\"error\":\"Request body must be valid JSON.\"}\n\n$ curl -i -X POST http://localhost:4333/api/contact   # body over 10 KB\nHTTP/1.1 413 Payload Too Large\nContent-Type: application/json; charset=utf-8\n\n{\"error\":\"Message is too large (10 KB max).\"}\n\n$ curl -i -X OPTIONS http://localhost:4333/api/contact   # CORS preflight\nHTTP/1.1 204 No Content\nAccess-Control-Allow-Origin: http://localhost:5173\n\n\n$ curl -i -X POST http://localhost:4333/api/contact   # 5th request\nHTTP/1.1 201 Created\nContent-Type: application/json; charset=utf-8\n\n{\"ok\":true,\"id\":1796876875739}\n\n$ curl -i -X POST http://localhost:4333/api/contact   # 6th request in 10 minutes\nHTTP/1.1 429 Too Many Requests\nContent-Type: application/json; charset=utf-8\n\n{\"error\":\"Too many messages. Please try again in a few minutes.\"}\n\n$ curl -i http://localhost:4333/api/stats\nHTTP/1.1 200 OK\nContent-Type: application/json; charset=utf-8\n\n{\"messages\":2}\n\n$ curl -i http://localhost:4333/nope\nHTTP/1.1 404 Not Found\nContent-Type: application/json; charset=utf-8\n\n{\"error\":\"Not found\"}\n\n", "ex1": "$ node compare.js\n1. Start\n2. readFileSync finished: \"Hello from sample.txt\"\n3. End of script (printed BEFORE the readFile callback)\n4. readFile callback ran: \"Hello from sample.txt\"\n", "ex2": "$ node module-demo.js\nadd(6, 3)      = 9\nmultiply(6, 3) = 18\nsubtract(6, 3) = 3\n", "ex3": "$ node list-files.js\n.env.example                   10 bytes\n.gitignore                     50 bytes\nREADME.md                     528 bytes\ndata.json                     191 bytes\npackage.json                  253 bytes\nserver.js                    1554 bytes\n\n6 file(s) in node-lab\n"};
+
+  const $ = (id) => document.getElementById(id);
+
+  // Terminal output: lines = [[text, cssClass], ...]. textContent only, so nothing is parsed as HTML.
+  function term(box, lines) {
+    box.replaceChildren();
+    lines.forEach(([text, cls], i) => {
+      const s = document.createElement('span');
+      if (cls) s.className = cls;
+      s.textContent = text + (i < lines.length - 1 ? '\n' : '');
+      box.appendChild(s);
+    });
+  }
+  const plain = (box, text) => term(box, text.replace(/\n$/, '').split('\n').map((l) => [l, l.startsWith('$') ? 'key' : l.startsWith('Error') ? 'bad' : '']));
+
+  // code blocks + copy buttons
+  document.querySelectorAll('[data-code]').forEach((el) => {
+    const code = CODE[el.dataset.code].replace(/\s+$/, '');
+    el.textContent = code;
+    const btn = document.createElement('button');
+    btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.onclick = () => navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = 'Copied ✓'; setTimeout(() => (btn.textContent = 'Copy'), 1500);
+    });
+    el.closest('.codewrap').appendChild(btn);
+  });
+
+  // recorded terminal output blocks
+  document.querySelectorAll('[data-out]').forEach((el) => plain(el, OUT[el.dataset.out]));
+
+  /* ---------- Lab: route tester (same routing rules as server.js) ---------- */
+  const labOut = $('lab-out');
+  document.querySelectorAll('[data-route]').forEach((b) => {
+    b.onclick = () => {
+      const [method, path] = b.dataset.route.split(' ');
+      let status = 200, type = 'text/plain; charset=utf-8', body;
+      const json = (o) => { type = 'application/json; charset=utf-8'; return JSON.stringify(o, null, 2); };
+      if (method !== 'GET') { status = 405; body = 'Method Not Allowed'; }
+      else if (path === '/') body = 'Welcome';
+      else if (path === '/time') body = json({ time: new Date().toISOString() });
+      else if (path === '/data') body = json(JSON.parse(CODE['data.json']));
+      else { status = 404; body = 'Not Found'; }
+      const text = { 200: 'OK', 404: 'Not Found', 405: 'Method Not Allowed' }[status];
+      term(labOut, [
+        [b.dataset.route, 'key'],
+        ['HTTP/1.1 ' + status + ' ' + text, status === 200 ? 'ok' : 'bad'],
+        ['Content-Type: ' + type, 'dim'],
+        ['', ''],
+        [body, ''],
+      ]);
+    };
+  });
+
+  /* ---------- Practice: grade calculator with the REAL grading.js ---------- */
+  const gradingMod = { exports: {} };
+  new Function('module', 'exports', CODE['grading.js'])(gradingMod, gradingMod.exports);
+  const { calculate, classAverage } = gradingMod.exports;
+  const gcIn = $('gc-in'), gcOut = $('gc-out');
+  gcIn.value = CODE['students.json'].trim();
+  function gcTable(results) {
+    const nameW = Math.max(7, ...results.map((r) => r.name.length));
+    const line = (l, m, r) => l + '─'.repeat(nameW + 2) + m + '─'.repeat(9) + m + '─'.repeat(7) + r;
+    const row = (a, b, c) => `│ ${a.padEnd(nameW)} │ ${b.padStart(7)} │ ${c.padStart(5)} │`;
+    return [line('┌', '┬', '┐'), row('Student', 'Average', 'Grade'), line('├', '┼', '┤'),
+      ...results.map((r) => row(r.name, r.average.toFixed(2), r.grade)), line('└', '┴', '┘'),
+      'Class average: ' + classAverage(results).toFixed(2)];
+  }
+  $('gc-run').onclick = () => {
+    try {
+      let students;
+      try { students = JSON.parse(gcIn.value); } catch { throw new Error('students.json is not valid JSON.'); }
+      const lines = gcTable(calculate(students)).map((l) => [l, '']);
+      lines.push(['Saved results to grades.json', 'ok']);
+      term(gcOut, lines);
+    } catch (err) {
+      term(gcOut, [['Error: ' + err.message, 'bad'], ['exit code: 1', 'dim']]);
+    }
+  };
+  $('gc-reset').onclick = () => { gcIn.value = CODE['students.json'].trim(); term(gcOut, [['Press Run to calculate.', 'dim']]); };
+
+  const gcRec = $('gc-rec');
+  const showCase = (name) => plain(gcRec, OUT[name]);
+  showCase('grades-ok');
+  document.querySelectorAll('.tab').forEach((t) => {
+    t.onclick = () => {
+      document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === t));
+      showCase(t.dataset.case);
+    };
+  });
+
+
+  /* ---------- Personal page: the server's real validate() ---------- */
+  const validate = new Function(CODE['contact-validate'] + '; return validate;')();
+  $('cs-send').onclick = () => {
+    const { errors, clean } = validate({ name: $('cs-name').value, email: $('cs-email').value, message: $('cs-msg').value });
+    const bad = Object.keys(errors).length > 0;
+    term($('cs-out'), bad
+      ? [['POST /api/contact', 'key'], ['HTTP/1.1 400 Bad Request', 'bad'], ['', ''], [JSON.stringify({ errors }, null, 2), '']]
+      : [['POST /api/contact', 'key'], ['HTTP/1.1 201 Created', 'ok'], ['', ''], [JSON.stringify({ ok: true }) + '   (saved: ' + clean.name + ')', '']]);
+  };
+
+  /* ---------- Exercise 1: blocking vs non-blocking order (simulated) ---------- */
+  const e1 = $('e1-out');
+  let e1Timer;
+  function e1Reset() { clearTimeout(e1Timer); term(e1, [['Press Run demo.', 'dim']]); }
+  $('e1-reset').onclick = e1Reset;
+  $('e1-run').onclick = () => {
+    clearTimeout(e1Timer);
+    const t0 = performance.now();
+    const lines = [];
+    const log = (text, cls) => { lines.push([`[${Math.round(performance.now() - t0)} ms] ${text}`, cls]); term(e1, lines); };
+    log('1. Start', 'key');
+    // readFileSync: nothing else can run while this loop spins
+    const stop = performance.now() + 400; while (performance.now() < stop) {}
+    log('2. readFileSync finished (everything waited 400 ms)', 'bad');
+    // readFile: scheduled for later, the script keeps going
+    e1Timer = setTimeout(() => log('4. readFile callback ran (it did not block)', 'ok'), 400);
+    log('3. End of script, printed BEFORE the readFile callback', 'key');
+  };
+
+  /* ---------- Exercise 2: CommonJS module ---------- */
+  const modMath = { exports: {} };
+  new Function('module', 'exports', CODE['math-utils.js'])(modMath, modMath.exports);
+  document.querySelectorAll('[data-op]').forEach((b) => {
+    b.onclick = () => {
+      const a = Number($('e2-a').value), c = Number($('e2-b').value), op = b.dataset.op;
+      term($('e2-out'), [
+        [`const { ${op} } = require('./math-utils');`, 'key'],
+        [`${op}(${a}, ${c}) = ${modMath.exports[op](a, c)}`, 'ok'],
+      ]);
+    };
+  });
+
+  /* ---------- Exercise 3: sample report ---------- */
+  $('e3-run').onclick = () => {
+    const lines = OUT.ex3.replace(/\n$/, '').split('\n');
+    const box = $('e3-out'); const shown = [];
+    let i = 0;
+    (function next() {
+      if (i >= lines.length) return;
+      shown.push([lines[i], lines[i].startsWith('$') ? 'key' : '']); term(box, shown); i++;
+      setTimeout(next, 120);
+    })();
+  };
+
+  /* ---------- Exercise 4: gitignore quiz ---------- */
+  const E4 = [
+    ['node_modules/', 'ignore', 'Huge, generated, rebuilt by npm install.'],
+    ['.env', 'ignore', 'Holds secrets and local settings.'],
+    ['.env.example', 'track', 'Safe template that shows which variables to set.'],
+    ['server.js', 'track', 'Your source code.'],
+    ['package-lock.json', 'track', 'Locks exact versions so installs match.'],
+    ['.DS_Store', 'ignore', 'macOS folder junk.'],
+  ];
+  const tbl = $('e4-table');
+  function e4Build() {
+    tbl.replaceChildren();
+    const head = tbl.insertRow();
+    ['File', 'Ignore', 'Track', 'Result'].forEach((h) => { const th = document.createElement('th'); th.textContent = h; head.appendChild(th); });
+    E4.forEach(([file], i) => {
+      const r = tbl.insertRow();
+      r.insertCell().innerHTML = '<code></code>'; r.cells[0].firstChild.textContent = file;
+      ['ignore', 'track'].forEach((v) => {
+        const c = r.insertCell();
+        const inp = document.createElement('input');
+        inp.type = 'radio'; inp.name = 'e4-' + i; inp.value = v;
+        inp.setAttribute('aria-label', `${file}: ${v}`);
+        c.appendChild(inp);
+      });
+      r.insertCell().className = 'res';
+    });
+  }
+  e4Build();
+  $('e4-reset').onclick = () => { e4Build(); term($('e4-out'), [['Pick an answer for each file.', 'dim']]); };
+  $('e4-check').onclick = () => {
+    let right = 0, answered = 0;
+    E4.forEach(([, want, why], i) => {
+      const picked = document.querySelector(`input[name="e4-${i}"]:checked`);
+      const cell = tbl.rows[i + 1].cells[3];
+      if (!picked) { cell.textContent = ''; return; }
+      answered++;
+      const ok = picked.value === want;
+      if (ok) right++;
+      cell.textContent = (ok ? '✓ ' : '✗ ') + why;
+    });
+    term($('e4-out'), answered < E4.length
+      ? [[`Answered ${answered} of ${E4.length}. Pick the rest and check again.`, 'dim']]
+      : [[`Score: ${right} / ${E4.length}`, right === E4.length ? 'ok' : 'bad']]);
+  };
+</script>
+</body>
+</html>
