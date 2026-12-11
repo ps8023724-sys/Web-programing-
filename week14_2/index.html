@@ -80,9 +80,9 @@
   <div class="wrap">
     <a class="btn ghost sm" href="https://ps8023724-sys.github.io/Web-programing-/">← All weeks</a>
     <nav aria-label="Links">
-      <a class="btn sm" href="https://ps8023724-sys.github.io/portfolio-react/projects">Portfolio ↗</a>
-      <a class="btn sm" href="https://github.com/ps8023724-sys/node-lab">node-lab ↗</a>
-      <a class="btn sm" href="https://github.com/ps8023724-sys/grade-calculator">grade-calculator ↗</a>
+      <a class="btn sm" href="https://ps8023724-sys.github.io/portfolio-react/">Portfolio ↗</a>
+      <a class="btn sm" href="https://ps8023724-sys.github.io/node-lab/">node-lab ↗</a>
+      <a class="btn sm" href="https://ps8023724-sys.github.io/grade-calculator/">grade-calculator ↗</a>
       <a class="btn sm" href="https://github.com/ps8023724-sys/contact-server">contact-server ↗</a>
     </nav>
   </div>
@@ -96,7 +96,7 @@
     <ul class="chips"><li>http.createServer</li><li>fs</li><li>require</li><li>npm start</li><li>dotenv</li><li>.gitignore</li></ul>
   </section>
 
-  <div class="note"><b>How to read this page.</b> GitHub Pages only hosts static files, so it cannot run Node. The terminal output below was recorded by really running the code with Node. The demos in the blue boxes run live in your browser and use the same logic.</div>
+  <div class="note"><b>How to read this page.</b> GitHub Pages only hosts static files, so it cannot run Node. The terminal output below was recorded by really running the code with Node. The demos in the blue boxes run live in your browser and use the same logic. The lab and the grade calculator also have their own live pages, linked in each section.</div>
 
   <h2>What I built</h2>
   <div class="tasks">
@@ -109,7 +109,7 @@
         <li><code>PORT</code> read from <code>.env</code> with dotenv</li>
         <li>Bonus: <code>GET /data</code> reads <code>data.json</code> with <code>fs</code></li>
       </ul>
-      <div><a class="btn sm" href="#lab">See lab ↓</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/node-lab">Code ↗</a></div>
+      <div><a class="btn sm" href="#lab">See lab ↓</a><a class="btn sm" href="https://ps8023724-sys.github.io/node-lab/">Open live ↗</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/node-lab">Code ↗</a></div>
     </section>
     <section class="box task">
       <span class="pill">Practice challenge · 25%</span>
@@ -120,7 +120,7 @@
         <li>Write the result to <code>grades.json</code></li>
         <li>Clear errors for bad input</li>
       </ul>
-      <div><a class="btn sm" href="#practice">See challenge ↓</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/grade-calculator">Code ↗</a></div>
+      <div><a class="btn sm" href="#practice">See challenge ↓</a><a class="btn sm" href="https://ps8023724-sys.github.io/grade-calculator/">Open live ↗</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/grade-calculator">Code ↗</a></div>
     </section>
     <section class="box task">
       <span class="pill">Exercises 1–4 · 25%</span>
@@ -141,7 +141,7 @@
         <li>New <code>Node.js</code> filter chip and skill bar</li>
         <li>Contact form now talks to a Node.js server</li>
       </ul>
-      <div><a class="btn sm" href="#personal">See update ↓</a><a class="btn ghost sm" href="https://ps8023724-sys.github.io/portfolio-react/projects">Open portfolio ↗</a></div>
+      <div><a class="btn sm" href="#personal">See update ↓</a><a class="btn ghost sm" href="https://ps8023724-sys.github.io/portfolio-react/">Open portfolio ↗</a></div>
     </section>
   </div>
 
@@ -149,6 +149,7 @@
   <section class="sec" id="lab">
     <h2>Lab: Simple Node.js server</h2>
     <p>The server uses only built-in modules, plus <code>dotenv</code> to read the port. It parses the URL with <code>new URL()</code> so <code>/time?x=1</code> still matches <code>/time</code>, and it reads <code>data.json</code> with the non-blocking <code>fs.readFile</code>.</p>
+    <p><a class="btn sm" href="https://ps8023724-sys.github.io/node-lab/">Open the live lab page ↗</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/node-lab/blob/main/server.js">server.js ↗</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/node-lab">Code ↗</a></p>
 
     <div class="demo">
       <b class="label">Try the routes (runs the same routing logic in your browser)</b><br>
@@ -176,6 +177,7 @@
   <section class="sec" id="practice">
     <h2>Practice challenge: Grade calculator</h2>
     <p>A CLI that reads <code>students.json</code>, works out each average, gives a letter grade (A 90+, B 80+, C 70+, D 60+, F below 60) and writes <code>grades.json</code>. Every student is validated <b>before</b> anything is written, and the grade comes from the exact average, so 89.99 stays a B.</p>
+    <p><a class="btn sm" href="https://ps8023724-sys.github.io/grade-calculator/">Open the live grade calculator ↗</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/grade-calculator/blob/main/grades.js">grades.js ↗</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/grade-calculator">Code ↗</a></p>
 
     <div class="demo">
       <b class="label">Try it: edit the JSON and run (uses the real <code>grading.js</code>)</b>
@@ -204,7 +206,7 @@
   <section class="sec" id="personal">
     <h2>Personal page: Node.js in my portfolio</h2>
     <p>My React portfolio got three Node.js updates. <b>1.</b> Four projects (<code>node-lab</code>, <code>grade-calculator</code>, <code>contact-server</code>, the exercises) were added to <code>data.js</code>, so they appear on the Projects page with a new <code>Node.js</code> filter chip. <b>2.</b> A <code>Node.js</code> skill bar was added to About. <b>3.</b> The Contact form now sends its message to a Node.js server that validates it, limits spam, handles CORS and saves it to a JSON file.</p>
-    <p><a class="btn sm" href="https://ps8023724-sys.github.io/portfolio-react/projects">Projects page ↗</a><a class="btn ghost sm" href="https://ps8023724-sys.github.io/portfolio-react/contact">Contact page ↗</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/contact-server">contact-server code ↗</a></p>
+    <p><a class="btn sm" href="https://ps8023724-sys.github.io/portfolio-react/">Open the portfolio ↗</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/contact-server">contact-server code ↗</a><a class="btn ghost sm" href="https://github.com/ps8023724-sys/portfolio-react">Portfolio code ↗</a></p>
     <div class="note">The server needs Node, so it runs on my computer while I develop. On the live GitHub Pages site the form falls back to its earlier behaviour and logs the message in the console.</div>
 
     <div class="demo">
@@ -228,6 +230,7 @@
 
   <!-- ===================== EXERCISES ===================== -->
   <h2 id="exercises">Practice exercises</h2>
+  <p><a class="btn ghost sm" href="https://github.com/ps8023724-sys/node-exercises">All exercise code on GitHub ↗</a></p>
   <nav class="exnav" aria-label="Exercises">
     <a class="chip" href="#e1">Exercise 1</a><a class="chip" href="#e2">Exercise 2</a>
     <a class="chip" href="#e3">Exercise 3</a><a class="chip" href="#e4">Exercise 4</a>
