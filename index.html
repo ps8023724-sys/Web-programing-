@@ -1,870 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Shrestha Puja's web programming portfolio: weekly assignments from HTML to React.">
-    <title>Web Programming | Shrestha Puja</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            background: #FFF9FA;
-            color: #302333;
-            font-family: "DM Sans", sans-serif;
-            line-height: 1.6;
-        }
-
-        a:focus-visible, input:focus-visible {
-            outline: 3px solid #C52F65;
-            outline-offset: 3px;
-        }
-
-        .container { width: min(1080px, 90%); margin: auto; }
-
-        .skip-link {
-            position: absolute;
-            left: 12px;
-            top: -60px;
-            background: #B91F55;
-            color: white;
-            padding: 10px 16px;
-            border-radius: 8px;
-            z-index: 20;
-        }
-
-        .skip-link:focus { top: 12px; }
-
-        header {
-            padding: 22px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            border-bottom: 1px solid #F0DCE4;
-        }
-
-        .brand {
-            color: #A51F50;
-            font-weight: 700;
-            letter-spacing: 1px;
-            font-size: 15px;
-            text-decoration: none;
-        }
-
-        header nav { display: flex; gap: 22px; }
-
-        header nav a {
-            color: #7D2346;
-            font-size: 13px;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        header nav a:hover { color: #D52E69; text-decoration: underline; }
-
-        .hero-wrap {
-            position: relative;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at 90% 10%, rgba(244, 174, 197, .35), transparent 30%),
-                radial-gradient(circle at 5% 95%, rgba(211, 191, 236, .30), transparent 30%);
-        }
-
-        .hero {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 40px;
-            align-items: center;
-            padding: 80px 0 60px;
-        }
-
-        .eyebrow {
-            color: #A51F50;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-size: 11px;
-            font-weight: 700;
-            margin-bottom: 18px;
-        }
-
-        .eyebrow::before {
-            content: "✦";
-            color: #E23B78;
-            margin-right: 9px;
-            font-size: 13px;
-        }
-
-        h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; }
-
-        h1 {
-            color: #762044;
-            font-size: clamp(40px, 6.5vw, 64px);
-            line-height: 1.12;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .hero p.lead {
-            color: #51414A;
-            max-width: 540px;
-            font-size: 16px;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 28px;
-        }
-
-        .btn {
-            display: inline-block;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 700;
-            padding: 12px 22px;
-            border-radius: 999px;
-            background: #C52F65;
-            color: white;
-            transition: .2s;
-        }
-
-        .btn:hover {
-            background: #9F1F4E;
-            transform: translateY(-2px);
-        }
-
-        .btn.alt {
-            background: white;
-            color: #A51F50;
-            border: 2px solid #C52F65;
-            padding: 10px 20px;
-        }
-
-        .btn.alt:hover { background: #FFF0F4; }
-
-        .latest-card {
-            background: white;
-            border: 1px solid #F0C8D7;
-            border-radius: 22px;
-            padding: 26px;
-            box-shadow: 0 18px 40px rgba(165, 31, 80, .12);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .latest-card .tagline {
-            display: inline-block;
-            background: #FCE0E9;
-            color: #A51F50;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 4px 12px;
-            border-radius: 999px;
-            margin-bottom: 14px;
-        }
-
-        .latest-card h2 {
-            color: #762044;
-            font-size: 25px;
-            line-height: 1.25;
-            margin-bottom: 8px;
-        }
-
-        .latest-card p {
-            color: #51414A;
-            font-size: 14px;
-            margin-bottom: 18px;
-        }
-
-        .latest-card a {
-            color: #B51F58;
-            font-weight: 700;
-            font-size: 14px;
-        }
-
-        .latest-card::after {
-            content: "✧";
-            position: absolute;
-            right: 20px;
-            bottom: -35px;
-            color: #F9E6ED;
-            font-size: 118px;
-            pointer-events: none;
-        }
-
-        .latest-card > * { position: relative; z-index: 1; }
-
-        .stats {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            padding-bottom: 60px;
-        }
-
-        .stat {
-            background: white;
-            border: 1px solid #F0DCE4;
-            border-radius: 16px;
-            padding: 18px 20px;
-        }
-
-        .stat strong {
-            display: block;
-            font-family: "Playfair Display", serif;
-            font-size: 27px;
-            color: #A51F50;
-            line-height: 1.2;
-        }
-
-        .stat span { font-size: 13px; color: #51414A; }
-
-        .section-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: end;
-            margin-bottom: 25px;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .section-top h2 { color: #762044; font-size: 32px; }
-
-        .search {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            font-size: 12px;
-            color: #51414A;
-            font-weight: 700;
-        }
-
-        .search input {
-            font: 14px "DM Sans", sans-serif;
-            padding: 11px 16px;
-            border: 2px solid #E8A9C0;
-            border-radius: 999px;
-            min-width: 240px;
-            background: white;
-            color: #302333;
-        }
-
-        .search input:focus {
-            border-color: #C52F65;
-            box-shadow: 0 0 0 4px rgba(197, 47, 101, .12);
-            outline: none;
-        }
-
-        .result-count {
-            font-size: 13px;
-            color: #51414A;
-            margin-bottom: 14px;
-            min-height: 1.4em;
-        }
-
-        .week-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            padding-bottom: 60px;
-        }
-
-        .week-card {
-            display: block;
-            text-decoration: none;
-            color: inherit;
-            background: white;
-            border: 1px solid #F0DCE4;
-            border-radius: 18px;
-            overflow: hidden;
-            transition: .25s ease;
-        }
-
-        .week-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 16px 34px rgba(125, 35, 70, .13);
-            border-color: #E58BAA;
-        }
-
-        .cover {
-            position: relative;
-            height: 140px;
-            padding: 20px;
-            display: flex;
-            align-items: end;
-            justify-content: space-between;
-            background-color: #F8DDE7;
-            background-image: radial-gradient(rgba(255,255,255,.7) 1.5px, transparent 1.5px);
-            background-size: 16px 16px;
-            overflow: hidden;
-        }
-
-        .cover span {
-            font-family: "Playfair Display", Georgia, serif;
-            color: #84264D;
-            font-size: 50px;
-            line-height: 1;
-        }
-
-        .cover small {
-            color: #762044;
-            font-size: 11px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-
-        .cover::after {
-            content: "✧";
-            position: absolute;
-            right: 22px;
-            top: 12px;
-            color: rgba(132, 38, 77, .18);
-            font-size: 54px;
-        }
-
-        .cover span, .cover small {
-            position: relative;
-            z-index: 1;
-        }
-
-        .cover.c2 { background-color: #F4E4EF; }
-        .cover.c3 { background-color: #E8E4F4; }
-        .cover.c4 { background-color: #F8E5DF; }
-        .cover.c5 { background-color: #F7E7CE; }
-        .cover.c6 { background-color: #F4DCE6; }
-        .cover.c7 { background-color: #E8E2F2; }
-        .cover.c8 { background-color: #F6E2E8; }
-        .cover.c9 { background-color: #E8EAF5; }
-        .cover.c10 { background-color: #F3E2ED; }
-        .cover.c11 { background-color: #E8E4F4; }
-        .cover.c12 { background-color: #F7E4DC; }
-        .cover.c13 { background-color: #F3DCE7; }
-        .cover.c14 { background-color: #E9E1F2; }
-        .cover.c15 { background-color: #F8DCE6; }
-
-        .cover.c16 {
-            background-color: #F6D4E0;
-            background-image:
-                radial-gradient(rgba(255,255,255,.8) 1.5px, transparent 1.5px),
-                linear-gradient(135deg, #F8DCE6, #E8DDF2);
-        }
-
-        .cover.c17 {
-            background-color: #E4E6F7;
-            background-image:
-                radial-gradient(rgba(255,255,255,.85) 1.5px, transparent 1.5px),
-                linear-gradient(135deg, #E5E3F8, #DDF1ED);
-        }
-
-        .cover.c18 {
-            background-color: #E8E2F2;
-            background-image:
-                radial-gradient(rgba(255,255,255,.85) 1.5px, transparent 1.5px),
-                linear-gradient(135deg, #E8E2F2, #DCEBE8);
-        }
-
-        .cover.c19 {
-            background-color: #F6D4E0;
-            background-image:
-                radial-gradient(rgba(255,255,255,.85) 1.5px, transparent 1.5px),
-                linear-gradient(135deg, #FBD3E3, #E4DAF7);
-        }
-
-        .cover.c20 {
-            background-color: #F4DCE6;
-            background-image:
-                radial-gradient(rgba(255,255,255,.85) 1.5px, transparent 1.5px),
-                linear-gradient(135deg, #F8DCE6, #E4DAF7);
-        }
-
-        .cover.c21 {
-            background-color: #E6EFE4;
-            background-image:
-                radial-gradient(rgba(255,255,255,.85) 1.5px, transparent 1.5px),
-                linear-gradient(135deg, #F8DCE6, #DCEBDD);
-        }
-
-        .cover .latest {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            z-index: 2;
-            background: #B51F58;
-            color: white;
-            font-family: "DM Sans", sans-serif;
-            font-size: 10px;
-            font-weight: 700;
-            line-height: 1.4;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 4px 10px;
-            border-radius: 999px;
-        }
-
-        .week-info { padding: 19px 20px 21px; }
-
-        .week-info h3 {
-            font-size: 19px;
-            color: #762044;
-            margin-bottom: 5px;
-            line-height: 1.3;
-        }
-
-        .week-info p { color: #51414A; font-size: 13px; }
-
-        .week-info .open {
-            display: block;
-            margin-top: 15px;
-            color: #B51F58;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .no-results {
-            display: none;
-            background: white;
-            border: 1px dashed #E8A9C0;
-            border-radius: 16px;
-            padding: 28px;
-            text-align: center;
-            color: #51414A;
-            margin-bottom: 60px;
-        }
-
-        .links { padding-bottom: 60px; }
-
-        .links h2 {
-            color: #762044;
-            font-size: 28px;
-            margin-bottom: 18px;
-        }
-
-        .link-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-        }
-
-        .link-card {
-            display: block;
-            text-decoration: none;
-            background: white;
-            border: 1px solid #F0DCE4;
-            border-left: 6px solid #E23B78;
-            border-radius: 14px;
-            padding: 18px 20px;
-            color: #302333;
-            transition: .2s;
-        }
-
-        .link-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 24px rgba(125, 35, 70, .10);
-        }
-
-        .link-card strong {
-            display: block;
-            color: #A51F50;
-            font-size: 15px;
-        }
-
-        .link-card span { font-size: 13px; color: #51414A; }
-
-        .about {
-            background: linear-gradient(120deg, #FCE7EE, #F0E8F7);
-            border-radius: 20px;
-            padding: 32px;
-            margin-bottom: 55px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 25px;
-        }
-
-        .about h2 {
-            color: #762044;
-            font-size: 26px;
-            margin-bottom: 8px;
-        }
-
-        .about p {
-            color: #43343D;
-            font-size: 14px;
-            max-width: 560px;
-        }
-
-        .student-detail {
-            color: #84264D;
-            font-size: 14px;
-            text-align: right;
-            white-space: nowrap;
-            line-height: 1.9;
-        }
-
-        footer {
-            border-top: 1px solid #F0DCE4;
-            padding: 22px 0 30px;
-            display: flex;
-            justify-content: space-between;
-            color: #51414A;
-            font-size: 12px;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        @media (max-width: 860px) {
-            .hero { grid-template-columns: 1fr; padding: 60px 0 40px; }
-            .week-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (max-width: 560px) {
-            .week-grid, .stats { grid-template-columns: 1fr; }
-            .about { flex-direction: column; align-items: flex-start; }
-            .student-detail { text-align: left; }
-            header nav { display: none; }
-            .search input { min-width: 0; width: 100%; }
-            .search { width: 100%; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .week-card, .btn, .link-card { transition: none; }
-            .week-card:hover, .btn:hover, .link-card:hover { transform: none; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shrestha Puja's web programming portfolio: weekly assignments from HTML to Express.js.">
+<title>Web Programming | Shrestha Puja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#7a3b5a;--ink:#5c2742;--pink:#ffc3d9;--hot:#ff7fae;--cream:#fff6fa;--deep:#c2386f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{color:var(--ink);font:17px/1.55 "Pixelify Sans","Trebuchet MS",sans-serif;background:conic-gradient(#f8d7e7 25%,#fdeaf3 0 50%,#f8d7e7 0 75%,#fdeaf3 0) 0 0/56px 56px}
+a{color:var(--deep)}
+a:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:10px;top:-60px;background:var(--hot);color:#fff;padding:8px 14px;border:3px solid var(--plum);border-radius:8px;z-index:20}
+.skip:focus{top:10px}
+nav.top{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px;background:var(--pink);border-bottom:4px solid var(--plum)}
+.btn,nav.top a{display:inline-block;background:var(--cream);color:var(--ink);text-decoration:none;font:inherit;font-weight:600;padding:5px 14px;border:3px solid var(--plum);border-radius:8px;box-shadow:3px 3px 0 var(--plum)}
+.btn.go,nav.top a:first-child{background:var(--hot);color:#fff}
+.btn:hover,nav.top a:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--plum)}
+main,.wrap{max-width:1000px;margin:0 auto;padding:0 14px}
+.win{background:var(--pink);border:4px solid var(--plum);border-radius:12px;box-shadow:7px 7px 0 var(--plum);margin:30px 0;position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;font-size:1.1rem;font-weight:700;color:var(--deep)}
+.bar b{display:flex;gap:6px}
+.bar b i{width:22px;height:22px;border:3px solid var(--plum);background:var(--cream);color:var(--plum);font:700 .75rem/1 monospace;display:grid;place-items:center;border-radius:4px}
+.status{margin:0 10px 10px;padding:4px 12px;background:var(--cream);border:3px solid var(--plum);border-radius:8px;font-size:.92rem}
+.body{margin:0 10px 10px;padding:18px;border:3px solid var(--plum);border-radius:8px;background:conic-gradient(#d6defa 25%,#c3cdf3 0 50%,#d6defa 0 75%,#c3cdf3 0) 0 0/40px 40px}
+.panel{background:var(--cream);border:3px solid var(--plum);border-radius:10px;padding:14px 16px}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.05;margin:4px 0 10px;color:#fff;text-shadow:3px 3px 0 var(--plum),-1px -1px 0 var(--plum),1px -1px 0 var(--plum),-1px 1px 0 var(--plum)}
+h2{font-size:1.6rem;margin-bottom:6px}
+.row{display:flex;gap:10px;align-items:flex-end;margin:12px 0}
+.av{font-size:2.3rem;line-height:1;flex:none}
+.bub{border:3px solid var(--plum);border-radius:18px;padding:10px 16px;background:#ffa3c4;color:#4a1f38;font-weight:600;max-width:640px}
+.bub.w{background:#fff}
+.bub a{color:#4a1f38}
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:start}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stats strong{display:block;font-size:1.5rem;color:var(--deep);line-height:1.2}
+.stats span{font-size:.92rem}
+.sp{position:absolute;font-size:1.6rem;pointer-events:none}
+.search{display:block;font-weight:700;margin:0 0 10px}
+.search input{display:block;width:100%;max-width:420px;margin-top:4px;font:inherit;padding:8px 12px;border:3px solid var(--plum);border-radius:8px;background:#fff;color:var(--ink)}
+.count{min-height:1.5em;margin-bottom:8px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--pink);border:3px solid var(--plum);border-radius:10px;box-shadow:5px 5px 0 var(--plum);overflow:hidden;position:relative}
+.card:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--plum)}
+.cbar{display:flex;justify-content:space-between;padding:4px 10px;font-size:.9rem;font-weight:700;color:var(--deep)}
+.cbar b{letter-spacing:2px}
+.cover{height:92px;margin:0 8px;border:3px solid var(--plum);border-radius:6px;padding:8px 12px;display:flex;justify-content:space-between;align-items:flex-end;background:conic-gradient(#fff 25%,var(--c,#ffe0ec) 0 50%,#fff 0 75%,var(--c,#ffe0ec) 0) 0 0/24px 24px}
+.cover span{font-size:2.6rem;line-height:1;font-weight:700;color:#fff;text-shadow:2px 2px 0 var(--plum),-1px -1px 0 var(--plum),1px -1px 0 var(--plum),-1px 1px 0 var(--plum)}
+.cover small{background:var(--cream);border:2px solid var(--plum);border-radius:6px;padding:0 6px;font-size:.78rem;font-weight:700;text-align:right}
+.info{padding:10px 12px 12px}
+.info h3{font-size:1.05rem;line-height:1.25;margin-bottom:3px}
+.info p{font-size:.88rem;line-height:1.4}
+.info em{display:block;margin-top:8px;font-style:normal;font-weight:700;color:var(--deep);font-size:.9rem}
+.new{position:absolute;top:30px;right:14px;background:var(--hot);color:#fff;border:3px solid var(--plum);border-radius:6px;padding:0 8px;font-size:.8rem;font-weight:700;z-index:1}
+.none{display:none;margin-top:14px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.links a{text-decoration:none;color:var(--ink)}
+.links a:hover{background:#fff}
+.links strong{display:block;color:var(--deep)}
+.links span{font-size:.9rem}
+.about{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.about p{max-width:540px}
+footer{text-align:center;padding:24px 14px 30px;font-weight:600}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid,.stats{grid-template-columns:1fr}.bub{max-width:100%}.sp{display:none}}
+@media(prefers-reduced-motion:no-preference){.sp{animation:fl 4s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-8px)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card:hover,.btn:hover,nav.top a:hover{transform:none}}
+</style>
 </head>
-
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="skip" href="#weeks">Skip to assignments</a>
+<nav class="top" aria-label="Main">
+  <a href="#home">&#9825; home</a><a href="#weeks">assignments</a><a href="#elsewhere">projects</a><a href="#about">about</a>
+</nav>
 
-<div class="hero-wrap">
-    <div class="container">
-        <header>
-            <a class="brand" href="#top">PORTFOLIO / WEB PROGRAMMING</a>
-            <nav aria-label="Main">
-                <a href="#weeks">Assignments</a>
-                <a href="#elsewhere">Projects</a>
-                <a href="#about">About</a>
-            </nav>
-        </header>
-
-        <main id="main-content">
-            <section class="hero" id="top">
-                <div>
-                    <div class="eyebrow">Student Developer Portfolio</div>
-                    <h1>Web Programming<br>Projects &amp; Practice</h1>
-                    <p class="lead">
-                        A collection of my work throughout the course, from my first
-                        HTML exercises to interactive projects built with CSS,
-                        JavaScript, APIs, React and Node.js.
-                    </p>
-                    <div class="hero-actions">
-                        <a class="btn" href="#weeks">Browse assignments</a>
-                        <a class="btn alt" href="week.html?week=week14_2">See the latest week</a>
-                    </div>
-                </div>
-
-                <aside class="latest-card" aria-label="Latest work">
-                    <span class="tagline">Latest assignment</span>
-                    <h2>Week 14_2: Node.js Runtime</h2>
-                    <p>
-                        JavaScript outside the browser: a simple HTTP server,
-                        a grade calculator CLI, fs and CommonJS exercises,
-                        and a Node.js update to my React portfolio.
-                    </p>
-                    <a href="week.html?week=week14_2">Open Week 14_2 →</a>
-                </aside>
-            </section>
-
-            <section class="stats" aria-label="At a glance">
-                <div class="stat">
-                    <strong>21</strong>
-                    <span>assignment sections</span>
-                </div>
-                <div class="stat">
-                    <strong>HTML to Node.js</strong>
-                    <span>CSS, JavaScript, APIs, React, routing and servers</span>
-                </div>
-                <div class="stat">
-                    <strong>Git &amp; GitHub</strong>
-                    <span>commits, version control and deployment</span>
-                </div>
-            </section>
-        </main>
-    </div>
-</div>
-
-<div class="container">
-    <section id="weeks" aria-labelledby="weeks-title">
-        <div class="section-top">
-            <div>
-                <div class="eyebrow">Coursework collection</div>
-                <h2 id="weeks-title">My Assignments</h2>
-            </div>
-
-            <label class="search">
-                Find an assignment
-                <input type="search" id="weekSearch" placeholder="Try: React, router, forms, APIs, Node">
-            </label>
-        </div>
-
-        <p class="result-count" id="resultCount" aria-live="polite"></p>
-
-        <div class="week-grid" id="weekGrid">
-
-            <a class="week-card" href="week.html?week=week1">
-                <div class="cover"><span>01</span><small>Getting started</small></div>
-                <div class="week-info"><h3>Week 1</h3><p>HTML fundamentals</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week2">
-                <div class="cover c2"><span>02</span><small>Building blocks</small></div>
-                <div class="week-info"><h3>Week 2</h3><p>HTML practice</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week3_1">
-                <div class="cover c3"><span>03</span><small>Part one</small></div>
-                <div class="week-info"><h3>Week 3 — Assignment 1</h3><p>HTML exercises</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week3_2">
-                <div class="cover c4"><span>03</span><small>Part two</small></div>
-                <div class="week-info"><h3>Week 3 — Assignment 2</h3><p>HTML exercises</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week4">
-                <div class="cover c5"><span>04</span><small>Practice</small></div>
-                <div class="week-info"><h3>Week 4</h3><p>HTML tasks</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week5">
-                <div class="cover c6"><span>05</span><small>JavaScript</small></div>
-                <div class="week-info"><h3>Week 5</h3><p>JavaScript practice</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week6">
-                <div class="cover c7"><span>06</span><small>Working with APIs</small></div>
-                <div class="week-info"><h3>Week 6</h3><p>API-based projects</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week7">
-                <div class="cover c8"><span>07</span><small>Open Library</small></div>
-                <div class="week-info"><h3>Week 7</h3><p>Working with external data</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week8_1">
-                <div class="cover c9"><span>08</span><small>Forms &amp; CSS</small></div>
-                <div class="week-info"><h3>Week 8 — Part 1</h3><p>HTML forms and CSS</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week8_2">
-                <div class="cover c10"><span>08</span><small>Validation</small></div>
-                <div class="week-info"><h3>Week 8 — Part 2</h3><p>Forms and validation</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week9">
-                <div class="cover c11"><span>09</span><small>Accessibility</small></div>
-                <div class="week-info"><h3>Week 9</h3><p>Web accessibility</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week9_2">
-                <div class="cover c12"><span>09</span><small>Performance</small></div>
-                <div class="week-info"><h3>Week 9_2</h3><p>Web performance</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week10">
-                <div class="cover c13"><span>10</span><small>Git and GitHub</small></div>
-                <div class="week-info"><h3>Week 10 — Git and GitHub</h3><p>Version control and deployment</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week11_1">
-                <div class="cover c14"><span>11</span><small>React components</small></div>
-                <div class="week-info"><h3>Week 11_1 — React Components</h3><p>Components, props, state and a course catalog</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week11_2">
-                <div class="cover c15"><span>11</span><small>React state &amp; events</small></div>
-                <div class="week-info"><h3>Week 11_2 — React State and Events</h3><p>Interactive components, forms, lists, and local storage</p><span class="open">Explore week ↗</span></div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week12_1">
-                <div class="cover c16">
-                    <span>12</span>
-                    <small>React state &amp; effects</small>
-                </div>
-                <div class="week-info">
-                    <h3>Week 12_1 — React State &amp; Effects</h3>
-                    <p>React exercises, state updates, effects and a shopping cart</p>
-                    <span class="open">Explore week ↗</span>
-                </div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week12_2">
-                <div class="cover c17">
-                    <span>12</span>
-                    <small>React useEffect</small>
-                </div>
-                <div class="week-info">
-                    <h3>Week 12_2 — React useEffect</h3>
-                    <p>Weather Dashboard, API requests, cleanup, timers and live updates</p>
-                    <span class="open">Explore week ↗</span>
-                </div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week13_1">
-                <div class="cover c18">
-                    <span>13</span>
-                    <small>React forms</small>
-                </div>
-                <div class="week-info">
-                    <h3>Week 13_1 — React Forms</h3>
-                    <p>Controlled forms, validation, character counters and a student profile editor</p>
-                    <span class="open">Explore week ↗</span>
-                </div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week13_2">
-                <div class="cover c19">
-                    <span>13</span>
-                    <small>React Router</small>
-                </div>
-                <div class="week-info">
-                    <h3>Week 13_2 — React Router</h3>
-                    <p>Multi-page React apps, a Course Catalog, URL parameters, nested layouts and exercises</p>
-                    <span class="open">Explore week ↗</span>
-                </div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week14_1">
-                <div class="cover c20">
-                    <span>14</span>
-                    <small>API Integration</small>
-                </div>
-                <div class="week-info">
-                    <h3>Week 14_1 — API Integration</h3>
-                    <p>Fetch API, useEffect, asynchronous requests, loading and error handling, reusable hooks and GitHub API integration</p>
-                    <span class="open">Explore week ↗</span>
-                </div>
-            </a>
-
-            <a class="week-card" href="week.html?week=week14_2">
-                <div class="cover c21">
-                    <span>14</span>
-                    <small>Node.js Runtime</small>
-                    <b class="latest">Latest</b>
-                </div>
-                <div class="week-info">
-                    <h3>Week 14_2 — Node.js Runtime</h3>
-                    <p>HTTP server, grade calculator CLI, fs and CommonJS exercises, and Node.js projects in my React portfolio</p>
-                    <span class="open">Explore week ↗</span>
-                </div>
-            </a>
-
-        </div>
-
-        <p class="no-results" id="noResults">
-            No assignment matches that search. Try another word.
-        </p>
-    </section>
-
-    <section class="links" id="elsewhere" aria-labelledby="links-title">
-        <h2 id="links-title">More of my work</h2>
-        <div class="link-grid">
-            <a class="link-card" href="https://ps8023724-sys.github.io/portfolio/" target="_blank" rel="noopener noreferrer">
-                <strong>Personal portfolio</strong>
-                <span>My portfolio site, built commit by commit</span>
-            </a>
-
-            <a class="link-card" href="https://ps8023724-sys.github.io/portfolio-react/" target="_blank" rel="noopener noreferrer">
-                <strong>React Portfolio (Router)</strong>
-                <span>Multi-page React SPA with project detail pages</span>
-            </a>
-
-            <a class="link-card" href="https://ps8023724-sys.github.io/course-catalog/" target="_blank" rel="noopener noreferrer">
-                <strong>Course Catalog (React Router)</strong>
-                <span>Search, filter and sort courses stored in the URL</span>
-            </a>
-
-            <a class="link-card" href="https://ps8023724-sys.github.io/portfolio-gallery/" target="_blank" rel="noopener noreferrer">
-                <strong>Portfolio Gallery (React)</strong>
-                <span>Project cards with a technology filter</span>
-            </a>
-
-            <a class="link-card" href="https://github.com/ps8023724-sys" target="_blank" rel="noopener noreferrer">
-                <strong>GitHub profile</strong>
-                <span>All my repositories and commits</span>
-            </a>
-        </div>
-    </section>
-
-    <section class="about" id="about">
+<main id="home">
+  <div class="win">
+    <span class="sp" style="top:-22px;right:30px">&#9729;&#65039;</span><span class="sp" style="bottom:-20px;left:-14px">&#127827;</span>
+    <div class="bar"><span>&#10024; portfolio.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+    <div class="status">&#9786; &#9825; &#9733; Contact: puja &bull; Online</div>
+    <div class="body">
+      <div class="hero-grid">
         <div>
-            <h2>About this portfolio</h2>
-            <p>
-                This website brings together my weekly assignments and projects
-                as I continue learning web programming. Each folder represents
-                another step in developing my skills in web design and programming.
-            </p>
+          <h1>Web Programming<br>Projects &amp; Practice</h1>
+          <p class="panel">A collection of my work throughout the course, from my first HTML exercises to interactive projects built with CSS, JavaScript, APIs, React, Node.js and Express.</p>
+          <div class="acts"><a class="btn go" href="#weeks">Browse assignments</a><a class="btn" href="week.html?week=week15">See the latest week</a></div>
         </div>
-
-        <div class="student-detail">
-            <strong>Shrestha Puja</strong><br>
-            Student ID · 202537250
+        <div>
+          <div class="row"><span class="av">&#128049;</span><div class="bub">hi! i'm Puja. this is where all my weekly work lives</div></div>
+          <div class="row"><span class="av">&#128048;</span><div class="bub w"><b>latest:</b> Week 15 &mdash; Express.js. A Courses REST API, exercises 1&ndash;4 and my capstone. <a href="week.html?week=week15">Open Week 15 &rarr;</a></div></div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
 
-    <footer>
-        <span>Web Programming Portfolio</span>
-        <span>2026 · Gachon University</span>
-    </footer>
+  <div class="stats" aria-label="At a glance">
+    <div class="panel"><strong id="total">22</strong><span>assignment sections</span></div>
+    <div class="panel"><strong>HTML to Express</strong><span>CSS, JavaScript, APIs, React, routing and servers</span></div>
+    <div class="panel"><strong>Git &amp; GitHub</strong><span>commits, version control and deployment</span></div>
+  </div>
+</main>
+
+<div class="wrap">
+  <div class="win" id="weeks">
+    <div class="bar"><span>&#9825; assignments.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+    <div class="status">My Assignments &bull; click a window to open it</div>
+    <div class="body">
+      <label class="search">Find an assignment
+        <input type="search" id="q" placeholder="Try: React, router, forms, APIs, Node, Express">
+      </label>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+      <p class="panel none" id="none">No assignment matches that search. Try another word.</p>
+    </div>
+  </div>
+
+  <div class="win" id="elsewhere">
+    <span class="sp" style="top:-22px;right:24px">&#127800;</span>
+    <div class="bar"><span>&#9825; more-work.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+    <div class="status">More of my work</div>
+    <div class="body"><div class="links">
+      <a class="panel" href="https://ps8023724-sys.github.io/portfolio/" target="_blank" rel="noopener noreferrer"><strong>Personal portfolio</strong><span>My portfolio site, built commit by commit</span></a>
+      <a class="panel" href="https://ps8023724-sys.github.io/portfolio-react/" target="_blank" rel="noopener noreferrer"><strong>React Portfolio (Router)</strong><span>Multi-page React SPA with project detail pages</span></a>
+      <a class="panel" href="https://ps8023724-sys.github.io/course-catalog/" target="_blank" rel="noopener noreferrer"><strong>Course Catalog (React Router)</strong><span>Search, filter and sort courses stored in the URL</span></a>
+      <a class="panel" href="https://ps8023724-sys.github.io/portfolio-gallery/" target="_blank" rel="noopener noreferrer"><strong>Portfolio Gallery (React)</strong><span>Project cards with a technology filter</span></a>
+      <a class="panel" href="https://github.com/ps8023724-sys/express-lab" target="_blank" rel="noopener noreferrer"><strong>Express Courses API</strong><span>Week 15 REST API and exercises</span></a>
+      <a class="panel" href="https://github.com/ps8023724-sys" target="_blank" rel="noopener noreferrer"><strong>GitHub profile</strong><span>All my repositories and commits</span></a>
+    </div></div>
+  </div>
+
+  <div class="win" id="about">
+    <div class="bar"><span>&#9825; about.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+    <div class="status">About this portfolio</div>
+    <div class="body"><div class="panel about">
+      <div><h2>About this portfolio</h2><p>This website brings together my weekly assignments and projects as I continue learning web programming. Each folder is another step in developing my skills in web design and programming.</p></div>
+      <div><strong>Shrestha Puja</strong><br>Student ID &middot; 202537250</div>
+    </div></div>
+  </div>
 </div>
+
+<footer>&#127827; Web Programming Portfolio &bull; 2026 &bull; Gachon University &#127827;</footer>
 
 <script>
-    (function () {
-        var input = document.getElementById("weekSearch");
-        var cards = Array.prototype.slice.call(
-            document.querySelectorAll(".week-card")
-        );
-        var count = document.getElementById("resultCount");
-        var none = document.getElementById("noResults");
-
-        input.addEventListener("input", function () {
-            var query = input.value.trim().toLowerCase();
-            var shown = 0;
-
-            cards.forEach(function (card) {
-                var match =
-                    query === "" ||
-                    card.textContent.toLowerCase().indexOf(query) !== -1;
-
-                card.style.display = match ? "" : "none";
-
-                if (match) shown++;
-            });
-
-            none.style.display = shown === 0 ? "block" : "none";
-
-            count.textContent =
-                query === ""
-                    ? ""
-                    : shown + " of " + cards.length + " assignments match";
-        });
-    })();
+(function(){
+  // [key, number, tag, title, description]
+  var W=[
+   ["week1","01","Getting started","Week 1","HTML fundamentals"],
+   ["week2","02","Building blocks","Week 2","HTML practice"],
+   ["week3_1","03","Part one","Week 3 \u2014 Assignment 1","HTML exercises"],
+   ["week3_2","03","Part two","Week 3 \u2014 Assignment 2","HTML exercises"],
+   ["week4","04","Practice","Week 4","HTML tasks"],
+   ["week5","05","JavaScript","Week 5","JavaScript practice"],
+   ["week6","06","Working with APIs","Week 6","API-based projects"],
+   ["week7","07","Open Library","Week 7","Working with external data"],
+   ["week8_1","08","Forms & CSS","Week 8 \u2014 Part 1","HTML forms and CSS"],
+   ["week8_2","08","Validation","Week 8 \u2014 Part 2","Forms and validation"],
+   ["week9","09","Accessibility","Week 9","Web accessibility"],
+   ["week9_2","09","Performance","Week 9_2","Web performance"],
+   ["week10","10","Git and GitHub","Week 10 \u2014 Git and GitHub","Version control and deployment"],
+   ["week11_1","11","React components","Week 11_1 \u2014 React Components","Components, props, state and a course catalog"],
+   ["week11_2","11","State & events","Week 11_2 \u2014 React State and Events","Interactive components, forms, lists, and local storage"],
+   ["week12_1","12","State & effects","Week 12_1 \u2014 React State & Effects","React exercises, state updates, effects and a shopping cart"],
+   ["week12_2","12","useEffect","Week 12_2 \u2014 React useEffect","Weather Dashboard, API requests, cleanup, timers and live updates"],
+   ["week13_1","13","React forms","Week 13_1 \u2014 React Forms","Controlled forms, validation, character counters and a student profile editor"],
+   ["week13_2","13","React Router","Week 13_2 \u2014 React Router","Multi-page React apps, a Course Catalog, URL parameters, nested layouts and exercises"],
+   ["week14_1","14","API Integration","Week 14_1 \u2014 API Integration","Fetch API, useEffect, loading and error handling, reusable hooks and GitHub API integration"],
+   ["week14_2","14","Node.js Runtime","Week 14_2 \u2014 Node.js Runtime","HTTP server, grade calculator CLI, fs and CommonJS exercises, and Node.js projects in my React portfolio"],
+   ["week15","15","Express.js","Week 15 \u2014 Express.js","Courses REST API, middleware, routing, status codes, exercises 1\u20134 and the capstone"]
+  ];
+  var C=["#ffe0ec","#e8e4f8","#ffe9d6","#dcefe6","#fbd6e6","#dfe6fb"];
+  var grid=document.getElementById("grid"),input=document.getElementById("q"),count=document.getElementById("count"),none=document.getElementById("none");
+  document.getElementById("total").textContent=W.length;
+  var cards=W.map(function(w,i){
+    var a=document.createElement("a");
+    a.className="card";
+    a.href="week.html?week="+encodeURIComponent(w[0]);
+    a.style.setProperty("--c",C[i%C.length]);
+    a.innerHTML='<div class="cbar"><span></span><b aria-hidden="true">_ x</b></div><div class="cover"><span></span><small></small></div><div class="info"><h3></h3><p></p><em>Explore week &#9825;</em></div>';
+    a.querySelector(".cbar span").textContent="week"+w[1]+".exe";
+    a.querySelector(".cover span").textContent=w[1];
+    a.querySelector("small").textContent=w[2];
+    a.querySelector("h3").textContent=w[3];
+    a.querySelector("p").textContent=w[4];
+    if(i===W.length-1){var n=document.createElement("b");n.className="new";n.textContent="Latest";a.appendChild(n);}
+    grid.appendChild(a);
+    return a;
+  });
+  input.addEventListener("input",function(){
+    var q=input.value.trim().toLowerCase(),shown=0;
+    cards.forEach(function(c){
+      var m=q===""||c.textContent.toLowerCase().indexOf(q)!==-1;
+      c.style.display=m?"":"none";
+      if(m)shown++;
+    });
+    none.style.display=shown===0?"block":"none";
+    count.textContent=q===""?"":shown+" of "+cards.length+" assignments match";
+  });
+})();
 </script>
-
 </body>
 </html>
