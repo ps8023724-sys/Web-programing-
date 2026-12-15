@@ -1,1 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 15_2 · Express.js</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#7a3b5a;--ink:#5c2742;--pink:#ffc3d9;--hot:#ff7fae;--cream:#fff6fa;--lav:#c9d3f7;--code:#4a1f38;--ok:#1f8a5b;--bad:#c0392b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;color:var(--ink);font:17px/1.55 "Pixelify Sans","Trebuchet MS",sans-serif;background:conic-gradient(#f8d7e7 25%,#fdeaf3 0 50%,#f8d7e7 0 75%,#fdeaf3 0) 0 0/56px 56px}
+a{color:#c2386f}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px;background:var(--pink);border-bottom:4px solid var(--plum)}
+nav a,.btn{display:inline-block;background:var(--cream);color:var(--ink);text-decoration:none;font:inherit;font-weight:600;padding:5px 14px;border:3px solid var(--plum);border-radius:8px;box-shadow:3px 3px 0 var(--plum);cursor:pointer}
+nav a:first-child,.btn.go{background:var(--hot);color:#fff}
+nav a:hover,.btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--plum)}
+main{max-width:920px;margin:0 auto;padding:10px 14px 50px}
+.win{background:var(--pink);border:4px solid var(--plum);border-radius:12px;box-shadow:7px 7px 0 var(--plum);margin:30px 0;position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:1.2rem;font-weight:700;color:#c2386f}
+.bar b{display:flex;gap:6px}
+.bar b i{width:24px;height:24px;border:3px solid var(--plum);background:var(--cream);color:var(--plum);font:700 .8rem/1 monospace;display:grid;place-items:center;border-radius:4px}
+.status{margin:0 10px 10px;padding:5px 12px;background:var(--cream);border:3px solid var(--plum);border-radius:8px;font-size:.95rem}
+.body{margin:0 10px 10px;padding:18px;border:3px solid var(--plum);border-radius:8px;background:conic-gradient(#d6defa 25%,#c3cdf3 0 50%,#d6defa 0 75%,#c3cdf3 0) 0 0/40px 40px}
+.panel{background:var(--cream);border:3px solid var(--plum);border-radius:10px;padding:14px 16px;margin:12px 0}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.05;margin:6px 0;color:#fff;text-shadow:3px 3px 0 var(--plum),-1px -1px 0 var(--plum),1px -1px 0 var(--plum),-1px 1px 0 var(--plum)}
+h2{margin:0 0 6px;font-size:1.5rem}h3{margin:14px 0 4px;font-size:1.15rem;color:#c2386f}
+.row{display:flex;gap:10px;align-items:flex-end;margin:12px 0}
+.row.r{flex-direction:row-reverse}
+.av{font-size:2.3rem;line-height:1;flex:none}
+.bub{border:3px solid var(--plum);border-radius:18px;padding:10px 16px;max-width:82%;background:#ffa3c4;color:#4a1f38;font-weight:600}
+.bub.w{background:#fff}
+.sp{position:absolute;font-size:1.6rem;pointer-events:none}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:6px 8px;border:2px solid var(--plum);vertical-align:top}
+th{background:var(--pink)}
+.wrap{overflow-x:auto}
+code{background:#ffe0ec;padding:0 6px;border-radius:5px;font-size:.92em}
+pre{background:var(--code);color:#ffe3ef;border:3px solid var(--plum);border-radius:10px;padding:12px;overflow-x:auto;font:.85rem/1.5 Consolas,monospace;margin:10px 0}
+pre code{background:none;padding:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow span{background:var(--pink);border:3px solid var(--plum);border-radius:8px;padding:3px 10px;font-weight:600}
+.demo{background:#fff;border:3px dashed var(--hot);border-radius:10px;padding:12px;margin:10px 0}
+.demo input,.demo select{font:inherit;padding:5px 8px;border:3px solid var(--plum);border-radius:8px;margin:3px 6px 3px 0;max-width:100%}
+.out{margin-top:8px;white-space:pre-wrap;font:.88rem/1.45 Consolas,monospace}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+summary{cursor:pointer;font-weight:700;color:#c2386f}
+.tag{display:inline-block;border:2px solid var(--plum);border-radius:6px;padding:0 8px;font-size:.85rem;font-weight:700}
+.t-ok{background:#c8f3dc}.t-next{background:#ffe9a8}
+ul{margin:6px 0;padding-left:22px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+footer{text-align:center;padding:24px;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.sp{animation:fl 4s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-8px)}}}
+@media(max-width:560px){.bub{max-width:100%}.sp{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#top">&#9825; home</a><a href="#challenge">challenge</a><a href="#exercises">exercises</a><a href="#notes">lecture notes</a><a href="#capstone">capstone</a>
+  <a href="https://github.com/ps8023724-sys/express-lab">GitHub</a>
+</nav>
+<main id="top">
 
+<div class="win">
+  <span class="sp" style="top:-22px;right:30px">&#9729;&#65039;</span><span class="sp" style="bottom:-20px;left:-14px">&#127827;</span>
+  <div class="bar"><span>&#10024; express.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="status">&#9786; &#9825; &#9733; Contact: express &bull; Online</div>
+  <div class="body">
+    <h1>Week 15_2<br>Express.js</h1>
+    <p><b>Web Programming K0126_002</b> &mdash; building web servers and REST APIs with Express.</p>
+    <div class="row"><span class="av">&#128049;</span><div class="bub">ur routes look so clean when every request gets the right status code</div></div>
+    <div class="row r"><span class="av">&#128048;</span><div class="bub w">like each one knows exactly where to go</div></div>
+    <a class="btn go" href="#challenge">Start</a> <a class="btn" href="https://github.com/ps8023724-sys/express-lab">View code</a>
+  </div>
+</div>
+
+<div class="win" id="challenge">
+  <div class="bar"><span>&#9825; courses-api.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="status">Practice challenge &bull; Courses REST API &bull; Online</div>
+  <div class="body">
+    <div class="panel">
+      <h2>Practice challenge: Courses REST API</h2>
+      <p>An Express 5 server with five routes on <code>/api/courses</code>. Every input is checked and every answer uses the right status code. Bonus done: a logger middleware prints the method, URL, status and response time for each request.</p>
+      <h3>How a request travels</h3>
+      <div class="flow"><span>logger</span>&rarr;<span>cors()</span>&rarr;<span>express.json()</span>&rarr;<span>route</span>&rarr;<span>404 handler</span>&rarr;<span>error handler</span></div>
+      <p>Middleware runs top to bottom. The 404 handler and the error handler go last.</p>
+    </div>
+    <div class="panel wrap"><table>
+      <tr><th>Method</th><th>Endpoint</th><th>What it does</th><th>Status codes</th></tr>
+      <tr><td>GET</td><td>/api/courses</td><td>All courses, or filter with <code>?dept=CS</code></td><td>200</td></tr>
+      <tr><td>GET</td><td>/api/courses/:code</td><td>One course</td><td>200, 404</td></tr>
+      <tr><td>POST</td><td>/api/courses</td><td>Create (code, name, credits required)</td><td>201, 400, 409</td></tr>
+      <tr><td>PATCH</td><td>/api/courses/:code</td><td>Change some fields; the code stays fixed</td><td>200, 400, 404</td></tr>
+      <tr><td>DELETE</td><td>/api/courses/:code</td><td>Delete a course</td><td>204, 404</td></tr>
+    </table></div>
+    <div class="panel">
+      <h3>Design decisions</h3>
+      <ul>
+        <li><b>Validation first:</b> missing fields return 400 and name what is missing; credits must be a whole number above 0.</li>
+        <li><b>409 Conflict</b> for a duplicate course code, so nothing is overwritten.</li>
+        <li><b>Codes are case-insensitive:</b> <code>cs101</code> finds <code>CS101</code>.</li>
+        <li><b>Express 5:</b> <code>req.body</code> is <code>undefined</code> when no JSON was sent, so the routes use <code>req.body || {}</code>.</li>
+        <li><b>204 No Content</b> for a successful DELETE, as the lecture teaches.</li>
+        <li><b>Error handler</b> turns invalid JSON into a clean 400 instead of a crash.</li>
+      </ul>
+      <h3>The logger middleware (bonus)</h3>
+<pre><code>function logger(req, res, next) {
+  const start = Date.now();
+  res.on('finish', () => {
+    console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - start}ms`);
+  });
+  next(); // without next() the request hangs
+}
+app.use(logger);
+app.use(cors());
+app.use(express.json()); // before the routes</code></pre>
+      <h3>Real output from my server</h3>
+<pre><code>Courses API running at http://localhost:3000
+GET /api/courses 200 25ms
+GET /api/courses?dept=CS 200 2ms
+GET /api/courses/XX999 404 2ms
+POST /api/courses 201 105ms
+POST /api/courses 409 3ms
+PATCH /api/courses/CS301 200 4ms
+DELETE /api/courses/CS301 204 4ms
+POST /api/courses 400 2ms</code></pre>
+      <h3>Run it yourself</h3>
+<pre><code>git clone https://github.com/ps8023724-sys/express-lab
+cd express-lab
+npm install
+npm start          # http://localhost:3000/api/courses</code></pre>
+      <p>Test a POST in PowerShell:</p>
+<pre><code>Invoke-RestMethod -Method Post -Uri http://localhost:3000/api/courses -ContentType "application/json" -Body '{"code":"CS301","name":"Web Programming","credits":3,"dept":"CS"}'</code></pre>
+      <a class="btn go" href="https://github.com/ps8023724-sys/express-lab/blob/main/server.js">View server.js</a>
+    </div>
+  </div>
+</div>
+
+<div class="win" id="exercises">
+  <span class="sp" style="top:-20px;left:20px">&#127812;</span>
+  <div class="bar"><span>&#9825; exercises.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="status">Practice exercises 1&ndash;4 &bull; tested in exercises.js</div>
+  <div class="body">
+
+    <h3 style="color:var(--ink)">Exercise 1</h3>
+    <div class="row"><span class="av">&#128049;</span><div class="bub">what happens if you forget next() in a middleware?</div></div>
+    <div class="demo"><button class="btn go" id="e1a">Run with next()</button> <button class="btn" id="e1b">Forget next()</button><div class="out" id="e1o">Pick a mode to trace the request.</div></div>
+    <div class="row r"><span class="av">&#128048;</span><div class="bub w">The request hangs. Express moves on only when next() is called or a response is sent, so the route never runs and the client waits until it times out.</div></div>
+<pre><code>app.use((req, res, next) => {
+  console.log(req.method, req.url);
+  next(); // hands control to the next function
+});</code></pre>
+
+    <h3 style="color:var(--ink)">Exercise 2</h3>
+    <div class="row"><span class="av">&#128049;</span><div class="bub">write a route that creates a user: 400 if name or email is missing, else 201</div></div>
+    <div class="demo"><input id="e2n" value="Kim" aria-label="name"><input id="e2e" placeholder="email" aria-label="email"><button class="btn go" id="e2g">Send POST /api/users</button><div class="out" id="e2o">Fill the form and send.</div></div>
+    <div class="row r"><span class="av">&#128048;</span><div class="bub w">Check both fields first and return early with 400. Otherwise save the user and answer 201.</div></div>
+<pre><code>app.post('/api/users', (req, res) => {
+  const { name, email } = req.body || {};
+  if (!name || !email) {
+    return res.status(400).json({ error: 'name and email are required' });
+  }
+  const user = { id: users.length + 1, name, email };
+  users.push(user);
+  res.status(201).json(user);
+});</code></pre>
+    <p class="panel">Real result: <code>{"name":"Kim"}</code> gave 400, and <code>{"name":"Kim","email":"kim@example.com"}</code> gave 201 with <code>id 1</code>.</p>
+
+    <h3 style="color:var(--ink)">Exercise 3</h3>
+    <div class="row"><span class="av">&#128049;</span><div class="bub">what is the difference between req.params, req.query and req.body?</div></div>
+    <div class="demo"><select id="e3s" aria-label="request"><option value="0">GET /users/5?role=admin</option><option value="1">GET /api/courses?dept=CS&amp;credits=3</option><option value="2">PATCH /api/courses/CS101?notify=true + JSON</option></select><div class="out" id="e3o"></div></div>
+    <div class="row r"><span class="av">&#128048;</span><div class="bub w">params are the :name parts of the path, query is what follows ?, and body is the data sent with the request (it needs express.json()). Params and query values are always strings.</div></div>
+    <p class="panel">Real result for <code>POST /ex3/users/42?page=2</code> with body <code>{"name":"Kim"}</code>: params <code>id=42</code>, query <code>page=2</code>, body <code>name=Kim</code>.</p>
+
+    <h3 style="color:var(--ink)">Exercise 4</h3>
+    <div class="row"><span class="av">&#128049;</span><div class="bub">why does the order of app.use(express.json()) matter?</div></div>
+    <div class="demo"><button class="btn go" id="e4a">Parser first</button> <button class="btn" id="e4b">Route first</button><div class="out" id="e4o">Test both orders.</div></div>
+    <div class="row r"><span class="av">&#128048;</span><div class="bub w">Express runs things in the order they are registered. A route above express.json() runs before the body is parsed, so req.body is undefined.</div></div>
+    <p class="panel">Real result: <code>/ex4/too-early</code> returned <code>undefined</code>; <code>/ex4/after</code> returned <code>{a: 1}</code>.</p>
+  </div>
+</div>
+
+<div class="win" id="notes">
+  <div class="bar"><span>&#9825; lecture-notes.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="status">What I learned from the Week 15 slides</div>
+  <div class="body">
+    <div class="panel wrap"><h3>Status codes I used</h3><table>
+      <tr><th>Code</th><th>Meaning</th><th>When</th></tr>
+      <tr><td>200</td><td>OK</td><td>Successful GET or PATCH</td></tr>
+      <tr><td>201</td><td>Created</td><td>Successful POST</td></tr>
+      <tr><td>204</td><td>No Content</td><td>Successful DELETE</td></tr>
+      <tr><td>400</td><td>Bad Request</td><td>Invalid input</td></tr>
+      <tr><td>404</td><td>Not Found</td><td>No such course or route</td></tr>
+      <tr><td>409</td><td>Conflict</td><td>Duplicate course code</td></tr>
+    </table></div>
+    <div class="panel wrap"><h3>PUT vs PATCH</h3><p>PUT replaces the whole resource, so fields that are not sent disappear. PATCH merges only the fields that are sent. I used PATCH for courses so a small change never wipes the other fields.</p></div>
+    <div class="panel wrap"><h3>Express 4 vs Express 5</h3><table>
+      <tr><th></th><th>Express 4</th><th>Express 5 (used here)</th></tr>
+      <tr><td>Async errors</td><td>An unhandled rejection crashes the process</td><td>Forwarded to the error handler (500)</td></tr>
+      <tr><td>req.body</td><td><code>{}</code> if nothing was parsed</td><td><code>undefined</code></td></tr>
+    </table></div>
+    <div class="panel"><h3>CORS and the preflight request</h3><p>A React app on :5173 calling Express on :3000 is a cross-origin request. For a JSON PUT or PATCH the browser first sends an OPTIONS preflight, and only sends the real request if the server answers with the right Access-Control headers. <code>cors()</code> handles both steps.</p></div>
+    <div class="panel wrap"><h3>REST design: avoid vs prefer</h3><table>
+      <tr><td><code>/api/getUsers</code></td><td><code>/api/users</code> (nouns, not verbs)</td></tr>
+      <tr><td><code>/api/user</code></td><td><code>/api/users</code> (plural names)</td></tr>
+      <tr><td>no version</td><td><code>/api/v1/users</code> (version the API)</td></tr>
+      <tr><td>different JSON shapes</td><td>one consistent shape, e.g. <code>{ "error": "..." }</code></td></tr>
+    </table></div>
+    <div class="panel wrap"><h3>Quiz recap</h3><table>
+      <tr><th>#</th><th>Topic</th><th>Answer</th></tr>
+      <tr><td>1</td><td>Response for a successful DELETE</td><td>204 No Content</td></tr>
+      <tr><td>2</td><td>PUT replaces</td><td>The old fields are lost</td></tr>
+      <tr><td>3</td><td>typeof req.params.id</td><td>"string"</td></tr>
+      <tr><td>4</td><td>Handler never ends the response</td><td>The request hangs</td></tr>
+      <tr><td>5</td><td>Forgetting next()</td><td>Pipeline stops; handler never runs</td></tr>
+      <tr><td>6</td><td>Async errors, v4 vs v5</td><td>v5 sends 500; v4 crashes</td></tr>
+      <tr><td>7</td><td>First request of a cross-origin PUT</td><td>OPTIONS preflight</td></tr>
+      <tr><td>8</td><td>Missing required field</td><td>400 Bad Request</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<div class="win" id="capstone">
+  <span class="sp" style="top:-22px;right:24px">&#127800;</span>
+  <div class="bar"><span>&#9825; capstone.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="status">Capstone &bull; Portfolio site &bull; In progress</div>
+  <div class="body">
+    <div class="panel">
+      <h2>Capstone: portfolio site</h2>
+      <p>My multi-page React Router portfolio with Node.js projects and a contact form, extending <a href="../week14_2/">Week 14_2</a>. The slides list &ldquo;Portfolio Site: multi-page React with a contact-form backend&rdquo; as a capstone idea.</p>
+      <a class="btn go" href="https://ps8023724-sys.github.io/portfolio-react/">Open portfolio</a> <a class="btn" href="https://github.com/ps8023724-sys/portfolio-react">View code</a>
+    </div>
+    <div class="panel wrap"><h3>Requirements from slide 43</h3><table>
+      <tr><th>Requirement</th><th>Status</th></tr>
+      <tr><td>Full-stack: React frontend + Express API</td><td><span class="tag t-next">Next: Express contact API</span></td></tr>
+      <tr><td>At least 3 pages with React Router</td><td><span class="tag t-ok">Done</span></td></tr>
+      <tr><td>At least 2 API endpoints with real data operations</td><td><span class="tag t-next">Next</span></td></tr>
+      <tr><td>Responsive design (mobile)</td><td><span class="tag t-ok">Done</span></td></tr>
+      <tr><td>GitHub repository with commit history</td><td><span class="tag t-ok">Done</span></td></tr>
+      <tr><td>Deployed: frontend + backend on Render/Railway</td><td><span class="tag t-next">Frontend live; backend next</span></td></tr>
+      <tr><td>README with screenshots and setup</td><td><span class="tag t-next">Next</span></td></tr>
+      <tr><td>5-minute demo (Friday)</td><td><span class="tag t-next">Prepare</span></td></tr>
+    </table>
+    <p>Free hosting tiers sleep, so the first request after a pause can take 30 seconds or more.</p></div>
+  </div>
+</div>
+
+</main>
+<footer>&#127827; Web Programming K0126_002 &bull; Week 15_2 &bull; Express.js &#127827;</footer>
+<script>
+const $=(i)=>document.getElementById(i);
+const show=(i,t,c)=>{const o=$(i);o.textContent=t;o.className='out '+(c||'')};
+$('e1a').onclick=()=>show('e1o','GET /api/users\n -> logger prints "GET /api/users"\n -> next() called\n -> route handler runs\n200 OK','ok');
+$('e1b').onclick=()=>show('e1o','GET /api/users\n -> logger prints "GET /api/users"\n -> next() NOT called, no response sent\n...the request hangs and the route never runs','bad');
+$('e2g').onclick=()=>{const n=$('e2n').value.trim(),e=$('e2e').value.trim();
+ if(!n||!e)return show('e2o','400 Bad Request\n{ "error": "name and email are required" }','bad');
+ show('e2o','201 Created\n'+JSON.stringify({id:1,name:n,email:e},null,2),'ok')};
+const E3=[{p:{id:'5'},q:{role:'admin'}},{p:{},q:{dept:'CS',credits:'3'}},{p:{code:'CS101'},q:{notify:'true'},b:{credits:4}}];
+const d3=()=>{const r=E3[$('e3s').value];show('e3o','req.params = '+JSON.stringify(r.p)+'\nreq.query  = '+JSON.stringify(r.q)+'\nreq.body   = '+(r.b?JSON.stringify(r.b):'undefined'))};
+$('e3s').onchange=d3;d3();
+$('e4a').onclick=()=>show('e4o','app.use(express.json());\napp.post("/api/courses", ...)\n\nreq.body = { "a": 1 }  (parsed)','ok');
+$('e4b').onclick=()=>show('e4o','app.post("/api/courses", ...)\napp.use(express.json());\n\nreq.body = undefined  (route ran before the parser)','bad');
+</script>
+</body>
+</html>
