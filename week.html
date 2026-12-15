@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -514,6 +515,14 @@
                     url: "https://ps8023724-sys.github.io/portfolio-react/"
                 }
             ]
+        },
+
+        week15: {
+            title: "Week 15 — Express.js",
+            description: "Building a Courses REST API with Express.js, practicing middleware, routing, HTTP status codes, and completing the weekly exercises and capstone project.",
+            folder: "week15/",
+            tasks: ["index.html"],
+            titles: ["Week 15: Express.js Tasks & Exercises"]
         }
     };
 
@@ -542,8 +551,6 @@
         pager.appendChild(link);
     }
 
-    // Build a URL from the folder and exact filename.
-    // Spaces in filenames are encoded as %20.
     function buildTaskUrl(folder, filename) {
         const encodedFilename = filename
             .split("/")
@@ -553,7 +560,6 @@
         return folder + encodedFilename;
     }
 
-    // Builds one assignment card. External cards open in a new tab.
     function addCard(href, number, headingText, detailText, external) {
         const link = document.createElement("a");
         link.className = "assignment";
